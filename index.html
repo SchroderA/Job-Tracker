@@ -36,12 +36,15 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="cd"><h2>By operative</h2><div class="ow"><table id="ops"></table></div></div></div>
 <div class="two"><div class="cd"><h2>By week received</h2><div class="ow"><table id="wks"></table></div></div>
 <div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
-<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select></div>
+<div class="cd" style="margin-bottom:12px"><h2>Rejections and cancellations</h2><div class="ow"><table id="rjt"></table></div></div>
+<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
 <section id="sv" hidden><div class="tb"><button id="bk">← Back to jobs</button></div>
 <div class="cd" style="margin-bottom:12px"><h2>Users and access</h2><div class="sub" style="margin-bottom:8px">Admin: everything, including Settings. Editor: add and edit jobs. Viewer: read only. Untick Active to block someone without deleting them.</div><div class="ow"><table id="ut"></table></div>
 <form id="nu" class="tb" style="margin-top:10px"><input id="ne" type="email" placeholder="New user email" required><input id="np" type="text" placeholder="Temporary password (8+ characters)" minlength="8" required><select id="nr"><option>viewer</option><option>editor</option><option>admin</option></select><button class="p">Add user</button></form></div>
+<div class="two"><div class="cd"><h2>Operatives</h2><div class="sub" style="margin-bottom:8px">These appear in the Operative dropdown on jobs.</div><div class="ow"><table id="ot"></table></div><form id="oa" class="tb" style="margin-top:10px"><input id="on" placeholder="New operative name" required><button class="p">Add</button></form></div>
+<div class="cd"><h2>Rejection reasons</h2><div class="sub" style="margin-bottom:8px">These appear in the Rejection dropdown on jobs.</div><div class="ow"><table id="rt"></table></div><form id="ra" class="tb" style="margin-top:10px"><input id="rn" placeholder="New reason, e.g. Rejected - Access" required><select id="rk"><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select><button class="p">Add</button></form></div></div>
 <div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
 <dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
 <dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
@@ -49,16 +52,15 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <script>
 const $=s=>document.querySelector(s);
 const sb=supabase.createClient("https://jhskdvwomltpapwresbv.supabase.co","sb_publishable_B4t20rY7L_RXOONXlmbrNw_VH_Qy-to");
-let jobs=[],OPS={};
-const D=r=>({id:r.id,n:r.serial_no,date:r.received_date,time:r.received_time,contact:r.mears_contact,job:r.job_number,address:r.address,operator:r.operatives?r.operatives.name:r.outcome_note,wip:r.wip_date,signed:r.signed_off_date,pcSub:r.pc_submitted_date,pcRej:r.pc_rejected_date,pcRes:r.pc_resubmitted_date,claimed:r.claimed_amount==null?null:+r.claimed_amount,finSub:r.fin_submitted_date,finAcc:r.fin_accepted_date,notice:r.payer_notice_ref,kpi:r.kpi_period,comments:r.comments,paid:r.paid_date});
-async function toRow(o){const rj=/cancel|reject/i.test(o.operator||"");let oid=null;
-if(o.operator&&!rj){oid=OPS[o.operator];if(!oid){const r=await sb.from("operatives").insert({name:o.operator}).select().single();if(r.error)throw r.error;oid=r.data.id;OPS[o.operator]=oid}}
-return{serial_no:o.n==null?null:String(o.n),received_date:o.date,mears_contact:o.contact,job_number:o.job,address:o.address,operative_id:oid,outcome:rj?(/cancel/i.test(o.operator)?"cancelled":"rejected"):null,outcome_note:rj?o.operator:null,wip_date:o.wip,signed_off_date:o.signed,pc_submitted_date:o.pcSub,pc_rejected_date:o.pcRej,pc_resubmitted_date:o.pcRes,claimed_amount:o.claimed,fin_submitted_date:o.finSub,fin_accepted_date:o.finAcc,payer_notice_ref:o.notice,kpi_period:o.kpi,comments:o.comments,paid_date:o.paid}}
-async function load(){const r=await sb.from("jobs").select("*, operatives(name)").order("received_date",{ascending:false}).limit(2000);
+let jobs=[],OPS={},RJ={},RK={},OPL=[],RJL=[];
+const D=r=>({id:r.id,n:r.serial_no,date:r.received_date,time:r.received_time,contact:r.mears_contact,job:r.job_number,address:r.address,operator:r.operatives?r.operatives.name:null,rejection:r.rejection_reasons?r.rejection_reasons.name:null,wip:r.wip_date,signed:r.signed_off_date,pcSub:r.pc_submitted_date,pcRej:r.pc_rejected_date,pcRes:r.pc_resubmitted_date,claimed:r.claimed_amount==null?null:+r.claimed_amount,finSub:r.fin_submitted_date,finAcc:r.fin_accepted_date,notice:r.payer_notice_ref,kpi:r.kpi_period,comments:r.comments,paid:r.paid_date});
+async function toRow(o){return{serial_no:o.n==null?null:String(o.n),received_date:o.date,mears_contact:o.contact,job_number:o.job,address:o.address,operative_id:o.operator?OPS[o.operator]||null:null,rejection_reason_id:o.rejection?RJ[o.rejection]||null:null,wip_date:o.wip,signed_off_date:o.signed,pc_submitted_date:o.pcSub,pc_rejected_date:o.pcRej,pc_resubmitted_date:o.pcRes,claimed_amount:o.claimed,fin_submitted_date:o.finSub,fin_accepted_date:o.finAcc,payer_notice_ref:o.notice,kpi_period:o.kpi,comments:o.comments,paid_date:o.paid}}
+async function load(){const r=await sb.from("jobs").select("*, operatives(name), rejection_reasons(name)").order("received_date",{ascending:false}).limit(2000);
 if(r.error){alert(r.error.message);return}
-const ops=await sb.from("operatives").select("id,name");(ops.data||[]).forEach(x=>OPS[x.name]=x.id);
+const [oa,ra]=await Promise.all([sb.from("operatives").select("*").order("name"),sb.from("rejection_reasons").select("*").order("name")]);OPL=oa.data||[];RJL=ra.data||[];OPS={};RJ={};RK={};OPL.forEach(x=>OPS[x.name]=x.id);RJL.forEach(x=>{RJ[x.name]=x.id;RK[x.name]=x.kind});
 jobs=r.data.map(D);
-$("#of").innerHTML='<option value="">All operatives</option>'+[...new Set(jobs.map(person).filter(Boolean))].sort().map(s=>`<option>${esc(s)}</option>`).join("");
+$("#of").innerHTML='<option value="">All operatives</option>'+OPL.map(x=>`<option>${esc(x.name)}</option>`).join("");
+$("#rf").innerHTML='<option value="">All rejections</option>'+RJL.map(x=>`<option>${esc(x.name)}</option>`).join("");
 render()}
 function show(on){$("#app").hidden=!on;$("#login").hidden=on}
 let ROLE=null,UID=null,SOR=[],sc=-1;
@@ -68,7 +70,7 @@ $("#set").hidden=ROLE!="admin";$("#add").hidden=ROLE=="viewer";return true}
 async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole())await load()}
 async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
 function view(v){$("#jv").hidden=v=="s";$("#sv").hidden=v!="s";$("#add").hidden=v=="s"||ROLE=="viewer";$("#set").hidden=v=="s"||ROLE!="admin";if(v=="s")loadSettings()}
-$("#set").onclick=()=>view("s");$("#bk").onclick=()=>view("j");
+$("#set").onclick=()=>view("s");$("#bk").onclick=()=>{view("j");load()};
 async function loadSettings(){
 const u=await sb.from("profiles").select("*").order("email");
 $("#ut").innerHTML="<thead><tr><th>Email</th><th>Access</th><th>Active</th><th></th></tr></thead><tbody>"+(u.data||[]).map(p=>`<tr><td>${esc(p.email)}${p.user_id==UID?" (you)":""}</td><td><select data-u="${p.user_id}" data-f="role">${["admin","editor","viewer"].map(r=>`<option${r==p.role?" selected":""}>${r}</option>`).join("")}</select></td><td><input type="checkbox" data-u="${p.user_id}" data-f="active"${p.active?" checked":""}></td><td>${p.user_id==UID?"":`<button data-pw="${p.user_id}">Reset password</button> <button class="d" data-rm="${p.user_id}">Remove</button>`}</td></tr>`).join("")+"</tbody>";
@@ -77,7 +79,7 @@ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confir
 document.querySelectorAll("[data-pw]").forEach(b=>b.onclick=async()=>{const p=prompt("New password (at least 8 characters):");if(!p)return;try{await fn({action:"reset_password",user_id:b.dataset.pw,password:p});alert("Password changed")}catch(e){alert(e.message)}});
 const s=await sb.from("sor_codes").select("*").order("id");SOR=s.data||[];
 $("#st").innerHTML="<thead><tr><th>Code</th><th>Contract code</th><th>Description</th><th>Unit</th><th class=r>Rate</th></tr></thead><tbody>"+SOR.map((x,i)=>`<tr class="sl" data-s="${i}"><td>${esc(x.sor_code)}</td><td>${esc(x.contract_code)}</td><td>${esc(x.description)}</td><td>${esc(x.unit)}</td><td class=r>${x.rate==null?"":gbp(x.rate)}</td></tr>`).join("")+"</tbody>";
-document.querySelectorAll("tr.sl").forEach(r=>r.onclick=()=>sedit(+r.dataset.s))}
+document.querySelectorAll("tr.sl").forEach(r=>r.onclick=()=>sedit(+r.dataset.s));await loadLists()}
 $("#nu").onsubmit=async e=>{e.preventDefault();try{await fn({action:"create",email:$("#ne").value,password:$("#np").value,role:$("#nr").value});e.target.reset()}catch(x){alert(x.message)}loadSettings()};
 const SF=[["sor_code","SOR code"],["contract_code","Contract code"],["description","Description",,1],["unit","Unit"],["rate","Rate £","number"],["notes","Notes",,1]];
 function sedit(i){sc=i;const v=i<0?{}:SOR[i];
@@ -89,42 +91,52 @@ $("#fm2").onsubmit=async()=>{const o={};new FormData($("#fm2")).forEach((v,k)=>o
 if(!o.sor_code||!o.description){alert("SOR code and description are required");return}
 const r=sc<0?await sb.from("sor_codes").insert(o):await sb.from("sor_codes").update(o).eq("id",SOR[sc].id);if(r.error)alert(r.error.message);loadSettings()};
 $("#sa").onclick=()=>sedit(-1);
+async function loadLists(){for(const [tb,el,k] of [["operatives","#ot",0],["rejection_reasons","#rt",1]]){
+const r=await sb.from(tb).select("*").order("name");
+$(el).innerHTML="<thead><tr><th>Name</th>"+(k?"<th>Type</th>":"")+"<th>Active</th><th></th></tr></thead><tbody>"+(r.data||[]).map(x=>`<tr><td><input data-lt="${tb}" data-id="${x.id}" data-lf="name" value="${esc(x.name)}"></td>${k?`<td><select data-lt="${tb}" data-id="${x.id}" data-lf="kind"><option${x.kind=="rejected"?" selected":""}>rejected</option><option${x.kind=="cancelled"?" selected":""}>cancelled</option></select></td>`:""}<td><input type="checkbox" data-lt="${tb}" data-id="${x.id}" data-lf="active"${x.active?" checked":""}></td><td><button class="d" data-ld="${tb}" data-id="${x.id}">Delete</button></td></tr>`).join("")+"</tbody>"}
+document.querySelectorAll("[data-lf]").forEach(e=>e.onchange=async()=>{const v=e.dataset.lf=="active"?e.checked:e.value.trim();if(v===""){alert("Name cannot be empty");loadLists();return}const r=await sb.from(e.dataset.lt).update({[e.dataset.lf]:v}).eq("id",e.dataset.id);if(r.error)alert(r.error.message);loadLists()});
+document.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry?"))return;const r=await sb.from(b.dataset.ld).delete().eq("id",b.dataset.id);if(r.error)alert(r.error.code=="23503"?"It is used by existing jobs, so it cannot be deleted. Untick Active instead.":r.error.message);loadLists()})}
+$("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives").insert({name:$("#on").value.trim()});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
+$("#ra").onsubmit=async e=>{e.preventDefault();const r=await sb.from("rejection_reasons").insert({name:$("#rn").value.trim(),kind:$("#rk").value});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
 $("#out").onclick=async()=>{await sb.auth.signOut();jobs=[];show(false)};
 const ST=["Received","In progress","Signed off","PC submitted","Financial submitted","Financial accepted","Payer notice","Paid"];
 const REJ="Rejected / cancelled";
-const stage=j=>/cancel|reject/i.test(j.operator||"")?REJ:j.paid?ST[7]:j.notice?ST[6]:j.finAcc?ST[5]:j.finSub?ST[4]:j.pcSub?ST[3]:j.signed?ST[2]:j.wip?ST[1]:ST[0];
+const stage=j=>j.rejection?REJ:j.paid?ST[7]:j.notice?ST[6]:j.finAcc?ST[5]:j.finSub?ST[4]:j.pcSub?ST[3]:j.signed?ST[2]:j.wip?ST[1]:ST[0];
 const gbp=n=>"£"+(n||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
 const dmy=d=>d?d.split("-").reverse().join("/"):"";
 const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const wk=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
 const age=j=>Math.floor((new Date(iso(new Date())+"T00:00:00")-new Date(j.date+"T00:00:00"))/864e5);
-const person=j=>/cancel|reject/i.test(j.operator||"")?"":(j.operator||"");
+const person=j=>j.operator||"";
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const cls=s=>s==REJ?"bad":s=="Paid"||s=="Payer notice"||s=="Financial accepted"?"ok":s=="Received"?"wn":"";
 function render(){
-const live=jobs.filter(j=>stage(j)!=REJ),paidJ=live.filter(j=>j.paid),acc=live.filter(j=>j.finAcc&&!j.paid),oth=live.filter(j=>!j.finAcc);
+const live=jobs.filter(j=>stage(j)!=REJ),paidJ=jobs.filter(j=>j.paid),acc=jobs.filter(j=>j.finAcc&&!j.paid),oth=jobs.filter(j=>!j.finAcc&&!j.paid);
 const sum=a=>a.reduce((t,j)=>t+(+j.claimed||0),0);
-const rej=jobs.filter(j=>j.pcRej).length,rc=jobs.length-live.length;
-$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(live)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[rej,"Practical completion rejections"],[rc,"Rejected / cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+const pcr=jobs.filter(j=>j.pcRej).length,nrj=jobs.filter(j=>RK[j.rejection]=="rejected").length,ncx=jobs.filter(j=>RK[j.rejection]=="cancelled").length;
+$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(jobs)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 const cnt={};jobs.forEach(j=>{const s=stage(j);cnt[s]=(cnt[s]||0)+1});const mx=Math.max(1,...Object.values(cnt));
 $("#pipe").innerHTML=ST.concat(REJ).map(s=>`<div class="bar"><span>${s}</span><i style="width:${(cnt[s]||0)/mx*60}%"></i><span>${cnt[s]||0}</span></div>`).join("");
-const ops={};live.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++});
-$("#ops").innerHTML="<thead><tr><th>Operative</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Avg</th><th class=r>PC rejections</th></tr></thead><tbody>"+Object.entries(ops).map(([o,x])=>`<tr><td>${esc(o)}</td><td class=r>${x.n}</td><td class=r>${gbp(x.v)}</td><td class=r>${x.n?gbp(x.v/x.n):""}</td><td class=r>${x.r}</td></tr>`).join("")+"</tbody>";
+const ops={};jobs.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0,x:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++;if(j.rejection)ops[o].x++});
+$("#ops").innerHTML="<thead><tr><th>Operative</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Avg</th><th class=r>PC rejections</th><th class=r>Rejected / cancelled</th></tr></thead><tbody>"+Object.entries(ops).map(([o,x])=>`<tr><td>${esc(o)}</td><td class=r>${x.n}</td><td class=r>${gbp(x.v)}</td><td class=r>${x.n?gbp(x.v/x.n):""}</td><td class=r>${x.r}</td><td class=r>${x.x}</td></tr>`).join("")+"</tbody>";
+const rr={};jobs.forEach(j=>{if(!j.rejection)return;rr[j.rejection]=rr[j.rejection]||{n:0,v:0};rr[j.rejection].n++;rr[j.rejection].v+=+j.claimed||0});
+$("#rjt").innerHTML="<thead><tr><th>Reason</th><th>Type</th><th class=r>Jobs</th><th class=r>% of jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.entries(rr).sort((a,b)=>b[1].n-a[1].n).map(([k,x])=>`<tr><td>${esc(k)}</td><td>${RK[k]||""}</td><td class=r>${x.n}</td><td class=r>${jobs.length?(x.n/jobs.length*100).toFixed(1):0}%</td><td class=r>${gbp(x.v)}</td></tr>`).join("")+"</tbody>";
 const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0,v:0};w[k].n++;w[k].v+=stage(j)==REJ?0:(+j.claimed||0)});
 $("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
 const old=live.filter(j=>!j.signed&&age(j)>3),nf=live.filter(j=>j.signed&&!j.finSub&&age(j)>14);
 $("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not signed off</p><p><b>${nf.length}</b> jobs signed off with no financial completion submitted after 14 days</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
 table()}
 function table(){
-const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value;
-const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||""));
-$("#jt").innerHTML="<thead><tr><th>Job</th><th>Received</th><th>Address</th><th>Operative</th><th>Stage</th><th class=r>Claimed</th><th class=r>Age (d)</th></tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.job)}</td><td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j)||j.operator)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td class=r>${j.paid?"":age(j)}</td></tr>`}).join("")+"</tbody>";
+const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
+const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||""));
+$("#jt").innerHTML="<thead><tr><th>Job</th><th>Received</th><th>Address</th><th>Operative</th><th>Rejection</th><th>Stage</th><th class=r>Claimed</th><th class=r>Age (d)</th></tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.job)}</td><td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j))}</td><td>${esc(j.rejection)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td class=r>${j.paid?"":age(j)}</td></tr>`}).join("")+"</tbody>";
 document.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>edit(+r.dataset.i))}
-const F=[["job","Job number"],["date","Received","date"],["address","Address",,1],["contact","Mears contact"],["operator","Operative / rejection"],["claimed","Claimed £","number"],["wip","In progress","date"],["signed","Signed off","date"],["pcSub","PC submitted","date"],["pcRej","PC rejected","date"],["finSub","Financial submitted","date"],["finAcc","Financial accepted","date"],["notice","Payer notice ref"],["paid","Paid","date"],["comments","Comments",,1]];
+const F=[["job","Job number"],["date","Received","date"],["address","Address",,1],["contact","Mears contact"],["operator","Operative","op"],["rejection","Rejection","rj"],["claimed","Claimed £","number"],["wip","In progress","date"],["signed","Signed off","date"],["pcSub","PC submitted","date"],["pcRej","PC rejected","date"],["finSub","Financial submitted","date"],["finAcc","Financial accepted","date"],["notice","Payer notice ref"],["paid","Paid","date"],["comments","Comments",,1]];
 let cur=-1;
+const inp=(k,t,v)=>t=="op"||t=="rj"?`<select name="${k}"><option value="">–</option>${(t=="op"?OPL:RJL).filter(x=>x.active||x.name==v).map(x=>`<option${x.name==v?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`:`<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(v)}">`;
 function edit(i){if(ROLE=="viewer")return;cur=i;const j=i<0?{n:Math.max(0,...jobs.map(x=>x.n||0))+1,date:iso(new Date())}:jobs[i];
-$("#fm").innerHTML=F.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(j[k])}"></label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="del">Delete</button>':""}<button type="button" id="cx">Cancel</button><button type="submit" class="p">Save</button></div>`;
+$("#fm").innerHTML=F.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}${inp(k,t,j[k])}</label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="del">Delete</button>':""}<button type="button" id="cx">Cancel</button><button type="submit" class="p">Save</button></div>`;
 $("#cx").onclick=()=>$("#dlg").close();
 if(i>=0)$("#del").onclick=async()=>{if(confirm("Delete this job?")){const r=await sb.from("jobs").delete().eq("id",jobs[i].id);if(r.error)alert(r.error.message);$("#dlg").close();load()}};
 $("#dlg").showModal()}
@@ -136,8 +148,6 @@ else{row.updated_at=new Date().toISOString();r=await sb.from("jobs").update(row)
 if(r.error)alert(r.error.message)}catch(e){alert(e.message)}load()};
 $("#add").onclick=()=>edit(-1);
 $("#sf").innerHTML='<option value="">All stages</option>'+ST.concat(REJ).map(s=>`<option>${s}</option>`).join("");
-$("#q").oninput=table;$("#sf").onchange=table;$("#of").onchange=table;
+$("#q").oninput=table;$("#sf").onchange=table;$("#of").onchange=table;$("#rf").onchange=table;
 boot();
-</script></body></html>
-
 </script></body></html>
