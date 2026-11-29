@@ -4,7 +4,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--cd:#fff;--tx:#1b2430;--mu:#66707f;--bd:#e1e5eb;--ac:#1f6feb;--ok:#18794e;--bad:#c4372c;--wn:#a86a0a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}}
 :root[data-theme="dark"]{--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}
-[hidden]{display:none!important}*{box-sizing:border-box}#login{max-width:340px;margin:12vh auto;padding:16px}#login form{display:grid;gap:8px}#le{color:var(--bad);font-size:12px;min-height:16px}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[hidden]{display:none!important}tbody tr.sl{cursor:pointer}tbody tr.sl:hover{background:var(--bg)}*{box-sizing:border-box}#login{max-width:340px;margin:12vh auto;padding:16px}#login form{display:grid;gap:8px}#le{color:var(--bad);font-size:12px;min-height:16px}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:0 0 8px}
@@ -29,7 +29,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">AASC NEYH Voids HMO · live data from Supabase</div></div>
-<div><button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
+<div><button id="set" hidden>Settings</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
+<div id="jv">
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
 <div class="cd"><h2>By operative</h2><div class="ow"><table id="ops"></table></div></div></div>
@@ -37,6 +38,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
 <div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select></div>
 <div class="ow"><table id="jt"></table></div></div>
+</div>
+<section id="sv" hidden><div class="tb"><button id="bk">← Back to jobs</button></div>
+<div class="cd" style="margin-bottom:12px"><h2>Users and access</h2><div class="sub" style="margin-bottom:8px">Admin: everything, including Settings. Editor: add and edit jobs. Viewer: read only. Untick Active to block someone without deleting them.</div><div class="ow"><table id="ut"></table></div>
+<form id="nu" class="tb" style="margin-top:10px"><input id="ne" type="email" placeholder="New user email" required><input id="np" type="text" placeholder="Temporary password (8+ characters)" minlength="8" required><select id="nr"><option>viewer</option><option>editor</option><option>admin</option></select><button class="p">Add user</button></form></div>
+<div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
+<dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
 <dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
 </main>
 <script>
@@ -54,7 +61,34 @@ jobs=r.data.map(D);
 $("#of").innerHTML='<option value="">All operatives</option>'+[...new Set(jobs.map(person).filter(Boolean))].sort().map(s=>`<option>${esc(s)}</option>`).join("");
 render()}
 function show(on){$("#app").hidden=!on;$("#login").hidden=on}
-async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on)await load()}
+let ROLE=null,UID=null,SOR=[],sc=-1;
+async function loadRole(){const s=(await sb.auth.getSession()).data.session;UID=s.user.id;const r=await sb.from("profiles").select("role,active").eq("user_id",UID).maybeSingle();ROLE=r.data&&r.data.active?r.data.role:null;
+if(!ROLE){alert("Your account has no access. Please ask an administrator.");await sb.auth.signOut();show(false);return false}
+$("#set").hidden=ROLE!="admin";$("#add").hidden=ROLE=="viewer";return true}
+async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole())await load()}
+async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
+function view(v){$("#jv").hidden=v=="s";$("#sv").hidden=v!="s";$("#add").hidden=v=="s"||ROLE=="viewer";$("#set").hidden=v=="s"||ROLE!="admin";if(v=="s")loadSettings()}
+$("#set").onclick=()=>view("s");$("#bk").onclick=()=>view("j");
+async function loadSettings(){
+const u=await sb.from("profiles").select("*").order("email");
+$("#ut").innerHTML="<thead><tr><th>Email</th><th>Access</th><th>Active</th><th></th></tr></thead><tbody>"+(u.data||[]).map(p=>`<tr><td>${esc(p.email)}${p.user_id==UID?" (you)":""}</td><td><select data-u="${p.user_id}" data-f="role">${["admin","editor","viewer"].map(r=>`<option${r==p.role?" selected":""}>${r}</option>`).join("")}</select></td><td><input type="checkbox" data-u="${p.user_id}" data-f="active"${p.active?" checked":""}></td><td>${p.user_id==UID?"":`<button data-pw="${p.user_id}">Reset password</button> <button class="d" data-rm="${p.user_id}">Remove</button>`}</td></tr>`).join("")+"</tbody>";
+document.querySelectorAll("[data-f]").forEach(e=>e.onchange=async()=>{const r=await sb.from("profiles").update({[e.dataset.f]:e.dataset.f=="active"?e.checked:e.value}).eq("user_id",e.dataset.u);if(r.error)alert(r.error.message);loadSettings()});
+document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this user and their login?"))return;try{await fn({action:"delete",user_id:b.dataset.rm})}catch(e){alert(e.message)}loadSettings()});
+document.querySelectorAll("[data-pw]").forEach(b=>b.onclick=async()=>{const p=prompt("New password (at least 8 characters):");if(!p)return;try{await fn({action:"reset_password",user_id:b.dataset.pw,password:p});alert("Password changed")}catch(e){alert(e.message)}});
+const s=await sb.from("sor_codes").select("*").order("id");SOR=s.data||[];
+$("#st").innerHTML="<thead><tr><th>Code</th><th>Contract code</th><th>Description</th><th>Unit</th><th class=r>Rate</th></tr></thead><tbody>"+SOR.map((x,i)=>`<tr class="sl" data-s="${i}"><td>${esc(x.sor_code)}</td><td>${esc(x.contract_code)}</td><td>${esc(x.description)}</td><td>${esc(x.unit)}</td><td class=r>${x.rate==null?"":gbp(x.rate)}</td></tr>`).join("")+"</tbody>";
+document.querySelectorAll("tr.sl").forEach(r=>r.onclick=()=>sedit(+r.dataset.s))}
+$("#nu").onsubmit=async e=>{e.preventDefault();try{await fn({action:"create",email:$("#ne").value,password:$("#np").value,role:$("#nr").value});e.target.reset()}catch(x){alert(x.message)}loadSettings()};
+const SF=[["sor_code","SOR code"],["contract_code","Contract code"],["description","Description",,1],["unit","Unit"],["rate","Rate £","number"],["notes","Notes",,1]];
+function sedit(i){sc=i;const v=i<0?{}:SOR[i];
+$("#fm2").innerHTML=`<h2 class="w">${i<0?"Add":"Edit"} SOR code</h2>`+SF.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(v[k])}"></label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="sd">Delete</button>':""}<button type="button" id="sx">Cancel</button><button class="p">Save</button></div>`;
+$("#sx").onclick=()=>$("#dlg2").close();
+if(i>=0)$("#sd").onclick=async()=>{if(confirm("Delete this SOR code?")){const r=await sb.from("sor_codes").delete().eq("id",SOR[i].id);if(r.error)alert(r.error.message);$("#dlg2").close();loadSettings()}};
+$("#dlg2").showModal()}
+$("#fm2").onsubmit=async()=>{const o={};new FormData($("#fm2")).forEach((v,k)=>o[k]=v===""?null:(k=="rate"?+v:v));
+if(!o.sor_code||!o.description){alert("SOR code and description are required");return}
+const r=sc<0?await sb.from("sor_codes").insert(o):await sb.from("sor_codes").update(o).eq("id",SOR[sc].id);if(r.error)alert(r.error.message);loadSettings()};
+$("#sa").onclick=()=>sedit(-1);
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
 $("#out").onclick=async()=>{await sb.auth.signOut();jobs=[];show(false)};
 const ST=["Received","In progress","Signed off","PC submitted","Financial submitted","Financial accepted","Payer notice","Paid"];
@@ -89,7 +123,7 @@ $("#jt").innerHTML="<thead><tr><th>Job</th><th>Received</th><th>Address</th><th>
 document.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>edit(+r.dataset.i))}
 const F=[["job","Job number"],["date","Received","date"],["address","Address",,1],["contact","Mears contact"],["operator","Operative / rejection"],["claimed","Claimed £","number"],["wip","In progress","date"],["signed","Signed off","date"],["pcSub","PC submitted","date"],["pcRej","PC rejected","date"],["finSub","Financial submitted","date"],["finAcc","Financial accepted","date"],["notice","Payer notice ref"],["paid","Paid","date"],["comments","Comments",,1]];
 let cur=-1;
-function edit(i){cur=i;const j=i<0?{n:Math.max(0,...jobs.map(x=>x.n||0))+1,date:iso(new Date())}:jobs[i];
+function edit(i){if(ROLE=="viewer")return;cur=i;const j=i<0?{n:Math.max(0,...jobs.map(x=>x.n||0))+1,date:iso(new Date())}:jobs[i];
 $("#fm").innerHTML=F.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(j[k])}"></label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="del">Delete</button>':""}<button type="button" id="cx">Cancel</button><button type="submit" class="p">Save</button></div>`;
 $("#cx").onclick=()=>$("#dlg").close();
 if(i>=0)$("#del").onclick=async()=>{if(confirm("Delete this job?")){const r=await sb.from("jobs").delete().eq("id",jobs[i].id);if(r.error)alert(r.error.message);$("#dlg").close();load()}};
@@ -104,4 +138,6 @@ $("#add").onclick=()=>edit(-1);
 $("#sf").innerHTML='<option value="">All stages</option>'+ST.concat(REJ).map(s=>`<option>${s}</option>`).join("");
 $("#q").oninput=table;$("#sf").onchange=table;$("#of").onchange=table;
 boot();
+</script></body></html>
+
 </script></body></html>
