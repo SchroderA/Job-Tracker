@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Jobs Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--cd:#fff;--tx:#1b2430;--mu:#66707f;--bd:#e1e5eb;--ac:#1f6feb;--ok:#18794e;--bad:#c4372c;--wn:#a86a0a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}}
+:root[data-theme="dark"]{--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}
+[hidden]{display:none!important}*{box-sizing:border-box}#login{max-width:340px;margin:12vh auto;padding:16px}#login form{display:grid;gap:8px}#le{color:var(--bad);font-size:12px;min-height:16px}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:0 0 8px}
+.sub{color:var(--mu);font-size:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.k{font-size:22px;font-weight:650}.l{color:var(--mu);font-size:12px}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:12px}
+.ow{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px}td.r,th.r{text-align:right}tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:var(--bg)}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span:first-child{width:130px;font-size:12px;color:var(--mu)}
+.bar i{display:block;height:14px;background:var(--ac);border-radius:3px;min-width:2px}
+.pill{padding:2px 8px;border-radius:99px;font-size:11px;border:1px solid var(--bd)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.wn{color:var(--wn);border-color:var(--wn)}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{color:var(--bad)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tb input{flex:1;min-width:160px}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--tx);width:min(560px,94vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.f{display:grid;gap:8px;grid-template-columns:1fr 1fr}.f label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}.f .w{grid-column:1/-1}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+</style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
+<main id="app" hidden>
+<header><div><h1>Jobs Tracker</h1><div class="sub">AASC NEYH Voids HMO · live data from Supabase</div></div>
+<div><button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
+<div class="grid" id="kpi"></div>
+<div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
+<div class="cd"><h2>By operative</h2><div class="ow"><table id="ops"></table></div></div></div>
+<div class="two"><div class="cd"><h2>By week received</h2><div class="ow"><table id="wks"></table></div></div>
+<div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
+<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select></div>
+<div class="ow"><table id="jt"></table></div></div>
+<dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const sb=supabase.createClient("https://jhskdvwomltpapwresbv.supabase.co","sb_publishable_B4t20rY7L_RXOONXlmbrNw_VH_Qy-to");
+let jobs=[],OPS={};
+const D=r=>({id:r.id,n:r.serial_no,date:r.received_date,time:r.received_time,contact:r.mears_contact,job:r.job_number,address:r.address,operator:r.operatives?r.operatives.name:r.outcome_note,wip:r.wip_date,signed:r.signed_off_date,pcSub:r.pc_submitted_date,pcRej:r.pc_rejected_date,pcRes:r.pc_resubmitted_date,claimed:r.claimed_amount==null?null:+r.claimed_amount,finSub:r.fin_submitted_date,finAcc:r.fin_accepted_date,notice:r.payer_notice_ref,kpi:r.kpi_period,comments:r.comments,paid:r.paid_date});
+async function toRow(o){const rj=/cancel|reject/i.test(o.operator||"");let oid=null;
+if(o.operator&&!rj){oid=OPS[o.operator];if(!oid){const r=await sb.from("operatives").insert({name:o.operator}).select().single();if(r.error)throw r.error;oid=r.data.id;OPS[o.operator]=oid}}
+return{serial_no:o.n==null?null:String(o.n),received_date:o.date,mears_contact:o.contact,job_number:o.job,address:o.address,operative_id:oid,outcome:rj?(/cancel/i.test(o.operator)?"cancelled":"rejected"):null,outcome_note:rj?o.operator:null,wip_date:o.wip,signed_off_date:o.signed,pc_submitted_date:o.pcSub,pc_rejected_date:o.pcRej,pc_resubmitted_date:o.pcRes,claimed_amount:o.claimed,fin_submitted_date:o.finSub,fin_accepted_date:o.finAcc,payer_notice_ref:o.notice,kpi_period:o.kpi,comments:o.comments,paid_date:o.paid}}
+async function load(){const r=await sb.from("jobs").select("*, operatives(name)").order("received_date",{ascending:false}).limit(2000);
+if(r.error){alert(r.error.message);return}
+const ops=await sb.from("operatives").select("id,name");(ops.data||[]).forEach(x=>OPS[x.name]=x.id);
+jobs=r.data.map(D);
+$("#of").innerHTML='<option value="">All operatives</option>'+[...new Set(jobs.map(person).filter(Boolean))].sort().map(s=>`<option>${esc(s)}</option>`).join("");
+render()}
+function show(on){$("#app").hidden=!on;$("#login").hidden=on}
+async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on)await load()}
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
+$("#out").onclick=async()=>{await sb.auth.signOut();jobs=[];show(false)};
+const ST=["Received","In progress","Signed off","PC submitted","Financial submitted","Financial accepted","Payer notice","Paid"];
+const REJ="Rejected / cancelled";
+const stage=j=>/cancel|reject/i.test(j.operator||"")?REJ:j.paid?ST[7]:j.notice?ST[6]:j.finAcc?ST[5]:j.finSub?ST[4]:j.pcSub?ST[3]:j.signed?ST[2]:j.wip?ST[1]:ST[0];
+const gbp=n=>"£"+(n||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const dmy=d=>d?d.split("-").reverse().join("/"):"";
+const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const wk=d=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
+const age=j=>Math.floor((new Date(iso(new Date())+"T00:00:00")-new Date(j.date+"T00:00:00"))/864e5);
+const person=j=>/cancel|reject/i.test(j.operator||"")?"":(j.operator||"");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=s=>s==REJ?"bad":s=="Paid"||s=="Payer notice"||s=="Financial accepted"?"ok":s=="Received"?"wn":"";
+function render(){
+const live=jobs.filter(j=>stage(j)!=REJ),paidJ=live.filter(j=>j.paid),acc=live.filter(j=>j.finAcc&&!j.paid),oth=live.filter(j=>!j.finAcc);
+const sum=a=>a.reduce((t,j)=>t+(+j.claimed||0),0);
+const rej=jobs.filter(j=>j.pcRej).length,rc=jobs.length-live.length;
+$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(live)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[rej,"Practical completion rejections"],[rc,"Rejected / cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+const cnt={};jobs.forEach(j=>{const s=stage(j);cnt[s]=(cnt[s]||0)+1});const mx=Math.max(1,...Object.values(cnt));
+$("#pipe").innerHTML=ST.concat(REJ).map(s=>`<div class="bar"><span>${s}</span><i style="width:${(cnt[s]||0)/mx*60}%"></i><span>${cnt[s]||0}</span></div>`).join("");
+const ops={};live.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++});
+$("#ops").innerHTML="<thead><tr><th>Operative</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Avg</th><th class=r>PC rejections</th></tr></thead><tbody>"+Object.entries(ops).map(([o,x])=>`<tr><td>${esc(o)}</td><td class=r>${x.n}</td><td class=r>${gbp(x.v)}</td><td class=r>${x.n?gbp(x.v/x.n):""}</td><td class=r>${x.r}</td></tr>`).join("")+"</tbody>";
+const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0,v:0};w[k].n++;w[k].v+=stage(j)==REJ?0:(+j.claimed||0)});
+$("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
+const old=live.filter(j=>!j.signed&&age(j)>3),nf=live.filter(j=>j.signed&&!j.finSub&&age(j)>14);
+$("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not signed off</p><p><b>${nf.length}</b> jobs signed off with no financial completion submitted after 14 days</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
+table()}
+function table(){
+const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value;
+const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||""));
+$("#jt").innerHTML="<thead><tr><th>Job</th><th>Received</th><th>Address</th><th>Operative</th><th>Stage</th><th class=r>Claimed</th><th class=r>Age (d)</th></tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.job)}</td><td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j)||j.operator)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td class=r>${j.paid?"":age(j)}</td></tr>`}).join("")+"</tbody>";
+document.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>edit(+r.dataset.i))}
+const F=[["job","Job number"],["date","Received","date"],["address","Address",,1],["contact","Mears contact"],["operator","Operative / rejection"],["claimed","Claimed £","number"],["wip","In progress","date"],["signed","Signed off","date"],["pcSub","PC submitted","date"],["pcRej","PC rejected","date"],["finSub","Financial submitted","date"],["finAcc","Financial accepted","date"],["notice","Payer notice ref"],["paid","Paid","date"],["comments","Comments",,1]];
+let cur=-1;
+function edit(i){cur=i;const j=i<0?{n:Math.max(0,...jobs.map(x=>x.n||0))+1,date:iso(new Date())}:jobs[i];
+$("#fm").innerHTML=F.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(j[k])}"></label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="del">Delete</button>':""}<button type="button" id="cx">Cancel</button><button type="submit" class="p">Save</button></div>`;
+$("#cx").onclick=()=>$("#dlg").close();
+if(i>=0)$("#del").onclick=async()=>{if(confirm("Delete this job?")){const r=await sb.from("jobs").delete().eq("id",jobs[i].id);if(r.error)alert(r.error.message);$("#dlg").close();load()}};
+$("#dlg").showModal()}
+$("#fm").onsubmit=async()=>{try{const o=cur<0?{}:{...jobs[cur]};
+new FormData($("#fm")).forEach((v,k)=>{o[k]=v===""?null:(k=="claimed"?+v:v)});
+const row=await toRow(o);
+let r;if(cur<0){row.serial_no=String(Math.max(0,...jobs.map(j=>parseInt(j.n)||0))+1);r=await sb.from("jobs").insert(row)}
+else{row.updated_at=new Date().toISOString();r=await sb.from("jobs").update(row).eq("id",jobs[cur].id)}
+if(r.error)alert(r.error.message)}catch(e){alert(e.message)}load()};
+$("#add").onclick=()=>edit(-1);
+$("#sf").innerHTML='<option value="">All stages</option>'+ST.concat(REJ).map(s=>`<option>${s}</option>`).join("");
+$("#q").oninput=table;$("#sf").onchange=table;$("#of").onchange=table;
+boot();
+</script></body></html>
