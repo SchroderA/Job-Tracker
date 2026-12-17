@@ -4,7 +4,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--cd:#fff;--tx:#1b2430;--mu:#66707f;--bd:#e1e5eb;--ac:#1f6feb;--ok:#18794e;--bad:#c4372c;--wn:#a86a0a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}}
 :root[data-theme="dark"]{--bg:#11151b;--cd:#1a2029;--tx:#e8ecf2;--mu:#9aa5b5;--bd:#2b3441;--ac:#5b9bff;--ok:#4cc38a;--bad:#ff7b72;--wn:#e3b04b}
-[hidden]{display:none!important}tbody tr.sl{cursor:pointer}tbody tr.sl:hover{background:var(--bg)}button.on{border-color:var(--ac);color:var(--ac)}a.lk{color:var(--ac);cursor:pointer;text-decoration:underline}tbody tr.cl2{cursor:pointer}tbody tr.cl2:hover{background:var(--bg)}tbody tr.tl{cursor:pointer}tbody tr.tl:hover{background:var(--bg)}*{box-sizing:border-box}#login{max-width:340px;margin:12vh auto;padding:16px}#login form{display:grid;gap:8px}#le{color:var(--bad);font-size:12px;min-height:16px}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[hidden]{display:none!important}tbody tr.sl{cursor:pointer}tbody tr.sl:hover{background:var(--bg)}button.on{border-color:var(--ac);color:var(--ac)}tbody tr.ki{cursor:pointer}tbody tr.ki:hover{background:var(--bg)}a.lk{color:var(--ac);cursor:pointer;text-decoration:underline}tbody tr.cl2{cursor:pointer}tbody tr.cl2:hover{background:var(--bg)}tbody tr.tl{cursor:pointer}tbody tr.tl:hover{background:var(--bg)}*{box-sizing:border-box}#login{max-width:340px;margin:12vh auto;padding:16px}#login form{display:grid;gap:8px}#le{color:var(--bad);font-size:12px;min-height:16px}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 h1{font-size:20px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:0 0 8px}
@@ -29,7 +29,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
-<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="set" hidden>Settings</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
+<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
@@ -47,13 +47,22 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="cd"><h2>Contracts</h2><div class="tb"><button id="cta">+ Add contract</button></div><div class="ow"><table id="ctt"></table></div></div></div>
 <div class="two"><div class="cd"><h2>Operatives</h2><div class="sub" style="margin-bottom:8px">These appear in the Operative dropdown on jobs.</div><div class="ow"><table id="ot"></table></div><form id="oa" class="tb" style="margin-top:10px"><input id="on" placeholder="New operative name" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>Rejection reasons</h2><div class="sub" style="margin-bottom:8px">These appear in the Rejection dropdown on jobs.</div><div class="ow"><table id="rt"></table></div><form id="ra" class="tb" style="margin-top:10px"><input id="rn" placeholder="New reason, e.g. Rejected - Access" required><select id="rk"><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select><button class="p">Add</button></form></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Stock locations</h2><div class="sub" style="margin-bottom:8px">Where stock is held (warehouse, people, vans). Each active location is a column on the Stock Control page.</div><div class="ow"><table id="slt"></table></div><form id="sla" class="tb" style="margin-top:10px"><input id="sln" placeholder="New location, e.g. Van 2" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
 <section id="ov" hidden><div class="grid" id="ok"></div><div class="cd"><h2>Clients and contracts</h2><div class="sub" style="margin-bottom:8px">Combined view of everything. Use the selector at the top to focus Jobs and Timesheet on one client or contract.</div><div class="ow"><table id="oc"></table></div></div></section>
+<section id="kv" hidden>
+<div class="grid" id="kk"></div>
+<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow"><table id="kt"></table></div></div>
+<div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
+<div class="cd"><h2>Recent movements</h2><div class="ow"><table id="kl"></table></div></div>
+<datalist id="kcat"></datalist></section>
 <section id="tv" hidden>
 <div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button></div>
 <div class="grid" id="tk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Daily timesheet</h2><div class="sub" style="margin-bottom:8px">Start = first report started. Finish = last report emailed. <span id="tn2">Click a day to enter or edit times.</span></div><div class="ow"><table id="td"></table></div></div>
 <div class="cd"><h2>Weekly summary</h2><div class="ow"><table id="tws"></table></div></div></section>
+<dialog id="dlg6"><form method="dialog" id="fm6" class="f"></form></dialog>
+<dialog id="dlg7"><form method="dialog" id="fm7" class="f"></form></dialog>
 <dialog id="dlg5" style="width:min(920px,96vw)"><form method="dialog" id="rj5" class="f"></form></dialog>
 <dialog id="dlg4"><form method="dialog" id="fm4" class="f"></form></dialog>
 <dialog id="dlg3"><form method="dialog" id="fm3" class="f"></form></dialog>
@@ -81,8 +90,8 @@ if(!ROLE){alert("Your account has no access. Please ask an administrator.");awai
 view("o");return true}
 async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole())await load()}
 async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
-function view(v){$("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#sc").hidden=v=="o"||v=="s";$("#add").hidden=v!="j"||ROLE=="viewer";$("#set").hidden=ROLE!="admin";["no","nj","nt","set"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","s"][i]?"on":"");if(v=="s")loadSettings();if(v=="t")loadTs();if(v=="o")renderOv()}
-$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#bk").onclick=()=>{view("j");load()};
+function view(v){$("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#kv").hidden=v!="k";$("#sc").hidden=v=="o"||v=="s"||v=="k";$("#add").hidden=v!="j"||ROLE=="viewer";$("#set").hidden=ROLE!="admin";["no","nj","nt","nk","set"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s"][i]?"on":"");if(v=="s")loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock()}
+$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#bk").onclick=()=>{view("j");load()};
 async function loadSettings(){
 const u=await sb.from("profiles").select("*").order("email");
 $("#ut").innerHTML="<thead><tr><th>Email</th><th>Access</th><th>Active</th><th></th></tr></thead><tbody>"+(u.data||[]).map(p=>`<tr><td>${esc(p.email)}${p.user_id==UID?" (you)":""}</td><td><select data-u="${p.user_id}" data-f="role">${["admin","editor","viewer"].map(r=>`<option${r==p.role?" selected":""}>${r}</option>`).join("")}</select></td><td><input type="checkbox" data-u="${p.user_id}" data-f="active"${p.active?" checked":""}></td><td>${p.user_id==UID?"":`<button data-pw="${p.user_id}">Reset password</button> <button class="d" data-rm="${p.user_id}">Remove</button>`}</td></tr>`).join("")+"</tbody>";
@@ -106,6 +115,75 @@ $("#sa").onclick=()=>sedit(-1);
 function showRej(name){const a=jobs.filter(j=>j.rejection==name).sort((x,y)=>(y.rejDate||"").localeCompare(x.rejDate||""));
 $("#rj5").innerHTML=`<h2 class="w">${esc(name)} – ${a.length} job${a.length==1?"":"s"}</h2><div class="ow w"><table><thead><tr><th>Date rejected</th><th>Job</th>${MC()?"<th>Contract</th>":""}<th>Address</th><th>Operative</th><th class=r>Claimed</th><th>Comments</th></tr></thead><tbody>${a.map(j=>`<tr><td>${j.rejDate?dmy(j.rejDate):"not recorded"}</td><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${esc(j.address)}</td><td>${esc(j.operator)}</td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td style="white-space:normal">${esc(j.comments)}</td></tr>`).join("")}</tbody></table></div><div class="ft w"><button type="button" id="cx5">Close</button></div>`;
 $("#cx5").onclick=()=>$("#dlg5").close();$("#dlg5").showModal()}
+let ITEMS=[],LOCS=[],LV=[],SM={},MV=[],USE=[],IM={},LM={},kid=null;
+const CN=["new","good","used"];
+async function loadStock(){const d90=addD(iso(new Date()),-90);
+const [a,b,c,d,e]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_movements").select("*").order("move_date",{ascending:false}).order("id",{ascending:false}).limit(100),sb.from("stock_usage").select("*").gte("week",d90)]);
+const er=[a,b,c,d,e].find(x=>x.error);if(er){alert(er.error.message);return}
+ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));MV=d.data||[];USE=e.data||[];
+IM={};ITEMS.forEach(i=>IM[i.id]=i);LM={};LOCS.forEach(l=>LM[l.id]=l);
+SM={};LV.forEach(x=>{const s=SM[x.item_id]=SM[x.item_id]||{t:0,new:0,good:0,used:0,l:{}};s.t+=x.on_hand;s[x.condition]+=x.on_hand;const L=s.l[x.location_id]=s.l[x.location_id]||{};L[x.condition]=(L[x.condition]||0)+x.on_hand});
+renderStock()}
+const tot=i=>(SM[i.id]||{t:0}).t;
+const kst=i=>{const q=tot(i);return q<=0?"Out":q<=+i.critical_level?"Critical":q<=+i.reorder_level?"Re-order":"OK"};
+const kcls=s=>s=="OK"?"ok":s=="Re-order"?"wn":"bad";
+const lt=L=>L?CN.filter(c=>L[c]).map(c=>L[c]+" "+c).join(", "):"";
+const avail=(it,lo,cn)=>(LV.find(x=>x.item_id==it&&x.location_id==lo&&x.condition==cn)||{on_hand:0}).on_hand;
+const klabel=m=>m.kind=="move"?(m.qty_change<0?"Moved out":"Moved in"):({in:"Received",out:"Used",adjust:"Adjustment"})[m.kind];
+function renderStock(){
+const act=ITEMS.filter(i=>i.active),AL=LOCS.filter(l=>l.active);let val=0,ro=0,cr=0,un=0,us=0;
+act.forEach(i=>{const s=kst(i),q=tot(i);val+=Math.max(q,0)*(+i.unit_cost||0);if(s=="Re-order")ro++;if(s=="Critical"||s=="Out")cr++;un+=q;us+=(SM[i.id]||{used:0}).used});
+$("#kk").innerHTML=[[act.length,"Items tracked"],[un,"Units in stock"],[us,"Of which used"],[gbp(val),"Stock value"],[ro,"Items to re-order"],[cr,"Critical or out"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+$("#kai").hidden=$("#kam").hidden=ROLE=="viewer";
+const cats=[...new Set(ITEMS.map(i=>i.category).filter(Boolean))].sort(),cv=$("#kc").value,lv=$("#kloc").value;
+$("#kcat").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+$("#kc").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option${c==cv?" selected":""}>${esc(c)}</option>`).join("");
+$("#kloc").innerHTML='<option value="">All locations</option>'+AL.map(l=>`<option value="${l.id}"${l.id==lv?" selected":""}>${esc(l.name)}</option>`).join("");
+const q=$("#kq").value.toLowerCase(),sf=$("#ks").value,cf=$("#kc").value,lf=$("#kloc").value;
+const rows=ITEMS.filter(i=>(sf=="Inactive"?!i.active:i.active&&(!sf||kst(i)==sf))&&(!cf||i.category==cf)&&(!lf||(((SM[i.id]||{l:{}}).l[lf])&&Object.values(SM[i.id].l[lf]).some(v=>v)))&&(!q||(i.name+" "+(i.sku||"")).toLowerCase().includes(q)));
+$("#kt").innerHTML="<thead><tr><th>Item</th><th>Category</th>"+AL.map(l=>`<th>${esc(l.name)}</th>`).join("")+"<th class=r>New</th><th class=r>Good</th><th class=r>Used</th><th class=r>Total</th><th>Status</th><th class=r>Value</th><th></th></tr></thead><tbody>"+rows.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},st=kst(i);return `<tr class="ki" data-i="${i.id}"><td>${esc(i.name)}</td><td>${esc(i.category)}</td>${AL.map(l=>`<td>${lt(s.l[l.id])}</td>`).join("")}<td class=r>${s.new||""}</td><td class=r>${s.good||""}</td><td class=r>${s.used||""}</td><td class=r${s.t<0?' style="color:var(--bad)"':""}>${s.t} ${esc(i.unit)}</td><td><span class="pill ${kcls(st)}">${st}</span></td><td class=r>${gbp(Math.max(s.t,0)*(+i.unit_cost||0))}</td><td style="white-space:nowrap">${ROLE=="viewer"||!i.active?"":`<button data-mi="${i.id}" data-mk="in">+ In</button> <button data-mi="${i.id}" data-mk="out">− Out</button> <button data-mi="${i.id}" data-mk="move">Move</button>`}</td></tr>`}).join("")+"</tbody>"+(rows.length?"":`<tbody><tr><td colspan=${AL.length+9} class=sub>No items to show.</td></tr></tbody>`);
+const byC={},byI={};USE.forEach(u=>{const k=u.contract_id||0;byC[k]=byC[k]||{c:0,i:new Set()};byC[k].c+=+u.cost;byC[k].i.add(u.item_id);byI[u.item_id]=byI[u.item_id]||{q:0,c:0};byI[u.item_id].q+=+u.qty_used;byI[u.item_id].c+=+u.cost});
+$("#ku").innerHTML="<thead><tr><th>Contract</th><th class=r>Different items</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byC).sort((x,y)=>y[1].c-x[1].c).map(([k,x])=>`<tr><td>${esc(k==0?"No contract recorded":clabel(CTM[k]||{name:"Unknown"}))}</td><td class=r>${x.i.size}</td><td class=r>${gbp(x.c)}</td></tr>`).join("")+"</tbody>";
+$("#kmu").innerHTML="<thead><tr><th>Item</th><th class=r>Used</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byI).sort((x,y)=>y[1].c-x[1].c||y[1].q-x[1].q).slice(0,10).map(([k,x])=>{const i=IM[k]||{};return `<tr><td>${esc(i.name)}</td><td class=r>${x.q} ${esc(i.unit)}</td><td class=r>${gbp(x.c)}</td></tr>`}).join("")+"</tbody>";
+$("#kl").innerHTML="<thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th>Contract</th><th>Reference</th><th>Notes</th><th></th></tr></thead><tbody>"+MV.map(m=>{const i=IM[m.item_id]||{};return `<tr><td>${dmy(m.move_date)}</td><td>${esc(i.name)}</td><td>${klabel(m)}</td><td>${esc((LM[m.location_id]||{}).name)}</td><td>${m.condition}</td><td class=r>${m.qty_change>0?"+":""}${+m.qty_change} ${esc(i.unit)}</td><td>${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td>${esc(m.reference)}</td><td style="white-space:normal">${esc(m.notes)}</td><td>${ROLE=="admin"?`<button class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`}).join("")+"</tbody>";
+document.querySelectorAll("tr.ki").forEach(r=>r.onclick=()=>kedit(+r.dataset.i));
+document.querySelectorAll("[data-mi]").forEach(b=>b.onclick=e=>{e.stopPropagation();mmove(+b.dataset.mi,b.dataset.mk)});
+document.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this movement? Stock levels will change. For a correction, an adjustment is usually better."))return;const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error)alert(r.error.message);loadStock()})}
+$("#kq").oninput=renderStock;$("#kc").onchange=renderStock;$("#ks").onchange=renderStock;$("#kloc").onchange=renderStock;
+const KF=[["sku","Code / SKU"],["name","Item name"],["category","Category","list"],["unit","Unit (each, box, roll)"],["supplier","Supplier"],["unit_cost","Unit cost £","number"],["reorder_level","Re-order level (total stock)","number"],["critical_level","Critical level (total stock)","number"]];
+function kedit(id){if(ROLE=="viewer")return;kid=id||null;const i=id?IM[id]:{unit:"each",active:true,reorder_level:0,critical_level:0};
+$("#fm6").innerHTML=`<h2 class="w">${id?"Edit":"Add"} stock item</h2>`+KF.map(([k,l,ty])=>`<label${k=="name"?' class="w"':""}>${l}<input name="${k}" type="${ty=="list"?"text":ty||"text"}"${ty=="list"?' list="kcat"':""} step="0.01" value="${esc(i[k])}"></label>`).join("")+`<label>Active<select name="active"><option value="true"${i.active?" selected":""}>Yes</option><option value="false"${i.active?"":" selected"}>No</option></select></label><div class="sub w">Status turns to Re-order when total stock (all locations and conditions) falls to the re-order level, and Critical at or below the critical level.</div><label class="w">Notes<textarea name="notes" rows="2">${esc(i.notes)}</textarea></label><div class="ft w">${id&&ROLE=="admin"?'<button type="button" class="d" id="kdel">Delete</button>':""}<button type="button" id="kx">Cancel</button><button class="p">Save</button></div>`;
+$("#kx").onclick=()=>$("#dlg6").close();
+if(id&&ROLE=="admin")$("#kdel").onclick=async()=>{if(confirm("Delete this item?")){const r=await sb.from("stock_items").delete().eq("id",id);if(r.error)alert(r.error.code=="23503"?"This item has stock movements, so it cannot be deleted. Set it to inactive instead.":r.error.message);$("#dlg6").close();loadStock()}};
+$("#dlg6").showModal()}
+$("#fm6").onsubmit=async()=>{const o={};new FormData($("#fm6")).forEach((v,k)=>o[k]=v===""?null:v);
+["unit_cost","reorder_level","critical_level"].forEach(k=>{if(o[k]!=null)o[k]=+o[k]});
+if(o.reorder_level==null)o.reorder_level=0;if(o.critical_level==null)o.critical_level=0;if(!o.unit)o.unit="each";o.active=o.active=="true";o.updated_at=new Date().toISOString();
+if(!o.name){alert("Item name is required");return}
+const r=kid?await sb.from("stock_items").update(o).eq("id",kid):await sb.from("stock_items").insert(o);if(r.error)alert(r.error.message);loadStock()};
+function mmove(itemId,kind){if(ROLE=="viewer")return;
+const opts=ITEMS.filter(i=>i.active).map(i=>`<option value="${i.id}"${i.id==itemId?" selected":""}>${esc(i.name)}</option>`).join("");
+if(!opts){alert("Add a stock item first");return}
+const AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in Settings first");return}
+const lo=()=>AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=s=>CN.map(c=>`<option${c==s?" selected":""}>${c}</option>`).join("");
+const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
+$("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="0.01" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
+const sync=()=>{const k=$("#mk").value;document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example new to used).":""};
+$("#mk").value=kind||"in";$("#mk").onchange=sync;sync();
+$("#mx").onclick=()=>$("#dlg7").close();$("#dlg7").showModal()}
+$("#fm7").onsubmit=async()=>{const o={};new FormData($("#fm7")).forEach((v,k)=>o[k]=v===""?null:v);const q=+o.qty,k=o.kind;
+if(!o.item_id||!q){alert("Choose an item and enter a quantity");return}
+const it=+o.item_id,lo=+o.location_id,cn=o.condition,a=Math.abs(q);
+const base={item_id:it,move_date:o.move_date||iso(new Date()),reference:o.reference,notes:o.notes,unit_cost:(IM[it]||{}).unit_cost};
+let rows;
+if(k=="move"){const tl=+o.to_location_id,tc=o.to_condition;if(tl==lo&&tc==cn){alert("Choose a different location or condition to move to");return}
+if(a>avail(it,lo,cn)&&!confirm("Only "+avail(it,lo,cn)+" recorded there. Continue anyway?"))return;
+const b=crypto.randomUUID();rows=[{...base,kind:"move",location_id:lo,condition:cn,qty_change:-a,batch_id:b},{...base,kind:"move",location_id:tl,condition:tc,qty_change:a,batch_id:b}]}
+else{if(k=="out"&&a>avail(it,lo,cn)&&!confirm("Only "+avail(it,lo,cn)+" recorded there. Continue anyway?"))return;
+rows=[{...base,kind:k,location_id:lo,condition:cn,qty_change:k=="in"?a:k=="out"?-a:q,contract_id:k=="out"&&o.contract_id?+o.contract_id:null}]}
+const r=await sb.from("stock_movements").insert(rows);if(r.error)alert(r.error.message);loadStock()};
+$("#kai").onclick=()=>kedit(0);$("#kam").onclick=()=>mmove(null,"in");
+$("#sla").onsubmit=async e=>{e.preventDefault();const n=await sb.from("stock_locations").select("id",{count:"exact",head:true});const r=await sb.from("stock_locations").insert({name:$("#sln").value.trim(),sort_order:(n.count||0)+1});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 const clabel=c=>{const k=CL.find(x=>x.id==c.client_id);return (k?k.name+" – ":"")+c.name};
 function inScope(j){if(!SC)return true;const p=SC.split(":"),c=CTM[j.cid];return p[0]=="c"?j.cid==p[1]:!!c&&c.client_id==p[1]}
 function scopeIds(){return CT.filter(c=>!SC||(SC.startsWith("c:")?c.id==SC.slice(2):c.client_id==SC.slice(2))).map(c=>c.id)}
@@ -174,12 +252,12 @@ if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this day?")){const x=awa
 $("#dlg3").showModal()}
 $("#fm3").onsubmit=async()=>{const o={};new FormData($("#fm3")).forEach((v,k)=>o[k]=v===""?null:v);o.updated_at=new Date().toISOString();
 const x=await sb.from("timesheet_days").upsert(o,{onConflict:"contract_id,work_date"});if(x.error)alert(x.error.message);loadTs()};
-async function loadLists(){for(const [tb,el,k] of [["operatives","#ot",0],["rejection_reasons","#rt",1],["clients","#clt",0]]){
+async function loadLists(){for(const [tb,el,k] of [["operatives","#ot",0],["rejection_reasons","#rt",1],["clients","#clt",0],["stock_locations","#slt",0]]){
 const r=await sb.from(tb).select("*").order("name");
 $(el).innerHTML="<thead><tr><th>Name</th>"+(k?"<th>Type</th>":"")+"<th>Active</th><th></th></tr></thead><tbody>"+(r.data||[]).map(x=>`<tr><td><input data-lt="${tb}" data-id="${x.id}" data-lf="name" value="${esc(x.name)}"></td>${k?`<td><select data-lt="${tb}" data-id="${x.id}" data-lf="kind"><option${x.kind=="rejected"?" selected":""}>rejected</option><option${x.kind=="cancelled"?" selected":""}>cancelled</option></select></td>`:""}<td><input type="checkbox" data-lt="${tb}" data-id="${x.id}" data-lf="active"${x.active?" checked":""}></td><td><button class="d" data-ld="${tb}" data-id="${x.id}">Delete</button></td></tr>`).join("")+"</tbody>"}
 renderCt();
 document.querySelectorAll("[data-lf]").forEach(e=>e.onchange=async()=>{const v=e.dataset.lf=="active"?e.checked:e.value.trim();if(v===""){alert("Name cannot be empty");loadLists();return}const r=await sb.from(e.dataset.lt).update({[e.dataset.lf]:v}).eq("id",e.dataset.id);if(r.error)alert(r.error.message);loadLists()});
-document.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry?"))return;const r=await sb.from(b.dataset.ld).delete().eq("id",b.dataset.id);if(r.error)alert(r.error.code=="23503"?"It is used by existing jobs, so it cannot be deleted. Untick Active instead.":r.error.message);loadLists()})}
+document.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry?"))return;const r=await sb.from(b.dataset.ld).delete().eq("id",b.dataset.id);if(r.error)alert(r.error.code=="23503"?"It is already in use, so it cannot be deleted. Untick Active instead.":r.error.message);loadLists()})}
 $("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives").insert({name:$("#on").value.trim()});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#ra").onsubmit=async e=>{e.preventDefault();const r=await sb.from("rejection_reasons").insert({name:$("#rn").value.trim(),kind:$("#rk").value});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
