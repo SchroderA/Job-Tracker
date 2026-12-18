@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0f1e"><title>Jobs Tracker</title>
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0f1e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Job Tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Jobs Tracker</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -53,6 +53,49 @@ dialog::backdrop{background:rgba(3,6,18,.72);backdrop-filter:blur(2px)}
 .grid>.cd.clk:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(251,191,36,.25),0 6px 18px rgba(0,0,0,.45)}
 .grid>.cd.clk.on{outline:2px solid #fbbf24;box-shadow:0 0 22px rgba(251,191,36,.4)}
 .star{cursor:pointer;color:#fbbf24;font-size:17px;margin-right:6px;user-select:none}.star.off{color:#6b7aa3}.star.ro{cursor:default}
+@media (max-width:720px){
+main{padding:10px max(10px,env(safe-area-inset-right)) 28px max(10px,env(safe-area-inset-left))}
+header{padding:10px 12px;gap:8px}
+header>div:last-child{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
+#kk{grid-template-columns:repeat(2,1fr)}
+#kk>.cd.clk{grid-column:1/-1;order:-1}
+#kv .tb,#av .tb{gap:8px}
+#kv .tb>input,#av .tb>input{flex:1 1 100%}
+#kv .tb>select{flex:1 1 calc(50% - 4px)}
+#kv .tb>button,#av .tb>button{flex:1 1 calc(50% - 4px);min-height:44px}
+#kv input,#kv select,#av input,#dlg6 input,#dlg6 select,#dlg7 input,#dlg7 select,#dlg8 input,#dlg8 select{font-size:16px;min-height:44px}
+#kv textarea,#av textarea,#dlg6 textarea,#dlg7 textarea,#dlg8 textarea{font-size:16px}
+.ow.cards{border:0;background:none;overflow:visible}
+#kt,#kt tbody,#at,#at tbody{display:block}
+#kt thead,#at thead{display:none}
+#kt tr.ki,#at tr.sp{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px;margin:0 0 12px;border:1px solid var(--bd);border-left:5px solid #34d399;border-radius:12px;background:linear-gradient(180deg,#1a2342,#131a31);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#kt tr.ki.s-low{border-left-color:#fbbf24}
+#kt tr.ki.s-crit{border-left-color:#fb7185}
+#at tr.sp{border-left-color:#a78bfa}
+#kt td,#at td{display:block;border:0!important;padding:2px 0;white-space:normal!important;background:none!important;text-align:left}
+#kt td.nm,#at td.nm{grid-column:1;font-size:17px;font-weight:600}
+#kt td.st{grid-column:2;grid-row:1;text-align:right}
+#kt td.cat{grid-column:1/-1;color:var(--mu);font-size:12px}
+#kt td.loc{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+#kt td.loc::before{content:attr(data-l);color:var(--mu)}
+#kt td.tot,#kt td.val{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:600;padding-top:4px}
+#kt td.tot::before,#kt td.val::before{content:attr(data-l);color:var(--mu);font-weight:400}
+#kt td.cnd,#kt td.val.zero{display:none}
+#kt td:empty,#at td:empty{display:none}
+#kt td.act{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+#kt td.act button{flex:1;min-height:46px;font-size:15px}
+#kt td[colspan]{grid-column:1/-1}
+#at td.fld{grid-column:1/-1;padding:5px 0}
+#at td.fld::before{content:attr(data-l);display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+#at a.tel{display:inline-block;padding:6px 0;font-size:17px}
+#at a.tel::before{content:"📞 "}
+.star{font-size:26px;margin-right:8px}
+#dlg6,#dlg7,#dlg8{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+#fm6,#fm7,#fm8{grid-template-columns:1fr}
+#dlg6 .ft,#dlg7 .ft,#dlg8 .ft{position:sticky;bottom:0;background:#111830;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#dlg6 .ft button,#dlg7 .ft button,#dlg8 .ft button{flex:1;min-height:48px;font-size:16px}
+}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
@@ -77,10 +120,10 @@ dialog::backdrop{background:rgba(3,6,18,.72);backdrop-filter:blur(2px)}
 <div class="cd" style="margin-bottom:12px"><h2>Stock locations</h2><div class="sub" style="margin-bottom:8px">Where stock is held (warehouse, people, vans). Each active location is a column on the Stock Control page.</div><div class="ow"><table id="slt"></table></div><form id="sla" class="tb" style="margin-top:10px"><input id="sln" placeholder="New location, e.g. Van 2" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
 <section id="ov" hidden><div class="grid" id="ok"></div><div class="cd"><h2>Clients and contracts</h2><div class="sub" style="margin-bottom:8px">Combined view of everything. Use the selector at the top to focus Jobs and Timesheet on one client or contract.</div><div class="ow"><table id="oc"></table></div></div></section>
-<section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button class="p" id="aadd">+ Add supplier</button></div><div class="ow"><table id="at"></table></div></div></section>
+<section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
 <section id="kv" hidden>
 <div class="grid" id="kk"></div>
-<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow"><table id="kt"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <div class="cd"><h2>Recent movements</h2><div class="ow"><table id="kl"></table></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist></section>
@@ -188,7 +231,7 @@ $("#kc").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<opti
 $("#kloc").innerHTML='<option value="">All locations</option>'+AL.map(l=>`<option value="${l.id}"${l.id==lv?" selected":""}>${esc(l.name)}</option>`).join("");
 const q=$("#kq").value.toLowerCase(),sf=$("#ks").value,cf=$("#kc").value,lf=$("#kloc").value;
 const rows=ITEMS.filter(i=>(sf=="Inactive"?!i.active:i.active&&(!sf||kst(i)==sf))&&(!cf||i.category==cf)&&(!lf||(((SM[i.id]||{l:{}}).l[lf])&&Object.values(SM[i.id].l[lf]).some(v=>v)))&&(!FAVF||i.favorite)&&(!q||(i.name+" "+(i.sku||"")).toLowerCase().includes(q)));
-$("#kt").innerHTML="<thead><tr><th>Item</th><th>Category</th>"+AL.map(l=>`<th>${esc(l.name)}</th>`).join("")+"<th class=r>New</th><th class=r>Good</th><th class=r>Used</th><th class=r>Total</th><th>Status</th><th class=r>Value</th><th></th></tr></thead><tbody>"+rows.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},st=kst(i);return `<tr class="ki" data-i="${i.id}"><td><span class="star${i.favorite?"":" off"}${can("stock","edit")?"":" ro"}" data-star="${i.id}" title="${i.favorite?"Remove from favorites":"Add to favorites"}">${i.favorite?"★":"☆"}</span>${esc(i.name)}</td><td>${esc(i.category)}</td>${AL.map(l=>`<td>${lt(s.l[l.id])}</td>`).join("")}<td class=r>${s.new||""}</td><td class=r>${s.good||""}</td><td class=r>${s.used||""}</td><td class=r${s.t<0?' style="color:var(--bad)"':""}>${s.t} ${esc(i.unit)}</td><td><span class="pill ${kcls(st)}">${st}</span></td><td class=r>${gbp(Math.max(s.t,0)*(+i.unit_cost||0))}</td><td style="white-space:nowrap">${!can("stock","edit")||!i.active?"":`<button data-mi="${i.id}" data-mk="in">+ In</button> <button data-mi="${i.id}" data-mk="out">− Out</button> <button data-mi="${i.id}" data-mk="move">Move</button>`}</td></tr>`}).join("")+"</tbody>"+(rows.length?"":`<tbody><tr><td colspan=${AL.length+9} class=sub>${FAVF?"No favorites yet. Click the ☆ next to an item to add it.":"No items to show."}</td></tr></tbody>`);
+$("#kt").innerHTML="<thead><tr><th>Item</th><th>Category</th>"+AL.map(l=>`<th>${esc(l.name)}</th>`).join("")+"<th class=r>New</th><th class=r>Good</th><th class=r>Used</th><th class=r>Total</th><th>Status</th><th class=r>Value</th><th></th></tr></thead><tbody>"+rows.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},st=kst(i);return `<tr class="ki ${st=="OK"?"s-ok":st=="Re-order"?"s-low":"s-crit"}" data-i="${i.id}"><td class="nm"><span class="star${i.favorite?"":" off"}${can("stock","edit")?"":" ro"}" data-star="${i.id}" title="${i.favorite?"Remove from favorites":"Add to favorites"}">${i.favorite?"★":"☆"}</span>${esc(i.name)}</td><td class="cat">${esc(i.category)}</td>${AL.map(l=>`<td class="loc" data-l="${esc(l.name)}">${lt(s.l[l.id])}</td>`).join("")}<td class="r cnd">${s.new||""}</td><td class="r cnd">${s.good||""}</td><td class="r cnd">${s.used||""}</td><td class="r tot" data-l="Total on hand"${s.t<0?' style="color:var(--bad)"':""}>${s.t} ${esc(i.unit)}</td><td class="st"><span class="pill ${kcls(st)}">${st}</span></td><td class="r val${Math.max(s.t,0)*(+i.unit_cost||0)>0?"":" zero"}" data-l="Value">${gbp(Math.max(s.t,0)*(+i.unit_cost||0))}</td><td class="act" style="white-space:nowrap">${!can("stock","edit")||!i.active?"":`<button data-mi="${i.id}" data-mk="in">+ In</button> <button data-mi="${i.id}" data-mk="out">− Out</button> <button data-mi="${i.id}" data-mk="move">Move</button>`}</td></tr>`}).join("")+"</tbody>"+(rows.length?"":`<tbody><tr><td colspan=${AL.length+9} class=sub>${FAVF?"No favorites yet. Click the ☆ next to an item to add it.":"No items to show."}</td></tr></tbody>`);
 const byC={},byI={};USE.forEach(u=>{const k=u.contract_id||0;byC[k]=byC[k]||{c:0,i:new Set()};byC[k].c+=+u.cost;byC[k].i.add(u.item_id);byI[u.item_id]=byI[u.item_id]||{q:0,c:0};byI[u.item_id].q+=+u.qty_used;byI[u.item_id].c+=+u.cost});
 $("#ku").innerHTML="<thead><tr><th>Contract</th><th class=r>Different items</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byC).sort((x,y)=>y[1].c-x[1].c).map(([k,x])=>`<tr><td>${esc(k==0?"No contract recorded":clabel(CTM[k]||{name:"Unknown"}))}</td><td class=r>${x.i.size}</td><td class=r>${gbp(x.c)}</td></tr>`).join("")+"</tbody>";
 $("#kmu").innerHTML="<thead><tr><th>Item</th><th class=r>Used</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byI).sort((x,y)=>y[1].c-x[1].c||y[1].q-x[1].q).slice(0,10).map(([k,x])=>{const i=IM[k]||{};return `<tr><td>${esc(i.name)}</td><td class=r>${x.q} ${esc(i.unit)}</td><td class=r>${gbp(x.c)}</td></tr>`}).join("")+"</tbody>";
@@ -217,7 +260,7 @@ const AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in 
 const lo=()=>AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=s=>CN.map(c=>`<option${c==s?" selected":""}>${c}</option>`).join("");
 const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
 $("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="1" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
-const sync=()=>{const k=$("#mk").value;document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example new to used).":""};
+const sync=()=>{const k=$("#mk").value;const qi=document.querySelector("#fm7 [name=qty]");if(k=="adjust")qi.removeAttribute("inputmode");else qi.setAttribute("inputmode","numeric");document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example new to used).":""};
 $("#mk").value=kind||"in";$("#mk").onchange=sync;sync();
 $("#mx").onclick=()=>$("#dlg7").close();$("#dlg7").showModal()}
 $("#fm7").onsubmit=async()=>{const o={};new FormData($("#fm7")).forEach((v,k)=>o[k]=v===""?null:v);const q=+o.qty,k=o.kind;
@@ -236,7 +279,7 @@ async function loadSup(){const r=await sb.from("suppliers").select("*").order("n
 function renderSup(){const q=$("#aq").value.toLowerCase(),ed=can("stock","edit");
 const rows=SUP.filter(s=>!q||[s.name,s.address,s.phone,s.opening_hours,s.notes].join(" ").toLowerCase().includes(q));
 $("#aadd").hidden=!ed;
-$("#at").innerHTML="<thead><tr><th>Supplier</th><th>Address</th><th>Telephone</th><th>Opening hours</th><th>Notes</th></tr></thead><tbody>"+(rows.length?rows.map(s=>`<tr class="sp" data-s="${s.id}"><td><b>${esc(s.name)}</b></td><td style="white-space:pre-line">${esc(s.address)}</td><td>${s.phone?`<a class="tel" href="tel:${esc(s.phone.replace(/\s+/g,""))}">${esc(s.phone)}</a>`:""}</td><td style="white-space:pre-line">${esc(s.opening_hours)}</td><td style="white-space:pre-line;min-width:200px">${esc(s.notes)}</td></tr>`).join(""):`<tr><td colspan=5 class=sub>${q?"No suppliers match your search.":"No suppliers yet."}${!q&&ed?" Use + Add supplier to create the first one.":""}</td></tr>`)+"</tbody>";
+$("#at").innerHTML="<thead><tr><th>Supplier</th><th>Address</th><th>Telephone</th><th>Opening hours</th><th>Notes</th></tr></thead><tbody>"+(rows.length?rows.map(s=>`<tr class="sp" data-s="${s.id}"><td class="nm"><b>${esc(s.name)}</b></td><td class="fld" data-l="Address" style="white-space:pre-line">${esc(s.address)}</td><td class="fld" data-l="Telephone">${s.phone?`<a class="tel" href="tel:${esc(s.phone.replace(/\s+/g,""))}">${esc(s.phone)}</a>`:""}</td><td class="fld" data-l="Opening hours" style="white-space:pre-line">${esc(s.opening_hours)}</td><td class="fld" data-l="Notes" style="white-space:pre-line;min-width:200px">${esc(s.notes)}</td></tr>`).join(""):`<tr><td colspan=5 class=sub>${q?"No suppliers match your search.":"No suppliers yet."}${!q&&ed?" Use + Add supplier to create the first one.":""}</td></tr>`)+"</tbody>";
 document.querySelectorAll("tr.sp").forEach(r=>r.onclick=()=>supEdit(+r.dataset.s));
 document.querySelectorAll("tr.sp a.tel").forEach(a=>a.onclick=e=>e.stopPropagation())}
 function supEdit(id){if(!can("stock","edit"))return;sid=id||null;const s=id?SUP.find(x=>x.id==id):{};
