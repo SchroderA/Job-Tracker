@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0f1e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Job Tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Jobs Tracker</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#0a0f1e;--cd:#151c33;--cd2:#1d2748;--in:#0d1426;--tx:#eaf0ff;--mu:#a3b3d8;--bd:#3d4e80;--ac:#4da3ff;--ac2:#a78bfa;--ok:#34d399;--bad:#fb7185;--wn:#fbbf24}
@@ -96,6 +97,27 @@ header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
 #dlg6 .ft,#dlg7 .ft,#dlg8 .ft{position:sticky;bottom:0;background:#111830;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 #dlg6 .ft button,#dlg7 .ft button,#dlg8 .ft button{flex:1;min-height:48px;font-size:16px}
 }
+tr.rr.off td{opacity:.35}
+@media print{
+body{background:#fff!important;color:#000!important}
+body>#login{display:none!important}
+main>*:not(#dlg10){display:none!important}
+main{padding:0!important}
+#dlg10{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg10 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg10 h2::before{display:none}
+#dlg10 .noprint,#dlg10 tr.rr.off{display:none!important}
+#dlg10 .ow{border:1px solid #999!important;overflow:visible!important}
+#dlg10 input[type=number]{border:0!important;width:auto!important;padding:0!important}
+}
+@media (max-width:720px){
+#dlg10,#dlg11,#dlg12{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+#fm11,#fm12{grid-template-columns:1fr}
+#dlg10 input,#dlg10 select,#dlg11 input,#dlg11 select,#dlg12 input,#dlg12 select{font-size:16px;min-height:44px}
+#dlg11 textarea{font-size:16px}
+#dlg10 .ft,#dlg11 .ft,#dlg12 .ft{position:sticky;bottom:0;background:#111830;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#dlg10 .ft button,#dlg11 .ft button,#dlg12 .ft button{flex:1;min-height:48px;font-size:16px}
+}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
@@ -107,7 +129,7 @@ header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
 <div class="two"><div class="cd"><h2>By week received</h2><div class="ow"><table id="wks"></table></div></div>
 <div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Rejections and cancellations</h2><div class="ow"><table id="rjt"></table></div></div>
-<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select></div>
+<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
 <section id="sv" hidden><div class="tb"><button id="bk">← Back to jobs</button></div>
@@ -120,18 +142,24 @@ header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
 <div class="cd" style="margin-bottom:12px"><h2>Stock locations</h2><div class="sub" style="margin-bottom:8px">Where stock is held (warehouse, people, vans). Each active location is a column on the Stock Control page.</div><div class="ow"><table id="slt"></table></div><form id="sla" class="tb" style="margin-top:10px"><input id="sln" placeholder="New location, e.g. Van 2" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
 <section id="ov" hidden><div class="grid" id="ok"></div><div class="cd"><h2>Clients and contracts</h2><div class="sub" style="margin-bottom:8px">Combined view of everything. Use the selector at the top to focus Jobs and Timesheet on one client or contract.</div><div class="ow"><table id="oc"></table></div></div></section>
-<section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
+<section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button id="aex">⬇ Export</button><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
 <section id="kv" hidden>
 <div class="grid" id="kk"></div>
-<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kro">Re-order list</button><button id="kex">⬇ Export</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Kits</h2><div class="sub" style="margin-bottom:8px">A kit is a set of stock items used together. Use a kit to record all of its items going out in one go.</div><div class="tb"><button id="kadd">+ New kit</button></div><div class="ow"><table id="kitt"></table></div></div>
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <div class="cd"><h2>Recent movements</h2><div class="ow"><table id="kl"></table></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist></section>
 <section id="tv" hidden>
-<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button></div>
+<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tex">⬇ Export</button></div>
 <div class="grid" id="tk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Daily timesheet</h2><div class="sub" style="margin-bottom:8px">Start = first report started. Finish = last report emailed. <span id="tn2">Click a day to enter or edit times.</span></div><div class="ow"><table id="td"></table></div></div>
 <div class="cd"><h2>Weekly summary</h2><div class="ow"><table id="tws"></table></div></div></section>
+<dialog id="dlg9"><form method="dialog" id="fm9" class="f"></form></dialog>
+<dialog id="dlg10" style="width:min(920px,96vw)"><div id="ro"></div></dialog>
+<dialog id="dlg11"><form method="dialog" id="fm11" class="f"></form></dialog>
+<dialog id="dlg12"><form method="dialog" id="fm12" class="f"></form></dialog>
+<dialog id="dlg14"><form method="dialog" id="fm14" class="f"></form></dialog>
 <dialog id="dlg8"><form method="dialog" id="fm8" class="f"></form></dialog>
 <dialog id="dlg6"><form method="dialog" id="fm6" class="f"></form></dialog>
 <dialog id="dlg7"><form method="dialog" id="fm7" class="f"></form></dialog>
@@ -176,12 +204,14 @@ $("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidde
 if(v=="s")loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup()}
 $("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#bk").onclick=()=>{view("j");load()};
 async function loadSettings(){
-const [u,pm]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*")]);
+const [u,pm,us]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*"),sb.from("user_scope").select("*")]);
+USC={};(us.data||[]).forEach(x=>(USC[x.user_id]=USC[x.user_id]||[]).push(x));
 const PM={};(pm.data||[]).forEach(x=>{(PM[x.user_id]=PM[x.user_id]||{})[x.module]=x.level});
 const MODS=[["jobs","Jobs & Overview"],["timesheet","Timesheet"],["stock","Stock Control & Address Book"]];
-$("#ut").innerHTML="<thead><tr><th>Email</th><th>Role</th>"+MODS.map(m=>`<th>${m[1]}</th>`).join("")+"<th>Active</th><th></th></tr></thead><tbody>"+(u.data||[]).map(p=>`<tr><td>${esc(p.email)}${p.user_id==UID?" (you)":""}</td><td><select data-u="${p.user_id}" data-f="role"><option value="admin"${p.role=="admin"?" selected":""}>Admin (full access)</option><option value="user"${p.role=="user"?" selected":""}>Standard user</option></select></td>${MODS.map(m=>{const cur=(PM[p.user_id]||{})[m[0]]||"none";return p.role=="admin"?`<td class=sub>Full access</td>`:`<td><select data-u="${p.user_id}" data-pm="${m[0]}">${["none","view","edit"].map(l=>`<option value="${l}"${cur==l?" selected":""}>${l=="none"?"No access":l=="view"?"View only":"Can edit"}</option>`).join("")}</select></td>`}).join("")}<td><input type="checkbox" data-u="${p.user_id}" data-f="active"${p.active?" checked":""}></td><td>${p.user_id==UID?"":`<button data-pw="${p.user_id}">Reset password</button> <button class="d" data-rm="${p.user_id}">Remove</button>`}</td></tr>`).join("")+"</tbody>";
+$("#ut").innerHTML="<thead><tr><th>Email</th><th>Role</th>"+MODS.map(m=>`<th>${m[1]}</th>`).join("")+"<th>Contract access</th><th>Active</th><th></th></tr></thead><tbody>"+(u.data||[]).map(p=>`<tr><td>${esc(p.email)}${p.user_id==UID?" (you)":""}</td><td><select data-u="${p.user_id}" data-f="role"><option value="admin"${p.role=="admin"?" selected":""}>Admin (full access)</option><option value="user"${p.role=="user"?" selected":""}>Standard user</option></select></td>${MODS.map(m=>{const cur=(PM[p.user_id]||{})[m[0]]||"none";return p.role=="admin"?`<td class=sub>Full access</td>`:`<td><select data-u="${p.user_id}" data-pm="${m[0]}">${["none","view","edit"].map(l=>`<option value="${l}"${cur==l?" selected":""}>${l=="none"?"No access":l=="view"?"View only":"Can edit"}</option>`).join("")}</select></td>`}).join("")}<td>${p.role=="admin"?`<span class=sub>All</span>`:`<button data-sc="${p.user_id}">${(USC[p.user_id]||[]).length?"Restricted ("+USC[p.user_id].length+")":"All contracts"}</button>`}</td><td><input type="checkbox" data-u="${p.user_id}" data-f="active"${p.active?" checked":""}></td><td>${p.user_id==UID?"":`<button data-pw="${p.user_id}">Reset password</button> <button class="d" data-rm="${p.user_id}">Remove</button>`}</td></tr>`).join("")+"</tbody>";
 document.querySelectorAll("[data-f]").forEach(e=>e.onchange=async()=>{if(e.dataset.f=="role"&&e.value!="admin"&&e.dataset.u==UID&&!confirm("You are about to remove your own admin access. Continue?")){loadSettings();return}const r=await sb.from("profiles").update({[e.dataset.f]:e.dataset.f=="active"?e.checked:e.value}).eq("user_id",e.dataset.u);if(r.error)alert(r.error.message);loadSettings()});
 document.querySelectorAll("[data-pm]").forEach(e=>e.onchange=async()=>{const id=e.dataset.u,m=e.dataset.pm;const r=e.value=="none"?await sb.from("user_permissions").delete().eq("user_id",id).eq("module",m):await sb.from("user_permissions").upsert({user_id:id,module:m,level:e.value});if(r.error)alert(r.error.message);loadSettings()});
+document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>scopeEdit(b.dataset.sc));
 document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this user and their login?"))return;try{await fn({action:"delete",user_id:b.dataset.rm})}catch(e){alert(e.message)}loadSettings()});
 document.querySelectorAll("[data-pw]").forEach(b=>b.onclick=async()=>{const p=prompt("New password (at least 8 characters):");if(!p)return;try{await fn({action:"reset_password",user_id:b.dataset.pw,password:p});alert("Password changed")}catch(e){alert(e.message)}});
 const s=await sb.from("sor_codes").select("*").order("id");SOR=s.data||[];
@@ -203,15 +233,15 @@ $("#sa").onclick=()=>sedit(-1);
 function showRej(name){const a=jobs.filter(j=>j.rejection==name).sort((x,y)=>(y.rejDate||"").localeCompare(x.rejDate||""));
 $("#rj5").innerHTML=`<h2 class="w">${esc(name)} – ${a.length} job${a.length==1?"":"s"}</h2><div class="ow w"><table><thead><tr><th>Date rejected</th><th>Job</th>${MC()?"<th>Contract</th>":""}<th>Address</th><th>Operative</th><th class=r>Claimed</th><th>Comments</th></tr></thead><tbody>${a.map(j=>`<tr><td>${j.rejDate?dmy(j.rejDate):"not recorded"}</td><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${esc(j.address)}</td><td>${esc(j.operator)}</td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td style="white-space:normal">${esc(j.comments)}</td></tr>`).join("")}</tbody></table></div><div class="ft w"><button type="button" id="cx5">Close</button></div>`;
 $("#cx5").onclick=()=>$("#dlg5").close();$("#dlg5").showModal()}
-let ITEMS=[],LOCS=[],LV=[],SM={},MV=[],USE=[],IM={},LM={},kid=null,FAVF=false;
+let ITEMS=[],LOCS=[],LV=[],SM={},MV=[],USE=[],IM={},LM={},kid=null,FAVF=false,SUPD=[],LC={},KITS=[];
 const CN=["new","good","used"];
 async function loadStock(){const d90=addD(iso(new Date()),-90);
-const [a,b,c,d,e,f]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_movements").select("*").order("move_date",{ascending:false}).order("id",{ascending:false}).limit(100),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name").order("name")]);
-const er=[a,b,c,d,e,f].find(x=>x.error);if(er){alert(er.error.message);return}
-ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));MV=d.data||[];USE=e.data||[];$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
+const [a,b,c,d,e,f,g,h]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_movements").select("*").order("move_date",{ascending:false}).order("id",{ascending:false}).limit(100),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name,phone").order("name"),sb.from("stock_last_cost").select("*"),sb.from("stock_kits").select("*, stock_kit_items(item_id,qty)").order("name")]);
+const er=[a,b,c,d,e,f,g,h].find(x=>x.error);if(er){alert(er.error.message);return}
+ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));MV=d.data||[];USE=e.data||[];SUPD=f.data||[];LC={};(g.data||[]).forEach(x=>LC[x.item_id]=x);KITS=h.data||[];$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
 IM={};ITEMS.forEach(i=>IM[i.id]=i);LM={};LOCS.forEach(l=>LM[l.id]=l);
 SM={};LV.forEach(x=>{const s=SM[x.item_id]=SM[x.item_id]||{t:0,new:0,good:0,used:0,l:{}};s.t+=x.on_hand;s[x.condition]+=x.on_hand;const L=s.l[x.location_id]=s.l[x.location_id]||{};L[x.condition]=(L[x.condition]||0)+x.on_hand});
-renderStock()}
+renderStock();renderKits()}
 const tot=i=>(SM[i.id]||{t:0}).t;
 const kst=i=>{const q=tot(i);return q<=0?"Out":q<=+i.critical_level?"Critical":q<=+i.reorder_level?"Re-order":"OK"};
 const kcls=s=>s=="OK"?"ok":s=="Re-order"?"wn":"bad";
@@ -235,21 +265,21 @@ $("#kt").innerHTML="<thead><tr><th>Item</th><th>Category</th>"+AL.map(l=>`<th>${
 const byC={},byI={};USE.forEach(u=>{const k=u.contract_id||0;byC[k]=byC[k]||{c:0,i:new Set()};byC[k].c+=+u.cost;byC[k].i.add(u.item_id);byI[u.item_id]=byI[u.item_id]||{q:0,c:0};byI[u.item_id].q+=+u.qty_used;byI[u.item_id].c+=+u.cost});
 $("#ku").innerHTML="<thead><tr><th>Contract</th><th class=r>Different items</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byC).sort((x,y)=>y[1].c-x[1].c).map(([k,x])=>`<tr><td>${esc(k==0?"No contract recorded":clabel(CTM[k]||{name:"Unknown"}))}</td><td class=r>${x.i.size}</td><td class=r>${gbp(x.c)}</td></tr>`).join("")+"</tbody>";
 $("#kmu").innerHTML="<thead><tr><th>Item</th><th class=r>Used</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byI).sort((x,y)=>y[1].c-x[1].c||y[1].q-x[1].q).slice(0,10).map(([k,x])=>{const i=IM[k]||{};return `<tr><td>${esc(i.name)}</td><td class=r>${x.q} ${esc(i.unit)}</td><td class=r>${gbp(x.c)}</td></tr>`}).join("")+"</tbody>";
-$("#kl").innerHTML="<thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th>Contract</th><th>Reference</th><th>Notes</th><th></th></tr></thead><tbody>"+MV.map(m=>{const i=IM[m.item_id]||{};return `<tr><td>${dmy(m.move_date)}</td><td>${esc(i.name)}</td><td>${klabel(m)}</td><td>${esc((LM[m.location_id]||{}).name)}</td><td>${m.condition}</td><td class=r>${m.qty_change>0?"+":""}${+m.qty_change} ${esc(i.unit)}</td><td>${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td>${esc(m.reference)}</td><td style="white-space:normal">${esc(m.notes)}</td><td>${ADM()?`<button class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`}).join("")+"</tbody>";
+$("#kl").innerHTML="<thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th></th></tr></thead><tbody>"+MV.map(m=>{const i=IM[m.item_id]||{};return `<tr><td>${dmy(m.move_date)}</td><td>${esc(i.name)}</td><td>${klabel(m)}</td><td>${esc((LM[m.location_id]||{}).name)}</td><td>${m.condition}</td><td class=r>${m.qty_change>0?"+":""}${+m.qty_change} ${esc(i.unit)}</td><td class=r>${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td>${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td>${esc(m.reference)}</td><td style="white-space:normal">${esc(m.notes)}</td><td>${ADM()?`<button class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`}).join("")+"</tbody>";
 document.querySelectorAll("[data-fav]").forEach(e=>e.onclick=()=>{FAVF=!FAVF;renderStock()});
 document.querySelectorAll("[data-star]").forEach(s=>s.onclick=async e=>{e.stopPropagation();if(!can("stock","edit"))return;const id=+s.dataset.star;const r=await sb.from("stock_items").update({favorite:!IM[id].favorite}).eq("id",id);if(r.error)alert(r.error.message);loadStock()});
 document.querySelectorAll("tr.ki").forEach(r=>r.onclick=()=>kedit(+r.dataset.i));
 document.querySelectorAll("[data-mi]").forEach(b=>b.onclick=e=>{e.stopPropagation();mmove(+b.dataset.mi,b.dataset.mk)});
 document.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this movement? Stock levels will change. For a correction, an adjustment is usually better."))return;const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error)alert(r.error.message);loadStock()})}
 $("#kq").oninput=renderStock;$("#kc").onchange=renderStock;$("#ks").onchange=renderStock;$("#kloc").onchange=renderStock;
-const KF=[["sku","Code / SKU"],["supplier","Supplier","slist"],["name","Item name"],["category","Category","list"],["unit","Unit (each, box, roll)"],["unit_cost","Unit cost £","number"],["reorder_level","Re-order level (total stock)","number"],["critical_level","Critical level (total stock)","number"]];
+const KF=[["sku","Code / SKU"],["supplier","Supplier","slist"],["name","Item name"],["category","Category","list"],["unit","Unit (each, box, roll)"],["unit_cost","Unit cost £","number"],["reorder_level","Re-order level (total stock)","number"],["critical_level","Critical level (total stock)","number"],["order_qty","Usual order quantity","number"]];
 function kedit(id){if(!can("stock","edit"))return;kid=id||null;const i=id?IM[id]:{unit:"each",active:true,reorder_level:0,critical_level:0};
-$("#fm6").innerHTML=`<h2 class="w">${id?"Edit":"Add"} stock item</h2>`+KF.map(([k,l,ty])=>`<label${k=="name"?' class="w"':""}>${l}<input name="${k}" type="${ty=="list"||ty=="slist"?"text":ty||"text"}"${ty=="list"?' list="kcat"':ty=="slist"?' list="ksup"':""} step="${k=="unit_cost"?"0.01":"1"}" value="${esc(i[k])}"></label>`).join("")+`<label>Active<select name="active"><option value="true"${i.active?" selected":""}>Yes</option><option value="false"${i.active?"":" selected"}>No</option></select></label><div class="sub w">Status turns to Re-order when total stock (all locations and conditions) falls to the re-order level, and Critical at or below the critical level.</div><label class="w">Notes<textarea name="notes" rows="2">${esc(i.notes)}</textarea></label><div class="ft w">${id&&ADM()?'<button type="button" class="d" id="kdel">Delete</button>':""}<button type="button" id="kx">Cancel</button><button class="p">Save</button></div>`;
+$("#fm6").innerHTML=`<h2 class="w">${id?"Edit":"Add"} stock item</h2>`+KF.map(([k,l,ty])=>`<label${k=="name"?' class="w"':""}>${l}<input name="${k}" type="${ty=="list"||ty=="slist"?"text":ty||"text"}"${ty=="list"?' list="kcat"':ty=="slist"?' list="ksup"':""} step="${k=="unit_cost"?"0.01":"1"}" value="${esc(i[k])}"></label>`).join("")+`<label>Active<select name="active"><option value="true"${i.active?" selected":""}>Yes</option><option value="false"${i.active?"":" selected"}>No</option></select></label>${id&&LC[id]?`<div class="sub w">Last price paid: £${(+LC[id].unit_cost).toFixed(2)} on ${dmy(LC[id].move_date)}</div>`:""}<div class="sub w">Status turns to Re-order when total stock (all locations and conditions) falls to the re-order level, and Critical at or below the critical level.</div><label class="w">Notes<textarea name="notes" rows="2">${esc(i.notes)}</textarea></label><div class="ft w">${id&&ADM()?'<button type="button" class="d" id="kdel">Delete</button>':""}<button type="button" id="kx">Cancel</button><button class="p">Save</button></div>`;
 $("#kx").onclick=()=>$("#dlg6").close();
 if(id&&ADM())$("#kdel").onclick=async()=>{if(confirm("Delete this item?")){const r=await sb.from("stock_items").delete().eq("id",id);if(r.error)alert(r.error.code=="23503"?"This item has stock movements, so it cannot be deleted. Set it to inactive instead.":r.error.message);$("#dlg6").close();loadStock()}};
 $("#dlg6").showModal()}
 $("#fm6").onsubmit=async()=>{const o={};new FormData($("#fm6")).forEach((v,k)=>o[k]=v===""?null:v);
-["unit_cost","reorder_level","critical_level"].forEach(k=>{if(o[k]!=null)o[k]=+o[k]});
+["unit_cost","reorder_level","critical_level","order_qty"].forEach(k=>{if(o[k]!=null)o[k]=+o[k]});
 if(o.reorder_level==null)o.reorder_level=0;if(o.critical_level==null)o.critical_level=0;if(!o.unit)o.unit="each";o.active=o.active=="true";o.updated_at=new Date().toISOString();
 if(!o.name){alert("Item name is required");return}
 const r=kid?await sb.from("stock_items").update(o).eq("id",kid):await sb.from("stock_items").insert(o);if(r.error)alert(r.error.message);loadStock()};
@@ -259,8 +289,8 @@ if(!opts){alert("Add a stock item first");return}
 const AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in Settings first");return}
 const lo=()=>AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=s=>CN.map(c=>`<option${c==s?" selected":""}>${c}</option>`).join("");
 const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
-$("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="1" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
-const sync=()=>{const k=$("#mk").value;const qi=document.querySelector("#fm7 [name=qty]");if(k=="adjust")qi.removeAttribute("inputmode");else qi.setAttribute("inputmode","numeric");document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example new to used).":""};
+$("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="1" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvin">Price paid per unit £ (this delivery)<input name="price" type="number" step="0.01" inputmode="decimal"></label><label class="mvin" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="setcost" value="1" checked> Also set as this item's unit cost</label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
+const sync=()=>{const k=$("#mk").value;const qi=document.querySelector("#fm7 [name=qty]");if(k=="adjust")qi.removeAttribute("inputmode");else qi.setAttribute("inputmode","numeric");document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");document.querySelectorAll(".mvin").forEach(e=>e.style.display=k=="in"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example new to used).":""};
 $("#mk").value=kind||"in";$("#mk").onchange=sync;sync();
 $("#mx").onclick=()=>$("#dlg7").close();$("#dlg7").showModal()}
 $("#fm7").onsubmit=async()=>{const o={};new FormData($("#fm7")).forEach((v,k)=>o[k]=v===""?null:v);const q=+o.qty,k=o.kind;
@@ -272,8 +302,8 @@ if(k=="move"){const tl=+o.to_location_id,tc=o.to_condition;if(tl==lo&&tc==cn){al
 if(a>avail(it,lo,cn)&&!confirm("Only "+avail(it,lo,cn)+" recorded there. Continue anyway?"))return;
 const b=crypto.randomUUID();rows=[{...base,kind:"move",location_id:lo,condition:cn,qty_change:-a,batch_id:b},{...base,kind:"move",location_id:tl,condition:tc,qty_change:a,batch_id:b}]}
 else{if(k=="out"&&a>avail(it,lo,cn)&&!confirm("Only "+avail(it,lo,cn)+" recorded there. Continue anyway?"))return;
-rows=[{...base,kind:k,location_id:lo,condition:cn,qty_change:k=="in"?a:k=="out"?-a:q,contract_id:k=="out"&&o.contract_id?+o.contract_id:null}]}
-const r=await sb.from("stock_movements").insert(rows);if(r.error)alert(r.error.message);loadStock()};
+rows=[{...base,kind:k,location_id:lo,condition:cn,qty_change:k=="in"?a:k=="out"?-a:q,contract_id:k=="out"&&o.contract_id?+o.contract_id:null,unit_cost:k=="in"&&o.price!=null?+o.price:base.unit_cost}]}
+const r=await sb.from("stock_movements").insert(rows);if(r.error)alert(r.error.message);else if(k=="in"&&o.price!=null&&o.setcost)await sb.from("stock_items").update({unit_cost:+o.price,updated_at:new Date().toISOString()}).eq("id",it);loadStock()};
 let SUP=[],sid=null;
 async function loadSup(){const r=await sb.from("suppliers").select("*").order("name");if(r.error){alert(r.error.message);return}SUP=r.data||[];renderSup()}
 function renderSup(){const q=$("#aq").value.toLowerCase(),ed=can("stock","edit");
@@ -420,5 +450,99 @@ if(r.error)alert(r.error.message)}catch(e){alert(e.message)}load()};
 $("#add").onclick=()=>edit(-1);
 $("#sf").innerHTML='<option value="">All stages</option>'+ST.concat(REJ).map(s=>`<option>${s}</option>`).join("");
 $("#q").oninput=table;$("#sf").onchange=table;$("#of").onchange=table;$("#rf").onchange=table;
+let USC={};
+function scopeEdit(uid){const rows=USC[uid]||[],hasC=new Set(rows.filter(r=>r.contract_id).map(r=>r.contract_id)),hasK=new Set(rows.filter(r=>r.client_id).map(r=>r.client_id));
+$("#fm9").innerHTML=`<h2 class="w">Contract access</h2><div class="sub w">Choose which clients and contracts this user can see in Jobs, Timesheet and Overview. Ticking a whole client also covers any contracts you add to it later.</div><label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="radio" name="mode" value="all"${rows.length?"":" checked"}> All contracts (no restriction)</label><label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx)"><input type="radio" name="mode" value="some"${rows.length?" checked":""}> Only the clients and contracts ticked below</label><div class="w">${CL.map(k=>`<div style="margin:8px 0;padding:8px;border:1px solid var(--bd);border-radius:8px"><label style="flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-weight:600"><input type="checkbox" data-k="${k.id}"${hasK.has(k.id)?" checked":""}> All ${esc(k.name)} contracts</label>${CT.filter(c=>c.client_id==k.id).map(c=>`<label style="flex-direction:row;align-items:center;gap:8px;margin-left:26px"><input type="checkbox" data-c="${c.id}"${hasC.has(c.id)?" checked":""}> ${esc(c.name)}</label>`).join("")}</div>`).join("")}</div><div class="ft w"><button type="button" id="scx">Cancel</button><button class="p">Save</button></div>`;
+$("#scx").onclick=()=>$("#dlg9").close();scu=uid;$("#dlg9").showModal()}
+let scu=null;
+$("#fm9").onsubmit=async()=>{const mode=document.querySelector("#fm9 [name=mode]:checked").value;let rows=[];
+if(mode=="some"){rows=[...document.querySelectorAll("#fm9 [data-k]:checked")].map(e=>({user_id:scu,client_id:+e.dataset.k}));const fk=new Set(rows.map(x=>x.client_id));
+document.querySelectorAll("#fm9 [data-c]:checked").forEach(e=>{const c=CT.find(x=>x.id==e.dataset.c);if(c&&!fk.has(c.client_id))rows.push({user_id:scu,contract_id:+e.dataset.c})});
+if(!rows.length){alert("Tick at least one client or contract, or choose All contracts. Nothing was changed.");return}}
+let r=await sb.from("user_scope").delete().eq("user_id",scu);if(r.error){alert(r.error.message);return}
+if(rows.length){r=await sb.from("user_scope").insert(rows);if(r.error)alert(r.error.message)}
+loadSettings()};
+
+function renderKits(){const ed=can("stock","edit");$("#kadd").hidden=!ed;
+$("#kitt").innerHTML="<thead><tr><th>Kit</th><th>Contains</th><th class=r>Can make</th><th></th></tr></thead><tbody>"+(KITS.length?KITS.map(k=>{const cs=k.stock_kit_items||[],mk=cs.length?Math.max(0,Math.min(...cs.map(c=>Math.floor(tot(IM[c.item_id]||{id:0})/+c.qty)))):0;
+return `<tr><td><b>${esc(k.name)}</b></td><td style="white-space:normal">${cs.map(c=>esc((IM[c.item_id]||{}).name)+" × "+(+c.qty)).join(", ")}</td><td class=r>${mk}</td><td style="white-space:nowrap">${ed?`<button data-ku="${k.id}">Use kit</button> <button data-ke="${k.id}">Edit</button>`:""}</td></tr>`}).join(""):`<tr><td colspan=4 class=sub>No kits yet.${ed?" Use + New kit to create one.":""}</td></tr>`)+"</tbody>";
+document.querySelectorAll("[data-ku]").forEach(b=>b.onclick=()=>kitUse(+b.dataset.ku));
+document.querySelectorAll("[data-ke]").forEach(b=>b.onclick=()=>kitEdit(+b.dataset.ke))}
+let kitId=null,kitUseId=null;
+function kitEdit(id){if(!can("stock","edit"))return;kitId=id||null;const k=id?KITS.find(x=>x.id==id):{name:"",notes:"",stock_kit_items:[]};
+const row=c=>`<div class="kr" style="display:flex;gap:6px;margin-bottom:6px"><select data-ki style="flex:1">${ITEMS.filter(i=>i.active||i.id==c.item_id).map(i=>`<option value="${i.id}"${i.id==c.item_id?" selected":""}>${esc(i.name)}</option>`).join("")}</select><input data-kq type="number" step="1" min="1" inputmode="numeric" value="${c.qty?+c.qty:1}" style="width:80px"><button type="button" class="d" data-kx>×</button></div>`;
+$("#fm11").innerHTML=`<h2 class="w">${id?"Edit":"New"} kit</h2><label class="w">Kit name<input name="name" value="${esc(k.name)}"></label><label class="w">Notes<textarea name="notes" rows="2">${esc(k.notes)}</textarea></label><div class="w sub">Components – item and quantity in one kit</div><div class="w" id="kcomp">${(k.stock_kit_items.length?k.stock_kit_items:[{}]).map(row).join("")}</div><button type="button" class="w" id="kcadd">+ Add component</button><div class="ft w">${id?'<button type="button" class="d" id="kdel2">Delete kit</button>':""}<button type="button" id="kcx">Cancel</button><button class="p">Save</button></div>`;
+$("#kcomp").onclick=e=>{if(e.target.hasAttribute("data-kx"))e.target.closest(".kr").remove()};
+$("#kcadd").onclick=()=>$("#kcomp").insertAdjacentHTML("beforeend",row({}));
+$("#kcx").onclick=()=>$("#dlg11").close();
+if(id)$("#kdel2").onclick=async()=>{if(confirm("Delete this kit? Stock already used is not affected.")){const r=await sb.from("stock_kits").delete().eq("id",id);if(r.error)alert(r.error.message);$("#dlg11").close();loadStock()}};
+$("#dlg11").showModal()}
+$("#fm11").onsubmit=async()=>{const f=new FormData($("#fm11")),name=(f.get("name")||"").trim(),notes=(f.get("notes")||"").trim()||null;
+if(!name){alert("Kit name is required");return}
+const comps={};document.querySelectorAll("#kcomp .kr").forEach(r=>{const it=+r.querySelector("[data-ki]").value,q=+r.querySelector("[data-kq]").value;if(it&&q>0)comps[it]=(comps[it]||0)+q});
+const list=Object.entries(comps).map(([it,q])=>({item_id:+it,qty:q}));
+if(!list.length){alert("Add at least one component");return}
+let id=kitId,r;
+if(id){r=await sb.from("stock_kits").update({name,notes}).eq("id",id)}else{r=await sb.from("stock_kits").insert({name,notes}).select().single();if(!r.error)id=r.data.id}
+if(r.error){alert(r.error.message);return}
+const d=await sb.from("stock_kit_items").delete().eq("kit_id",id);if(d.error){alert(d.error.message);return}
+const ins=await sb.from("stock_kit_items").insert(list.map(x=>({...x,kit_id:id})));if(ins.error)alert(ins.error.message);
+loadStock()};
+$("#kadd").onclick=()=>kitEdit(0);
+function kitUse(id){if(!can("stock","edit"))return;const k=KITS.find(x=>x.id==id),AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in Settings first");return}
+const lo=AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=CN.map(c=>`<option>${c}</option>`).join("");
+const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
+$("#fm12").innerHTML=`<h2 class="w">Use kit – ${esc(k.name)}</h2><div class="sub w">Records every component of the kit as stock used.</div><label>Number of kits<input name="n" type="number" step="1" min="1" inputmode="numeric" value="1" required></label><label>Take from location<select name="location_id">${lo}</select></label><label>Condition<select name="condition">${co}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="w">Contract<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number etc.)<input name="reference"></label><div class="w" id="kpre"></div><div class="ft w"><button type="button" id="kux">Cancel</button><button class="p">Use kit</button></div>`;
+const f=$("#fm12"),pre=()=>{const n=+f.n.value||0,l=+f.location_id.value,c=f.condition.value;$("#kpre").innerHTML=(k.stock_kit_items||[]).map(x=>{const need=x.qty*n,have=avail(x.item_id,l,c);return `<div class="sub" style="${have<need?"color:var(--bad)":""}">${esc((IM[x.item_id]||{}).name)}: need ${need}, available here ${have}</div>`}).join("")};
+["n","location_id","condition"].forEach(nm=>{f[nm].oninput=pre;f[nm].onchange=pre});pre();
+$("#kux").onclick=()=>$("#dlg12").close();kitUseId=id;$("#dlg12").showModal()}
+$("#fm12").onsubmit=async()=>{const k=KITS.find(x=>x.id==kitUseId),f=$("#fm12"),n=+f.n.value,lo=+f.location_id.value,cn=f.condition.value;if(!k||!(n>0))return;
+const short=(k.stock_kit_items||[]).filter(x=>avail(x.item_id,lo,cn)<x.qty*n);
+if(short.length&&!confirm("Short at this location and condition: "+short.map(x=>(IM[x.item_id]||{}).name).join(", ")+". Record anyway?"))return;
+const b=crypto.randomUUID(),ref=(f.reference.value.trim()?f.reference.value.trim()+" – ":"")+"Kit: "+k.name;
+const rows=(k.stock_kit_items||[]).map(x=>({item_id:x.item_id,location_id:lo,condition:cn,kind:"out",qty_change:-(x.qty*n),move_date:f.move_date.value||iso(new Date()),contract_id:f.contract_id.value?+f.contract_id.value:null,reference:ref,unit_cost:(IM[x.item_id]||{}).unit_cost,batch_id:b}));
+const r=await sb.from("stock_movements").insert(rows);if(r.error)alert(r.error.message);loadStock()};
+
+function roText(){const out=["Re-order list – "+dmy(iso(new Date()))];
+document.querySelectorAll("#ro .rg").forEach(g=>{const rs=[...g.querySelectorAll("tr.rr")].filter(r=>r.querySelector("[data-inc]").checked&&+r.querySelector("[data-q]").value>0);if(!rs.length)return;
+out.push("","*"+g.dataset.n+"*"+(g.dataset.p?" – tel "+g.dataset.p:""));rs.forEach(r=>out.push("• "+r.dataset.n+" × "+r.querySelector("[data-q]").value+(r.dataset.u&&r.dataset.u!="each"?" "+r.dataset.u:"")))});return out.join("\n")}
+function showRo(){const need=ITEMS.filter(i=>i.active&&["Re-order","Critical","Out"].includes(kst(i))),g={};
+need.forEach(i=>{const k=(i.supplier||"").trim()||"No supplier set";(g[k]=g[k]||[]).push(i)});
+const names=Object.keys(g).sort((a,b)=>a=="No supplier set"?1:b=="No supplier set"?-1:a.localeCompare(b));
+const ph=n=>{const s=SUPD.find(x=>x.name.toLowerCase()==n.toLowerCase());return s&&s.phone?s.phone:""};
+$("#ro").innerHTML=`<h2>Re-order list – ${dmy(iso(new Date()))}</h2><div class="sub noprint" style="margin-bottom:8px">Untick items you do not need and adjust the quantities, then print or share.</div>`+(names.length?names.map(n=>`<div class="rg" data-n="${esc(n)}" data-p="${esc(ph(n))}" style="margin-bottom:14px"><div style="font-weight:700;margin:8px 0 4px">${esc(n)}${ph(n)?` – tel ${esc(ph(n))}`:""}</div><div class="ow"><table><thead><tr><th class="noprint"></th><th>Item</th><th class=r>On hand</th><th class=r>Re-order at</th><th class=r>Order qty</th><th class=r>Est. cost</th></tr></thead><tbody>${g[n].map(i=>{const oh=tot(i),q=+i.order_qty||Math.max(1,Math.ceil((+i.reorder_level||0)-oh)),pr=LC[i.id]?+LC[i.id].unit_cost:(+i.unit_cost||0);return `<tr class="rr" data-n="${esc(i.name)}" data-u="${esc(i.unit)}" data-pr="${pr}"><td class="noprint"><input type="checkbox" data-inc checked></td><td>${esc(i.name)}</td><td class=r>${oh} ${esc(i.unit)}</td><td class=r>${+i.reorder_level}</td><td class=r><input data-q type="number" step="1" min="0" inputmode="numeric" value="${q}" style="width:76px"></td><td class=r data-c>${pr?gbp(q*pr):""}</td></tr>`}).join("")}</tbody></table></div></div>`).join(""):`<p>Nothing needs re-ordering right now.</p>`)+`<div class="ft noprint"><button type="button" id="rox">Close</button><button type="button" id="rosh">Share / copy</button><button type="button" class="p" id="rop">Print</button></div>`;
+$("#ro").oninput=$("#ro").onchange=e=>{const r=e.target.closest("tr.rr");if(!r)return;const q=+r.querySelector("[data-q]").value||0,pr=+r.dataset.pr;r.querySelector("[data-c]").textContent=pr?gbp(q*pr):"";r.classList.toggle("off",!r.querySelector("[data-inc]").checked)};
+$("#rox").onclick=()=>$("#dlg10").close();$("#rop").onclick=()=>window.print();
+$("#rosh").onclick=async()=>{const tx=roText();if(navigator.share){try{await navigator.share({title:"Re-order list",text:tx})}catch(e){}}else{try{await navigator.clipboard.writeText(tx);alert("List copied to the clipboard")}catch(e){prompt("Copy this list:",tx)}}};
+$("#dlg10").showModal()}
+$("#kro").onclick=showRo;
+
+function ce(v){let s=v==null?"":String(v);if(typeof v=="string"&&/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function dl(rows,name,fmt){if(!rows.length){alert("There is nothing to export.");return}
+const cols=Object.keys(rows[0]);
+if(fmt=="xlsx"){if(typeof XLSX=="undefined"){alert("The Excel library did not load. Check your connection, or export as CSV.");return}
+const ws=XLSX.utils.json_to_sheet(rows,{header:cols});ws["!cols"]=cols.map(c=>({wch:Math.min(42,Math.max(c.length,...rows.slice(0,300).map(r=>String(r[c]==null?"":r[c]).length))+2)}));
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.split("-")[0].slice(0,31));XLSX.writeFile(wb,name+".xlsx");return}
+const blob=new Blob(["\ufeff"+[cols.map(ce).join(",")].concat(rows.map(r=>cols.map(c=>ce(r[c])).join(","))).join("\r\n")],{type:"text/csv;charset=utf-8"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function allMov(){let out=[],from=0;for(;;){const r=await sb.from("stock_movements").select("*").order("move_date",{ascending:false}).order("id",{ascending:false}).range(from,from+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)break;from+=1000}return out}
+async function exportRows(d){
+if(d=="jobs"){const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
+return jobs.filter(j=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(j=>{const c=CTM[j.cid]||{},k=CL.find(x=>x.id==c.client_id)||{};
+return {"Client":k.name||"","Contract":c.name||"","Serial":j.n,"Job number":j.job,"Received":j.date,"Time":(j.time||"").slice(0,5),"Client contact":j.contact||"","Address":j.address||"","Operative":j.operator||"","Rejection":j.rejection||"","Rejection date":j.rejDate||"","In progress":j.wip||"","Signed off":j.signed||"","PC submitted":j.pcSub||"","PC rejected":j.pcRej||"","PC resubmitted":j.pcRes||"","Claimed £":j.claimed==null?"":j.claimed,"Financial submitted":j.finSub||"","Financial accepted":j.finAcc||"","Payer notice":j.notice||"","Paid":j.paid||"","KPI period":j.kpi||"","Comments":j.comments||"","Stage":stage(j)}})}
+if(d=="timesheet"){const ids=scopeIds();return TS.filter(x=>ids.includes(x.contract_id)).sort((a,b)=>a.work_date.localeCompare(b.work_date)).map(r=>{const c=CTM[r.contract_id]||{},k=CL.find(x=>x.id==c.client_id)||{},h=hrs(r);
+return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":c.name||"","Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Team":r.team||"","Comments":r.comments||""}})}
+if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","Unit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
+AL.forEach(l=>{const L=s.l[l.id]||{};o[l.name]=(L.new||0)+(L.good||0)+(L.used||0)});
+return Object.assign(o,{"New":s.new,"Good":s.good,"Used":s.used,"Total":s.t,"Re-order level":+i.reorder_level,"Critical level":+i.critical_level,"Usual order qty":i.order_qty==null?"":+i.order_qty,"Status":kst(i),"Unit cost £":i.unit_cost==null?"":+i.unit_cost,"Value £":+(Math.max(s.t,0)*(+i.unit_cost||0)).toFixed(2)})})}
+if(d=="moves"){return (await allMov()).map(x=>({"Date":x.move_date,"Item":(IM[x.item_id]||{}).name||"","Type":klabel(x),"Location":(LM[x.location_id]||{}).name||"","Condition":x.condition,"Quantity change":+x.qty_change,"Unit cost £":x.unit_cost==null?"":+x.unit_cost,"Contract":x.contract_id?((CTM[x.contract_id]||{}).name||""):"","Reference":x.reference||"","Notes":x.notes||""}))}
+if(d=="suppliers"){const r=await sb.from("suppliers").select("*").order("name");if(r.error)throw r.error;return (r.data||[]).map(s=>({"Supplier":s.name,"Address":s.address||"","Telephone":s.phone||"","Opening hours":s.opening_hours||"","Notes":s.notes||""}))}
+return []}
+function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"]],stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]]}[kind];
+$("#fm14").innerHTML=`<h2 class="w">Export</h2><label class="w">What to export<select name="ds">${ds.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join("")}</select></label><label class="w">Format<select name="fmt"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label><div class="sub w">You can only export data you have permission to see.</div><div class="ft w"><button type="button" id="exx">Cancel</button><button class="p">Download</button></div>`;
+$("#exx").onclick=()=>$("#dlg14").close();$("#dlg14").showModal()}
+$("#fm14").onsubmit=async()=>{const f=new FormData($("#fm14")),d=f.get("ds"),fmt=f.get("fmt");try{dl(await exportRows(d),d+"-"+iso(new Date()),fmt)}catch(e){alert(e.message||e)}};
+$("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("timesheet");$("#kex").onclick=()=>openExport("stock");$("#aex").onclick=()=>openExport("suppliers");
+
 boot();
 </script></body></html>
