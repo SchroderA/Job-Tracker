@@ -156,6 +156,15 @@ main{padding:0!important}
 #dlg15 .hh button{min-height:44px;font-size:15px}
 #howto{font-size:15px}
 }
+#dlg6.wide{width:min(1060px,96vw)}
+@media (max-width:720px){
+#kmht,#kmht tbody{display:block}
+#kmht thead{display:none}
+#kmht tr{display:block;border:1px solid var(--bd);border-left:4px solid #4da3ff;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:linear-gradient(180deg,#1a2342,#131a31)}
+#kmht td{display:flex;justify-content:space-between;gap:10px;border:0!important;padding:2px 0;white-space:normal!important;background:none!important;text-align:right}
+#kmht td::before{content:attr(data-l);color:var(--mu);text-align:left}
+#kmht td:empty{display:none}
+}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
@@ -186,7 +195,6 @@ main{padding:0!important}
 <div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item name or code"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kro">Re-order list</button><button id="kex">⬇ Export</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Kits</h2><div class="sub" style="margin-bottom:8px">A kit is a set of stock items used together. Use a kit to record all of its items going out in one go.</div><div class="tb"><button id="kadd">+ New kit</button></div><div class="ow"><table id="kitt"></table></div></div>
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
-<div class="cd"><h2>Recent movements</h2><div class="ow"><table id="kl"></table></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist></section>
 <section id="tv" hidden>
 <div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tex">⬇ Export</button></div>
@@ -234,7 +242,7 @@ main{padding:0!important}
 <li><b>The stock list</b> – one row per item, showing where it is held and in what condition (section 3).</li>
 <li><b>Kits</b> – sets of items that are used together (section 13).</li>
 <li><b>Stock used by contract</b> and <b>Most used items</b> – reports covering the last 90 days (section 14).</li>
-<li><b>Recent movements</b> – a log of the last 100 changes to stock (section 14).</li>
+<li><b>Movement history</b> – kept inside each item. Open an item and press <span class="bt">Show Movement History</span> (section 14).</li>
 </ol>
 <p>What you can see and press depends on your access level. If a button described here is missing, see section 18.</p>
 
@@ -295,6 +303,7 @@ main{padding:0!important}
 <ol>
 <li>Click the item’s row to open <b>Edit stock item</b>.</li>
 <li>Change any box and press <b>Save</b>. Press <b>Cancel</b> to close without changing anything.</li>
+<li>To see everything that has happened to the item’s stock, and who did it, press <span class="bt">Show Movement History</span> (section 14).</li>
 </ol>
 <p><b>To add or change a photo:</b></p>
 <ol>
@@ -393,17 +402,36 @@ main{padding:0!important}
 <p>The <b>Can make</b> column shows how many complete kits your current total stock could make. To change or delete a kit, press <span class="bt">Edit</span>.</p>
 
 <h3 id="g14">14. Reports and the movement history</h3>
+<p>Two reports sit on the Stock Control page, covering the last 90 days:</p>
 <ul>
-<li><b>Stock used by contract (last 90 days)</b> – for each contract, how many different items were used and their cost. Cost uses the item’s unit cost at the time, so it shows £0 for items with no unit cost.</li>
-<li><b>Most used items (last 90 days)</b> – your ten biggest items by cost, with the quantity used.</li>
-<li><b>Recent movements</b> – the last 100 changes: date, item, type, location, condition, quantity, price paid (for deliveries), contract, reference and notes. Plus means stock added; minus means stock taken away. For a Move, you will see a “Moved out” line and a matching “Moved in” line.</li>
+<li><b>Stock used by contract</b> – for each contract, how many different items were used and their cost. Cost uses the item’s unit cost at the time, so it shows £0 for items with no unit cost.</li>
+<li><b>Most used items</b> – your ten biggest items by cost, with the quantity used.</li>
 </ul>
-<p><b>Made a mistake?</b> The safest fix is an adjustment (section 10). Administrators also see a <span class="bt">Delete</span> button on each log line; deleting changes the stock levels, and deleting one half of a move removes both halves.</p>
+<p><b>Movement history for an item.</b> Every change to an item’s stock is recorded against that item. To see it:</p>
+<ol>
+<li>Click the item’s row to open <b>Edit stock item</b>.</li>
+<li>Press <span class="bt">Show Movement History</span> near the bottom of the box. The box widens and the history appears, newest first.</li>
+<li>Read across each line:
+<ul>
+<li><b>Date</b> – the date the stock change applies to.</li>
+<li><b>Recorded</b> – the exact date and time the entry was made. This can differ from the Date if a change was entered afterwards.</li>
+<li><b>Type</b> – Received, Used, Adjustment, Moved out or Moved in.</li>
+<li><b>Location</b>, <b>Condition</b> and <b>Quantity</b> – plus means stock added, minus means stock taken away.</li>
+<li><b>Price paid</b> – shown for deliveries.</li>
+<li><b>Contract</b>, <b>Reference</b> and <b>Notes</b> – as entered.</li>
+<li><b>Changed by</b> – who made the change (see below).</li>
+</ul></li>
+<li>If there are more than 100 entries, press <span class="bt">Show more</span> to load older ones.</li>
+<li>Press <span class="bt">Hide Movement History</span> to tuck it away again.</li>
+</ol>
+<p><b>Who made the change.</b> <b>Changed by</b> shows the email address of the person who was signed in when the entry was made. It is stamped automatically, and nobody can type it in or alter it. Entries from the original stock count show “Opening stock import”. A Move shows a “Moved out” line and a matching “Moved in” line from the same person, and a kit records one line for each item in it.</p>
+<p><b>Deleted entries.</b> If an administrator deletes an entry, it disappears from the list, but a note stays under <b>Deleted entries</b> showing who deleted it, when, and what it was. This means the history cannot be quietly changed.</p>
+<p><b>Made a mistake?</b> The safest fix is an adjustment (section 10), which leaves a clear trail. Administrators also see a <span class="bt">Delete</span> button on each history line. Deleting changes the stock levels, and deleting part of a linked set (a Move or a kit) removes the whole set.</p>
 
 <h3 id="g15">15. Exporting to Excel or CSV</h3>
 <ol>
 <li>Press <span class="bt">⬇ Export</span> in the toolbar.</li>
-<li>Choose what to export: <b>Stock levels</b> (one row per item, with a column for each location, the totals, status and value) or <b>Stock movement history (all)</b> (every movement ever recorded, not just the last 100).</li>
+<li>Choose what to export: <b>Stock levels</b> (one row per item, with a column for each location, the totals, status and value) or <b>Stock movement history (all)</b> (every movement ever recorded for all items, including who made each change and when).</li>
 <li>Choose the format: <b>Excel (.xlsx)</b> or <b>CSV</b>.</li>
 <li>Press <b>Download</b>. The file saves to your device.</li>
 </ol>
@@ -427,9 +455,9 @@ main{padding:0!important}
 
 <h3 id="g18">18. Who can do what</h3>
 <ul>
-<li><b>View only</b> – can see everything on the page, use search and filters, open the guide, print or share the Re-order list and export. Cannot add, change or record anything.</li>
+<li><b>View only</b> – can see everything on the page, read each item’s movement history, use search and filters, open the guide, print or share the Re-order list and export. Cannot add, change or record anything.</li>
 <li><b>Can edit</b> – can also add and edit items, add photos, set favorites, record received, used, moved and adjusted stock, and create and use kits.</li>
-<li><b>Administrators</b> – can also delete items and movement lines, and manage stock locations (and users) in Settings.</li>
+<li><b>Administrators</b> – can also delete items and movement history entries (every deletion is logged), and manage stock locations (and users) in Settings.</li>
 </ul>
 <p>If a button is missing, your access level probably does not include it. Ask an administrator to change your access in Settings.</p>
 
@@ -437,7 +465,7 @@ main{padding:0!important}
 <ul>
 <li><b>I cannot find an item.</b> Clear the search box and set the filters back to “All…”. Check the Favorites filter is off. If you set the item to inactive, use the <b>Inactive</b> status filter.</li>
 <li><b>I cannot see the + In, − Out or Move buttons.</b> You have view-only access, or the item is inactive.</li>
-<li><b>A quantity shows as negative.</b> More has been recorded as used or moved than was recorded as held. Record the missing stock with an adjustment, or check the entry in Recent movements.</li>
+<li><b>A quantity shows as negative.</b> More has been recorded as used or moved than was recorded as held. Record the missing stock with an adjustment, or look at the item’s Movement History (section 14).</li>
 <li><b>The totals look wrong.</b> Do a stock take (section 10), then compare the difference with the movement history.</li>
 <li><b>Stock value is £0.</b> Enter unit costs on the items, or record deliveries with a price paid.</li>
 <li><b>An item is not on the Re-order list.</b> It only appears at Re-order, Critical or Out. Check its re-order level is set.</li>
@@ -527,9 +555,9 @@ $("#cx5").onclick=()=>$("#dlg5").close();$("#dlg5").showModal()}
 let ITEMS=[],LOCS=[],LV=[],SM={},MV=[],USE=[],IM={},LM={},kid=null,FAVF=false,SUPD=[],LC={},KITS=[],IMGU={},kpend=null,kremove=false;
 const CN=["new","good","used"];
 async function loadStock(){const d90=addD(iso(new Date()),-90);
-const [a,b,c,d,e,f,g,h]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_movements").select("*").order("move_date",{ascending:false}).order("id",{ascending:false}).limit(100),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name,phone").order("name"),sb.from("stock_last_cost").select("*"),sb.from("stock_kits").select("*, stock_kit_items(item_id,qty)").order("name")]);
-const er=[a,b,c,d,e,f,g,h].find(x=>x.error);if(er){alert(er.error.message);return}
-ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));MV=d.data||[];USE=e.data||[];SUPD=f.data||[];LC={};(g.data||[]).forEach(x=>LC[x.item_id]=x);KITS=h.data||[];$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
+const [a,b,c,e,f,g,h]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name,phone").order("name"),sb.from("stock_last_cost").select("*"),sb.from("stock_kits").select("*, stock_kit_items(item_id,qty)").order("name")]);
+const er=[a,b,c,e,f,g,h].find(x=>x.error);if(er){alert(er.error.message);return}
+ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));USE=e.data||[];SUPD=f.data||[];LC={};(g.data||[]).forEach(x=>LC[x.item_id]=x);KITS=h.data||[];$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
 IM={};ITEMS.forEach(i=>IM[i.id]=i);LM={};LOCS.forEach(l=>LM[l.id]=l);
 SM={};LV.forEach(x=>{const s=SM[x.item_id]=SM[x.item_id]||{t:0,new:0,good:0,used:0,l:{}};s.t+=x.on_hand;s[x.condition]+=x.on_hand;const L=s.l[x.location_id]=s.l[x.location_id]||{};L[x.condition]=(L[x.condition]||0)+x.on_hand});
 IMGU={};const ps=ITEMS.filter(i=>i.image_path).map(i=>i.image_path);
@@ -560,18 +588,18 @@ $("#kt").innerHTML="<thead><tr><th>Item</th><th>Category</th>"+AL.map(l=>`<th>${
 const byC={},byI={};USE.forEach(u=>{const k=u.contract_id||0;byC[k]=byC[k]||{c:0,i:new Set()};byC[k].c+=+u.cost;byC[k].i.add(u.item_id);byI[u.item_id]=byI[u.item_id]||{q:0,c:0};byI[u.item_id].q+=+u.qty_used;byI[u.item_id].c+=+u.cost});
 $("#ku").innerHTML="<thead><tr><th>Contract</th><th class=r>Different items</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byC).sort((x,y)=>y[1].c-x[1].c).map(([k,x])=>`<tr><td>${esc(k==0?"No contract recorded":clabel(CTM[k]||{name:"Unknown"}))}</td><td class=r>${x.i.size}</td><td class=r>${gbp(x.c)}</td></tr>`).join("")+"</tbody>";
 $("#kmu").innerHTML="<thead><tr><th>Item</th><th class=r>Used</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byI).sort((x,y)=>y[1].c-x[1].c||y[1].q-x[1].q).slice(0,10).map(([k,x])=>{const i=IM[k]||{};return `<tr><td>${esc(i.name)}</td><td class=r>${x.q} ${esc(i.unit)}</td><td class=r>${gbp(x.c)}</td></tr>`}).join("")+"</tbody>";
-$("#kl").innerHTML="<thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th></th></tr></thead><tbody>"+MV.map(m=>{const i=IM[m.item_id]||{};return `<tr><td>${dmy(m.move_date)}</td><td>${esc(i.name)}</td><td>${klabel(m)}</td><td>${esc((LM[m.location_id]||{}).name)}</td><td>${m.condition}</td><td class=r>${m.qty_change>0?"+":""}${+m.qty_change} ${esc(i.unit)}</td><td class=r>${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td>${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td>${esc(m.reference)}</td><td style="white-space:normal">${esc(m.notes)}</td><td>${ADM()?`<button class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`}).join("")+"</tbody>";
 document.querySelectorAll("[data-fav]").forEach(e=>e.onclick=()=>{FAVF=!FAVF;renderStock()});
 document.querySelectorAll("[data-guide]").forEach(e=>e.onclick=()=>$("#dlg15").showModal());
 document.querySelectorAll("[data-star]").forEach(s=>s.onclick=async e=>{e.stopPropagation();if(!can("stock","edit"))return;const id=+s.dataset.star;const r=await sb.from("stock_items").update({favorite:!IM[id].favorite}).eq("id",id);if(r.error)alert(r.error.message);loadStock()});
 document.querySelectorAll("tr.ki").forEach(r=>r.onclick=()=>kedit(+r.dataset.i));
 document.querySelectorAll("[data-mi]").forEach(b=>b.onclick=e=>{e.stopPropagation();mmove(+b.dataset.mi,b.dataset.mk)});
-document.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this movement? Stock levels will change. For a correction, an adjustment is usually better."))return;const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error)alert(r.error.message);loadStock()})}
+}
 $("#kq").oninput=renderStock;$("#kc").onchange=renderStock;$("#ks").onchange=renderStock;$("#kloc").onchange=renderStock;
 const KF=[["sku","Code / SKU"],["supplier","Supplier","slist"],["name","Item name"],["category","Category","list"],["unit","Unit (each, box, roll)"],["unit_cost","Unit cost £","number"],["reorder_level","Re-order level (total stock)","number"],["critical_level","Critical level (total stock)","number"],["order_qty","Usual order quantity","number"]];
 function kedit(id){if(!can("stock","edit"))return;kid=id||null;const i=id?IM[id]:{unit:"each",active:true,reorder_level:0,critical_level:0};
-$("#fm6").innerHTML=`<h2 class="w">${id?"Edit":"Add"} stock item</h2><div class="w" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img id="kimg" ${i.image_path&&IMGU[i.image_path]?`src="${IMGU[i.image_path]}"`:"hidden"} alt="Item photo" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);background:var(--in)"><div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px"><span class="sub">Photo of the item</span><input id="kfile" type="file" accept="image/*"><button type="button" id="kimgx">Remove photo</button></div></div>`+KF.map(([k,l,ty])=>`<label${k=="name"?' class="w"':""}>${l}<input name="${k}" type="${ty=="list"||ty=="slist"?"text":ty||"text"}"${ty=="list"?' list="kcat"':ty=="slist"?' list="ksup"':""} step="${k=="unit_cost"?"0.01":"1"}" value="${esc(i[k])}"></label>`).join("")+`<label>Active<select name="active"><option value="true"${i.active?" selected":""}>Yes</option><option value="false"${i.active?"":" selected"}>No</option></select></label>${id&&LC[id]?`<div class="sub w">Last price paid: £${(+LC[id].unit_cost).toFixed(2)} on ${dmy(LC[id].move_date)}</div>`:""}<div class="sub w">Status turns to Re-order when total stock (all locations and conditions) falls to the re-order level, and Critical at or below the critical level.</div><label class="w">Notes<textarea name="notes" rows="2">${esc(i.notes)}</textarea></label><div class="ft w">${id&&ADM()?'<button type="button" class="d" id="kdel">Delete</button>':""}<button type="button" id="kx">Cancel</button><button class="p">Save</button></div>`;
+$("#fm6").innerHTML=`<h2 class="w">${id?"Edit":"Add"} stock item</h2><div class="w" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img id="kimg" ${i.image_path&&IMGU[i.image_path]?`src="${IMGU[i.image_path]}"`:"hidden"} alt="Item photo" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);background:var(--in)"><div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px"><span class="sub">Photo of the item</span><input id="kfile" type="file" accept="image/*"><button type="button" id="kimgx">Remove photo</button></div></div>`+KF.map(([k,l,ty])=>`<label${k=="name"?' class="w"':""}>${l}<input name="${k}" type="${ty=="list"||ty=="slist"?"text":ty||"text"}"${ty=="list"?' list="kcat"':ty=="slist"?' list="ksup"':""} step="${k=="unit_cost"?"0.01":"1"}" value="${esc(i[k])}"></label>`).join("")+`<label>Active<select name="active"><option value="true"${i.active?" selected":""}>Yes</option><option value="false"${i.active?"":" selected"}>No</option></select></label>${id&&LC[id]?`<div class="sub w">Last price paid: £${(+LC[id].unit_cost).toFixed(2)} on ${dmy(LC[id].move_date)}</div>`:""}<div class="sub w">Status turns to Re-order when total stock (all locations and conditions) falls to the re-order level, and Critical at or below the critical level.</div><label class="w">Notes<textarea name="notes" rows="2">${esc(i.notes)}</textarea></label>${id?`<button type="button" class="w" id="kmhb">Show Movement History</button><div class="w" id="kmh" hidden></div>`:""}<div class="ft w">${id&&ADM()?'<button type="button" class="d" id="kdel">Delete</button>':""}<button type="button" id="kx">Cancel</button><button class="p">Save</button></div>`;
 $("#kx").onclick=()=>$("#dlg6").close();
+$("#dlg6").classList.remove("wide");if(id)$("#kmhb").onclick=()=>toggleHist(id);
 kpend=null;kremove=false;
 $("#kfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{kpend=await shrink(f);$("#kimg").src=URL.createObjectURL(kpend);$("#kimg").hidden=false;kremove=false}catch(x){alert("Could not read that image. Try a JPG or PNG photo.")}};
 $("#kimgx").onclick=()=>{kpend=null;kremove=true;$("#kimg").hidden=true;$("#kfile").value=""};
@@ -841,10 +869,10 @@ return jobs.filter(j=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCas
 return {"Client":k.name||"","Contract":c.name||"","Serial":j.n,"Job number":j.job,"Received":j.date,"Time":(j.time||"").slice(0,5),"Client contact":j.contact||"","Address":j.address||"","Operative":j.operator||"","Rejection":j.rejection||"","Rejection date":j.rejDate||"","In progress":j.wip||"","Signed off":j.signed||"","PC submitted":j.pcSub||"","PC rejected":j.pcRej||"","PC resubmitted":j.pcRes||"","Claimed £":j.claimed==null?"":j.claimed,"Financial submitted":j.finSub||"","Financial accepted":j.finAcc||"","Payer notice":j.notice||"","Paid":j.paid||"","KPI period":j.kpi||"","Comments":j.comments||"","Stage":stage(j)}})}
 if(d=="timesheet"){const ids=scopeIds();return TS.filter(x=>ids.includes(x.contract_id)).sort((a,b)=>a.work_date.localeCompare(b.work_date)).map(r=>{const c=CTM[r.contract_id]||{},k=CL.find(x=>x.id==c.client_id)||{},h=hrs(r);
 return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":c.name||"","Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Team":r.team||"","Comments":r.comments||""}})}
-if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","Unit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
+if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","UAnit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
 AL.forEach(l=>{const L=s.l[l.id]||{};o[l.name]=(L.new||0)+(L.good||0)+(L.used||0)});
 return Object.assign(o,{"New":s.new,"Good":s.good,"Used":s.used,"Total":s.t,"Re-order level":+i.reorder_level,"Critical level":+i.critical_level,"Usual order qty":i.order_qty==null?"":+i.order_qty,"Status":kst(i),"Unit cost £":i.unit_cost==null?"":+i.unit_cost,"Value £":+(Math.max(s.t,0)*(+i.unit_cost||0)).toFixed(2)})})}
-if(d=="moves"){return (await allMov()).map(x=>({"Date":x.move_date,"Item":(IM[x.item_id]||{}).name||"","Type":klabel(x),"Location":(LM[x.location_id]||{}).name||"","Condition":x.condition,"Quantity change":+x.qty_change,"Unit cost £":x.unit_cost==null?"":+x.unit_cost,"Contract":x.contract_id?((CTM[x.contract_id]||{}).name||""):"","Reference":x.reference||"","Notes":x.notes||""}))}
+if(d=="moves"){return (await allMov()).map(x=>({"Date":x.move_date,"Item":(IM[x.item_id]||{}).name||"","Type":klabel(x),"Location":(LM[x.location_id]||{}).name||"","Condition":x.condition,"Quantity change":+x.qty_change,"Unit cost £":x.unit_cost==null?"":+x.unit_cost,"Contract":x.contract_id?((CTM[x.contract_id]||{}).name||""):"","Reference":x.reference||"","Notes":x.notes||"","Recorded":x.created_at||"","Changed by":x.created_by_name||(x.created_by?"Unknown user":"System / import")}))}
 if(d=="suppliers"){const r=await sb.from("suppliers").select("*").order("name");if(r.error)throw r.error;return (r.data||[]).map(s=>({"Supplier":s.name,"Address":s.address||"","Telephone":s.phone||"","Opening hours":s.opening_hours||"","Notes":s.notes||""}))}
 return []}
 function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"]],stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]]}[kind];
@@ -855,5 +883,26 @@ $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("times
 
 $("#hx").onclick=()=>$("#dlg15").close();$("#hp").onclick=()=>window.print();
 $("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
+let HS=null;
+async function toggleHist(id){const p=$("#kmh"),b=$("#kmhb");
+if(!p.hidden){p.hidden=true;b.textContent="Show Movement History";$("#dlg6").classList.remove("wide");return}
+b.textContent="Hide Movement History";p.hidden=false;$("#dlg6").classList.add("wide");p.innerHTML='<div class="sub">Loading…</div>';HS={id,rows:[],aud:[],more:false};await histLoad(true)}
+async function histLoad(first){const id=HS.id,off=HS.rows.length;
+const q=[sb.from("stock_movements").select("*").eq("item_id",id).order("move_date",{ascending:false}).order("id",{ascending:false}).range(off,off+99)];
+if(first)q.push(sb.from("stock_audit").select("*").eq("item_id",id).order("at",{ascending:false}).limit(50));
+const [m,a]=await Promise.all(q);if(!$("#kmh")||!HS||HS.id!=id)return;
+if(m.error||(a&&a.error)){$("#kmh").innerHTML='<div class="sub" style="color:var(--bad)">Could not load the history: '+esc((m.error||a.error).message)+'</div>';return}
+HS.rows=HS.rows.concat(m.data||[]);HS.more=(m.data||[]).length==100;if(a)HS.aud=a.data||[];histRender()}
+function histRender(){const p=$("#kmh");if(!p||!HS)return;const it=IM[HS.id]||{name:"",unit:""};
+const who=m=>m.created_by_name||(m.created_by?"Unknown user":"System / import");
+const ts=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+const rows=HS.rows.map(m=>`<tr><td data-l="Date">${dmy(m.move_date)}</td><td data-l="Recorded">${ts(m.created_at)}</td><td data-l="Type">${klabel(m)}</td><td data-l="Location">${esc((LM[m.location_id]||{}).name)}</td><td data-l="Condition">${m.condition}</td><td class=r data-l="Quantity">${m.qty_change>0?"+":""}${+m.qty_change} ${esc(it.unit)}</td><td class=r data-l="Price paid">${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td data-l="Contract">${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td data-l="Reference">${esc(m.reference)}</td><td style="white-space:normal" data-l="Notes">${esc(m.notes)}</td><td data-l="Changed by"><b>${esc(who(m))}</b></td><td>${ADM()?`<button type="button" class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`).join("");
+const aud=HS.aud.length?`<h2 style="margin-top:14px">Deleted entries</h2>${HS.aud.map(a=>{const d=a.detail||{};return `<div class="sub" style="margin:4px 0">${ts(a.at)} – <b>${esc(a.by_name||"Unknown user")}</b> deleted: ${klabel(d)} ${+d.qty_change>0?"+":""}${+d.qty_change} ${esc(it.unit)} (${esc((LM[d.location_id]||{}).name)}, ${esc(d.condition)}, dated ${dmy(d.move_date)})${d.reference?" – "+esc(d.reference):""}${d.created_by_name?" – originally recorded by "+esc(d.created_by_name):""}</div>`}).join("")}`:"";
+p.innerHTML=`<h2 style="margin-top:8px">Movement history – ${esc(it.name)}</h2>`+(HS.rows.length?`<div class="ow cards"><table id="kmht"><thead><tr><th>Date</th><th>Recorded</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th>Changed by</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sub">No movements recorded for this item yet.</div>`)+(HS.more?`<button type="button" id="kmhm" style="margin-top:8px">Show more</button>`:"")+aud;
+const mb=$("#kmhm");if(mb)mb.onclick=()=>histLoad(false);
+p.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry? Stock levels will change, and the deletion is recorded with your name."+(b.dataset.db?" This entry is part of a linked set (a Move or a kit), so every line in the set will be removed.":"")+" For a correction, an adjustment is usually better."))return;
+const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error){alert(r.error.message);return}
+HS.rows=[];await histLoad(true);loadStock()})}
+
 boot();
 </script></body></html>
