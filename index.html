@@ -59,8 +59,6 @@ main{padding:10px max(10px,env(safe-area-inset-right)) 28px max(10px,env(safe-ar
 header{padding:10px 12px;gap:8px}
 header>div:last-child{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
-#kk{grid-template-columns:repeat(2,1fr)}
-#kk>.cd.clk{grid-column:1/-1;order:-1}
 #kv .tb,#av .tb{gap:8px}
 #kv .tb>input,#av .tb>input{flex:1 1 100%}
 #kv .tb>select{flex:1 1 calc(50% - 4px)}
@@ -101,7 +99,7 @@ tr.rr.off td{opacity:.35}
 @media print{
 body{background:#fff!important;color:#000!important}
 body>#login{display:none!important}
-main>*:not(#dlg10){display:none!important}
+main>*:not(#dlg10):not(#dlg15){display:none!important}
 main{padding:0!important}
 #dlg10{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
 #dlg10 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
@@ -120,6 +118,44 @@ main{padding:0!important}
 }
 .thumb{width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);vertical-align:middle;margin-right:8px;background:var(--in)}
 @media (max-width:720px){.thumb{width:48px;height:48px;border-radius:8px}#dlg6 input[type=file]{min-height:0;font-size:14px}}
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#kk .cd{padding:8px 8px 7px;text-align:center}
+#kk .k{font-size:18px;line-height:1.2;white-space:nowrap}
+#kk .l{font-size:11px;line-height:1.2;margin-top:2px}
+#kk .ls,#kk .kc{display:none}
+.grid>.cd.clk.guide{--c:#a78bfa}
+.grid>.cd.clk.guide:hover{box-shadow:0 8px 22px rgba(167,139,250,.3),0 6px 18px rgba(0,0,0,.45)}
+#dlg15{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg15 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:#161d38;border-bottom:1px solid var(--bd)}
+#howto{line-height:1.6;font-size:14.5px}
+#howto h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,#7cc4ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto ol,#howto ul{padding-left:24px;margin:6px 0 10px}#howto li{margin:4px 0}
+#howto .bt{display:inline-block;padding:0 8px;border:1px solid #4a5f9a;border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto .tip,#howto .warn,#howto .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto .warn{background:rgba(251,191,36,.12);border-left:4px solid #fbbf24}
+#howto .toc{background:rgba(255,255,255,.04);border:1px solid var(--bd)}
+#howto .toc a{color:#7cc4ff;text-decoration:none}#howto .toc a:hover{text-decoration:underline}
+@media print{
+#dlg15{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg15 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg15 .noprint{display:none!important}
+#dlg15 h3{break-after:avoid}
+#dlg15 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg15{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg15 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg15 .hh button{min-height:44px;font-size:15px}
+#howto{font-size:15px}
+}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
@@ -147,7 +183,7 @@ main{padding:0!important}
 <section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button id="aex">⬇ Export</button><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
 <section id="kv" hidden>
 <div class="grid" id="kk"></div>
-<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item, code or location"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kro">Re-order list</button><button id="kex">⬇ Export</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item name or code"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kro">Re-order list</button><button id="kex">⬇ Export</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Kits</h2><div class="sub" style="margin-bottom:8px">A kit is a set of stock items used together. Use a kit to record all of its items going out in one go.</div><div class="tb"><button id="kadd">+ New kit</button></div><div class="ow"><table id="kitt"></table></div></div>
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <div class="cd"><h2>Recent movements</h2><div class="ow"><table id="kl"></table></div></div>
@@ -161,6 +197,259 @@ main{padding:0!important}
 <dialog id="dlg10" style="width:min(920px,96vw)"><div id="ro"></div></dialog>
 <dialog id="dlg11"><form method="dialog" id="fm11" class="f"></form></dialog>
 <dialog id="dlg12"><form method="dialog" id="fm12" class="f"></form></dialog>
+<dialog id="dlg15" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Stock Control – How to guide</b><span><button type="button" id="hp">Print guide</button> <button type="button" class="p" id="hx">Close</button></span></div>
+<div id="howto">
+<h1 class="gt">Stock Control – step by step guide</h1>
+<p>This guide explains everything on the Stock Control page, one job at a time. You do not need to read it all: use the contents list to jump straight to the task you want. The coloured <span class="bt">button names</span> in the guide match the buttons on screen.</p>
+<div class="tip"><b>The three things you will do most</b><ol><li><b>A delivery arrives:</b> press <span class="bt">+ In</span> beside the item (section 7).</li><li><b>You use stock on a job:</b> press <span class="bt">− Out</span> beside the item (section 8).</li><li><b>You need to order more:</b> press <span class="bt">Re-order list</span> (section 12).</li></ol></div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="g1">The page at a glance</a></li>
+<li><a href="#" data-to="g2">The status boxes</a></li>
+<li><a href="#" data-to="g3">Reading the stock list</a></li>
+<li><a href="#" data-to="g4">Finding items: search, filters and favorites</a></li>
+<li><a href="#" data-to="g5">Adding a new item</a></li>
+<li><a href="#" data-to="g6">Editing an item and adding a photo</a></li>
+<li><a href="#" data-to="g7">Recording stock received</a></li>
+<li><a href="#" data-to="g8">Recording stock used</a></li>
+<li><a href="#" data-to="g9">Moving stock or changing its condition</a></li>
+<li><a href="#" data-to="g10">Stock takes and corrections</a></li>
+<li><a href="#" data-to="g11">Re-order and critical levels</a></li>
+<li><a href="#" data-to="g12">The Re-order list: print or share</a></li>
+<li><a href="#" data-to="g13">Kits</a></li>
+<li><a href="#" data-to="g14">Reports and the movement history</a></li>
+<li><a href="#" data-to="g15">Exporting to Excel or CSV</a></li>
+<li><a href="#" data-to="g16">Suppliers and the Address Book</a></li>
+<li><a href="#" data-to="g17">Using Stock Control on an iPhone</a></li>
+<li><a href="#" data-to="g18">Who can do what</a></li>
+<li><a href="#" data-to="g19">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="g1">1. The page at a glance</h3>
+<p>From top to bottom, the page contains:</p>
+<ol>
+<li><b>Status boxes</b> – a single row of figures showing the state of your stock (section 2).</li>
+<li><b>The toolbar</b> – the search box, the filters and the main buttons: <span class="bt">Re-order list</span>, <span class="bt">⬇ Export</span>, <span class="bt">+ Add item</span> and <span class="bt">Record movement</span>.</li>
+<li><b>The stock list</b> – one row per item, showing where it is held and in what condition (section 3).</li>
+<li><b>Kits</b> – sets of items that are used together (section 13).</li>
+<li><b>Stock used by contract</b> and <b>Most used items</b> – reports covering the last 90 days (section 14).</li>
+<li><b>Recent movements</b> – a log of the last 100 changes to stock (section 14).</li>
+</ol>
+<p>What you can see and press depends on your access level. If a button described here is missing, see section 18.</p>
+
+<h3 id="g2">2. The status boxes</h3>
+<p>The row of boxes at the top is a quick health check. Each one is calculated from the stock list below it.</p>
+<ul>
+<li><b>Items tracked</b> – how many active items are in the system. Items set to inactive are not counted.</li>
+<li><b>Favorites</b> – how many items you have starred. <b>Click this box</b> to show only your favorite items; click it again (or press <span class="bt">★ Favorites only ✕</span>) to show everything.</li>
+<li><b>Units in stock</b> – the total number of units across all items. Items counted in different units (for example boxes and single items) are simply added together, so treat this as a rough total.</li>
+<li><b>Stock value</b> – units on hand multiplied by each item’s unit cost. It shows £0 until you enter unit costs.</li>
+<li><b>Items to re-order</b> – items that have fallen to their re-order level.</li>
+<li><b>Critical or out</b> – items that have fallen to their critical level, or have none left.</li>
+<li><b>How to</b> – the purple box at the end of the row opens this guide. It is always there.</li>
+</ul>
+<p>On an iPhone the boxes shrink to short names so they all stay on one line: Items, Favs, Units, Value, Re-order, Critical and Guide.</p>
+
+<h3 id="g3">3. Reading the stock list</h3>
+<p>Each row is one item. Reading from left to right:</p>
+<ul>
+<li><b>Item</b> – a star (☆ or ★), a small photo if there is one, and the item name.</li>
+<li><b>Category</b> – the group the item belongs to, such as Tools &amp; Equipment or Paint Stock.</li>
+<li><b>One column per location</b> – for example Warehouse, a person’s name, or the van. Each shows the quantity held there and its condition, such as “2 new, 1 used”. A blank cell means none is held there.</li>
+<li><b>Total</b> – everything held, across all locations and conditions, in the item’s unit (each, box and so on).</li>
+<li><b>Status</b> – <span class="pill ok">OK</span> <span class="pill wn">Re-order</span> <span class="pill bad">Critical</span> <span class="pill bad">Out</span> (explained in section 11).</li>
+<li><b>Value</b> – total on hand multiplied by the unit cost.</li>
+<li><b>Buttons</b> – <span class="bt">+ In</span>, <span class="bt">− Out</span> and <span class="bt">Move</span> for quick changes to that item.</li>
+</ul>
+<p>Click anywhere else on a row to open that item for editing. Stock is held in three conditions: <b>new</b>, <b>good</b> and <b>used</b>.</p>
+
+<h3 id="g4">4. Finding items: search, filters and favorites</h3>
+<ol>
+<li>Type part of an item’s name or code into the <b>search box</b>. The list narrows as you type.</li>
+<li>Use the <b>category</b> drop-down to show one group of items.</li>
+<li>Use the <b>location</b> drop-down to show only items that have stock in a particular place, such as the van.</li>
+<li>Use the <b>status</b> drop-down to show only Out, Critical, Re-order or OK items. Choose <b>Inactive</b> to see items you have switched off.</li>
+<li>To jump to your regular items, click the <b>Favorites</b> box (see below).</li>
+<li>The filters work together. To clear one, set its drop-down back to “All…”.</li>
+</ol>
+<p><b>Setting favorites:</b> click the ☆ beside an item to turn it into a gold ★. Click again to remove it. Choose the few items whose stock changes most often, such as bin bags, gloves or paint. Favorites are shared, so everyone sees the same list.</p>
+
+<h3 id="g5">5. Adding a new item</h3>
+<ol>
+<li>Press <span class="bt">+ Add item</span>.</li>
+<li>Optionally add a <b>photo</b> (see section 6).</li>
+<li>Fill in <b>Code / SKU</b> and <b>Supplier</b>. As you type a supplier, names from your Address Book are suggested, which keeps spelling consistent.</li>
+<li>Enter the <b>Item name</b>. This is the only required box.</li>
+<li>Choose or type a <b>Category</b>. Existing categories are suggested.</li>
+<li>Set the <b>Unit</b>, for example each, box or roll.</li>
+<li>Enter the <b>Unit cost £</b> if you know it. This drives Stock value.</li>
+<li>Set the <b>Re-order level</b> – when total stock falls to this number the item shows Re-order.</li>
+<li>Set the <b>Critical level</b> – at or below this number the item shows Critical. It should be lower than the re-order level.</li>
+<li>Set the <b>Usual order quantity</b> – the amount you normally buy. It is pre-filled on the Re-order list.</li>
+<li>Leave <b>Active</b> as Yes, and add any <b>Notes</b>.</li>
+<li>Press <b>Save</b>. The item appears with no stock, so record what you hold using <span class="bt">+ In</span> or an adjustment (sections 7 and 10).</li>
+</ol>
+
+<h3 id="g6">6. Editing an item and adding a photo</h3>
+<ol>
+<li>Click the item’s row to open <b>Edit stock item</b>.</li>
+<li>Change any box and press <b>Save</b>. Press <b>Cancel</b> to close without changing anything.</li>
+</ol>
+<p><b>To add or change a photo:</b></p>
+<ol>
+<li>In the edit box, press the file picker beside the preview square. On an iPhone you can choose <b>Take Photo</b> or <b>Photo Library</b>.</li>
+<li>Check the preview, then press <b>Save</b>. The photo uploads when you save. Photos are automatically reduced in size, so they upload quickly.</li>
+<li>To remove a photo, press <span class="bt">Remove photo</span> and then <b>Save</b>.</li>
+</ol>
+<p><b>To hide an item you no longer stock</b> without losing its history, set <b>Active</b> to No and save. It disappears from the list and the totals, and can be found again with the <b>Inactive</b> status filter.</p>
+<div class="tip">An item that has any stock history cannot be deleted, which protects your records. Set it to inactive instead. Only administrators see the <b>Delete</b> button.</div>
+
+<h3 id="g7">7. Recording stock received</h3>
+<p>Use this whenever new stock arrives.</p>
+<ol>
+<li>Press <span class="bt">+ In</span> beside the item. (Or press <span class="bt">Record movement</span> and choose the item.)</li>
+<li>Check the <b>Type</b> is <b>Received (in)</b>.</li>
+<li>Enter the <b>Quantity</b> received. The arrows move it up or down by 1.</li>
+<li>Choose the <b>Location</b> where it is being put, such as the Warehouse.</li>
+<li>Choose the <b>Condition</b>. New deliveries are normally <b>new</b>.</li>
+<li>Enter the <b>Price paid per unit £</b> for this delivery, if you know it. Leave the tick in <b>Also set as this item’s unit cost</b> to keep Stock value up to date, or untick it to leave the item’s cost unchanged.</li>
+<li>Check the <b>Date</b>, and add a <b>Reference</b> such as a delivery note or purchase order number.</li>
+<li>Press <b>Save</b>. The stock list updates straight away.</li>
+</ol>
+
+<h3 id="g8">8. Recording stock used</h3>
+<ol>
+<li>Press <span class="bt">− Out</span> beside the item.</li>
+<li>Check the <b>Type</b> is <b>Used (out)</b>.</li>
+<li>Enter the <b>Quantity</b> used.</li>
+<li>Choose the <b>Location</b> it is coming from (for example the Van) and its <b>Condition</b>.</li>
+<li>Choose the <b>Contract</b> the stock was used on. This feeds the “Stock used by contract” report.</li>
+<li>Add a <b>Reference</b>, such as the job number.</li>
+<li>Press <b>Save</b>.</li>
+</ol>
+<div class="warn">If you try to use more than is recorded in that location and condition, you are asked to confirm. Check you picked the right place and condition before continuing. A negative total means more has been used than was recorded.</div>
+
+<h3 id="g9">9. Moving stock or changing its condition</h3>
+<p>Use <b>Move</b> when stock goes from one place to another (for example Warehouse to Van), or changes condition (for example new to used after it has been opened).</p>
+<ol>
+<li>Press <span class="bt">Move</span> beside the item.</li>
+<li>Enter the <b>Quantity</b> to move.</li>
+<li>Choose <b>Move from location</b> and <b>Move from condition</b>.</li>
+<li>Choose <b>Move to location</b> and <b>Move to condition</b>. To change only the condition, leave the location the same.</li>
+<li>Press <b>Save</b>. The total does not change; one place goes down and the other goes up. Both halves are saved together.</li>
+</ol>
+
+<h3 id="g10">10. Stock takes and corrections</h3>
+<p>If the number on screen does not match what you count on the shelf, record an <b>adjustment</b>.</p>
+<ol>
+<li>Press <span class="bt">Record movement</span> and choose the item.</li>
+<li>Set the <b>Type</b> to <b>Adjustment (stock take)</b>.</li>
+<li>Choose the <b>Location</b> and <b>Condition</b> you counted.</li>
+<li>Enter the <b>difference</b>, not the new total. If the system says 10 and you counted 8, enter <b>−2</b>. If it says 10 and you counted 12, enter <b>2</b>. On an iPhone this type keeps the full keyboard so you can type the minus sign.</li>
+<li>Add a note explaining why, then press <b>Save</b>.</li>
+</ol>
+<p>Adjustments leave a clear trail in the movement history. They are better than deleting entries (see section 14).</p>
+
+<h3 id="g11">11. Re-order and critical levels</h3>
+<p>Each item has a status, worked out from its <b>total stock across all locations and conditions</b>:</p>
+<ul>
+<li><span class="pill ok">OK</span> – more than the re-order level.</li>
+<li><span class="pill wn">Re-order</span> – at or below the re-order level.</li>
+<li><span class="pill bad">Critical</span> – at or below the critical level.</li>
+<li><span class="pill bad">Out</span> – none left, or less than zero.</li>
+</ul>
+<p>If an item has no levels set (both are 0), it shows OK until it runs out. To get early warnings, open the item and set a re-order and a critical level. A good rule of thumb is to set the re-order level at the amount you use between ordering and delivery, and the critical level at roughly half of that.</p>
+
+<h3 id="g12">12. The Re-order list: print or share</h3>
+<ol>
+<li>Press <span class="bt">Re-order list</span>.</li>
+<li>The list shows every item at Re-order, Critical or Out, <b>grouped by supplier</b>, with the supplier’s phone number from the Address Book. Items with no supplier set are listed last under “No supplier set”.</li>
+<li>Each line shows the item code, how many you hold, the re-order level, a suggested <b>Order qty</b> and an estimated cost (using the last price paid, or the item’s unit cost).</li>
+<li>The suggested quantity is the item’s <b>Usual order quantity</b> if you have set one; otherwise it is enough to get back to the re-order level.</li>
+<li><b>Untick</b> any item you do not want to order, and <b>change the quantities</b> as needed.</li>
+<li>Press <span class="bt">Print</span> to print the list (unticked items are left off), or <span class="bt">Share / copy</span> to send it. On an iPhone, Share opens the share sheet so you can send it by Messages, WhatsApp or email. On a computer it opens your share options or copies the text so you can paste it.</li>
+<li>Press <span class="bt">Close</span> when you have finished.</li>
+</ol>
+<div class="tip">Setting the Supplier and Usual order quantity on your regular items makes this list ready to send with almost no editing.</div>
+
+<h3 id="g13">13. Kits</h3>
+<p>A kit is a set of items that are used together, such as a room pack. Recording a kit as used takes all of its items out of stock in one go.</p>
+<p><b>To create a kit:</b></p>
+<ol>
+<li>In the <b>Kits</b> box, press <span class="bt">+ New kit</span>.</li>
+<li>Enter a <b>Kit name</b> and any <b>Notes</b>.</li>
+<li>Choose an item and the quantity that goes into <b>one</b> kit. Press <span class="bt">+ Add component</span> for each further item. Press <span class="bt">×</span> to remove a line.</li>
+<li>Press <b>Save</b>.</li>
+</ol>
+<p><b>To use a kit:</b></p>
+<ol>
+<li>Press <span class="bt">Use kit</span> beside the kit.</li>
+<li>Enter the <b>Number of kits</b>, and choose the <b>location</b> and <b>condition</b> to take them from.</li>
+<li>Choose the <b>Contract</b> and add a <b>Reference</b> if you wish. Each component is recorded with “Kit:” and the kit name.</li>
+<li>Check the preview. Any item shown in red is short at that location. If you carry on you are asked to confirm.</li>
+<li>Press <b>Use kit</b>.</li>
+</ol>
+<p>The <b>Can make</b> column shows how many complete kits your current total stock could make. To change or delete a kit, press <span class="bt">Edit</span>.</p>
+
+<h3 id="g14">14. Reports and the movement history</h3>
+<ul>
+<li><b>Stock used by contract (last 90 days)</b> – for each contract, how many different items were used and their cost. Cost uses the item’s unit cost at the time, so it shows £0 for items with no unit cost.</li>
+<li><b>Most used items (last 90 days)</b> – your ten biggest items by cost, with the quantity used.</li>
+<li><b>Recent movements</b> – the last 100 changes: date, item, type, location, condition, quantity, price paid (for deliveries), contract, reference and notes. Plus means stock added; minus means stock taken away. For a Move, you will see a “Moved out” line and a matching “Moved in” line.</li>
+</ul>
+<p><b>Made a mistake?</b> The safest fix is an adjustment (section 10). Administrators also see a <span class="bt">Delete</span> button on each log line; deleting changes the stock levels, and deleting one half of a move removes both halves.</p>
+
+<h3 id="g15">15. Exporting to Excel or CSV</h3>
+<ol>
+<li>Press <span class="bt">⬇ Export</span> in the toolbar.</li>
+<li>Choose what to export: <b>Stock levels</b> (one row per item, with a column for each location, the totals, status and value) or <b>Stock movement history (all)</b> (every movement ever recorded, not just the last 100).</li>
+<li>Choose the format: <b>Excel (.xlsx)</b> or <b>CSV</b>.</li>
+<li>Press <b>Download</b>. The file saves to your device.</li>
+</ol>
+
+<h3 id="g16">16. Suppliers and the Address Book</h3>
+<ol>
+<li>Choose <b>Address Book</b> from the top menu to see each supplier’s address, telephone number, opening hours and notes.</li>
+<li>Press <span class="bt">+ Add supplier</span> to add one, or click a supplier to change it. On a phone, tap the number to call.</li>
+<li>When you set the <b>Supplier</b> on a stock item, use the same name as in the Address Book. The Re-order list then shows the supplier’s phone number automatically.</li>
+</ol>
+
+<h3 id="g17">17. Using Stock Control on an iPhone</h3>
+<ul>
+<li>Each item is a card, with a coloured edge: <b>green</b> for OK, <b>amber</b> for Re-order and <b>red</b> for Critical or Out. The status sits at the top right of the card.</li>
+<li>Large <span class="bt">+ In</span>, <span class="bt">− Out</span> and <span class="bt">Move</span> buttons run across the bottom of each card.</li>
+<li>Forms open full-screen, with Save and Cancel fixed at the bottom. Quantity boxes bring up a number keypad.</li>
+<li>When adding a photo, choose <b>Take Photo</b> to photograph the item where it is stored.</li>
+<li>For quick access, tap the Share button in Safari, choose <b>Add to Home Screen</b>, and the site opens like an app.</li>
+<li>You need a signal to load and save. If you have no signal, wait until you are back in coverage before recording stock.</li>
+</ul>
+
+<h3 id="g18">18. Who can do what</h3>
+<ul>
+<li><b>View only</b> – can see everything on the page, use search and filters, open the guide, print or share the Re-order list and export. Cannot add, change or record anything.</li>
+<li><b>Can edit</b> – can also add and edit items, add photos, set favorites, record received, used, moved and adjusted stock, and create and use kits.</li>
+<li><b>Administrators</b> – can also delete items and movement lines, and manage stock locations (and users) in Settings.</li>
+</ul>
+<p>If a button is missing, your access level probably does not include it. Ask an administrator to change your access in Settings.</p>
+
+<h3 id="g19">19. Troubleshooting and common questions</h3>
+<ul>
+<li><b>I cannot find an item.</b> Clear the search box and set the filters back to “All…”. Check the Favorites filter is off. If you set the item to inactive, use the <b>Inactive</b> status filter.</li>
+<li><b>I cannot see the + In, − Out or Move buttons.</b> You have view-only access, or the item is inactive.</li>
+<li><b>A quantity shows as negative.</b> More has been recorded as used or moved than was recorded as held. Record the missing stock with an adjustment, or check the entry in Recent movements.</li>
+<li><b>The totals look wrong.</b> Do a stock take (section 10), then compare the difference with the movement history.</li>
+<li><b>Stock value is £0.</b> Enter unit costs on the items, or record deliveries with a price paid.</li>
+<li><b>An item is not on the Re-order list.</b> It only appears at Re-order, Critical or Out. Check its re-order level is set.</li>
+<li><b>The supplier’s phone number is missing on the Re-order list.</b> The supplier name on the item must match the Address Book name, and the phone number must be filled in there.</li>
+<li><b>A photo will not upload.</b> Try a smaller or different photo (JPG or PNG). The item still saves even if the photo fails.</li>
+<li><b>I need a location that is not in the list</b> (for example a second van). Ask an administrator to add it under <b>Settings → Stock locations</b>.</li>
+<li><b>I pressed the wrong thing.</b> Use an adjustment to correct the count, or ask an administrator to delete the line.</li>
+</ul>
+<p class="sub">End of guide.</p>
+</div>
+</dialog>
+
 <dialog id="dlg14"><form method="dialog" id="fm14" class="f"></form></dialog>
 <dialog id="dlg8"><form method="dialog" id="fm8" class="f"></form></dialog>
 <dialog id="dlg6"><form method="dialog" id="fm6" class="f"></form></dialog>
@@ -256,7 +545,9 @@ function renderStock(){
 const act=ITEMS.filter(i=>i.active),AL=LOCS.filter(l=>l.active);let val=0,ro=0,cr=0,un=0,us=0;
 act.forEach(i=>{const s=kst(i),q=tot(i);val+=Math.max(q,0)*(+i.unit_cost||0);if(s=="Re-order")ro++;if(s=="Critical"||s=="Out")cr++;un+=q;us+=(SM[i.id]||{used:0}).used});
 const nf=act.filter(i=>i.favorite).length;
-$("#kk").innerHTML=[[act.length,"Items tracked"],[nf,"Favorites","fav"],[un,"Units in stock"],[gbp(val),"Stock value"],[ro,"Items to re-order"],[cr,"Critical or out"]].map(k=>`<div class="cd${k[2]?" clk"+(FAVF?" on":""):""}"${k[2]?' data-fav="1" title="Show only favorite items"':""}><div class="k">${k[0]}</div><div class="l">${k[1]}${k[2]?(FAVF?" – showing (click to clear)":" – click to show"):""}</div></div>`).join("");
+const km=v=>v>=100000?"£"+Math.round(v/1000)+"k":v>=1000?"£"+(v/1000).toFixed(1)+"k":"£"+Math.round(v);
+const tile=(v,lg,sh,fl)=>`<div class="cd${fl?" clk"+(fl=="fav"&&FAVF?" on":"")+(fl=="guide"?" guide":""):""}"${fl=="fav"?' data-fav="1" title="Show only favorite items"':fl=="guide"?' data-guide="1" title="How to use Stock Control"':""}><div class="k">${v}</div><div class="l"><span class="lf">${lg}</span><span class="ls">${sh}</span></div></div>`;
+$("#kk").innerHTML=tile(act.length,"Items tracked","Items")+tile(nf,"Favorites","Favs","fav")+tile(un,"Units in stock","Units")+tile(`<span class="kf">${gbp(val)}</span><span class="kc">${km(val)}</span>`,"Stock value","Value")+tile(ro,"Items to re-order","Re-order")+tile(cr,"Critical or out","Critical")+tile("?","How to","Guide","guide");
 $("#kfx").hidden=!FAVF;
 $("#kai").hidden=$("#kam").hidden=!can("stock","edit");
 const cats=[...new Set(ITEMS.map(i=>i.category).filter(Boolean))].sort(),cv=$("#kc").value,lv=$("#kloc").value;
@@ -271,6 +562,7 @@ $("#ku").innerHTML="<thead><tr><th>Contract</th><th class=r>Different items</th>
 $("#kmu").innerHTML="<thead><tr><th>Item</th><th class=r>Used</th><th class=r>Cost</th></tr></thead><tbody>"+Object.entries(byI).sort((x,y)=>y[1].c-x[1].c||y[1].q-x[1].q).slice(0,10).map(([k,x])=>{const i=IM[k]||{};return `<tr><td>${esc(i.name)}</td><td class=r>${x.q} ${esc(i.unit)}</td><td class=r>${gbp(x.c)}</td></tr>`}).join("")+"</tbody>";
 $("#kl").innerHTML="<thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th></th></tr></thead><tbody>"+MV.map(m=>{const i=IM[m.item_id]||{};return `<tr><td>${dmy(m.move_date)}</td><td>${esc(i.name)}</td><td>${klabel(m)}</td><td>${esc((LM[m.location_id]||{}).name)}</td><td>${m.condition}</td><td class=r>${m.qty_change>0?"+":""}${+m.qty_change} ${esc(i.unit)}</td><td class=r>${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td>${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td>${esc(m.reference)}</td><td style="white-space:normal">${esc(m.notes)}</td><td>${ADM()?`<button class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`}).join("")+"</tbody>";
 document.querySelectorAll("[data-fav]").forEach(e=>e.onclick=()=>{FAVF=!FAVF;renderStock()});
+document.querySelectorAll("[data-guide]").forEach(e=>e.onclick=()=>$("#dlg15").showModal());
 document.querySelectorAll("[data-star]").forEach(s=>s.onclick=async e=>{e.stopPropagation();if(!can("stock","edit"))return;const id=+s.dataset.star;const r=await sb.from("stock_items").update({favorite:!IM[id].favorite}).eq("id",id);if(r.error)alert(r.error.message);loadStock()});
 document.querySelectorAll("tr.ki").forEach(r=>r.onclick=()=>kedit(+r.dataset.i));
 document.querySelectorAll("[data-mi]").forEach(b=>b.onclick=e=>{e.stopPropagation();mmove(+b.dataset.mi,b.dataset.mk)});
@@ -561,5 +853,7 @@ $("#exx").onclick=()=>$("#dlg14").close();$("#dlg14").showModal()}
 $("#fm14").onsubmit=async()=>{const f=new FormData($("#fm14")),d=f.get("ds"),fmt=f.get("fmt");try{dl(await exportRows(d),d+"-"+iso(new Date()),fmt)}catch(e){alert(e.message||e)}};
 $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("timesheet");$("#kex").onclick=()=>openExport("stock");$("#aex").onclick=()=>openExport("suppliers");
 
+$("#hx").onclick=()=>$("#dlg15").close();$("#hp").onclick=()=>window.print();
+$("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 boot();
 </script></body></html>
