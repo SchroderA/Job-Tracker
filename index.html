@@ -1,42 +1,46 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1e2a52"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Job Tracker"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Jobs Tracker</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>try{if(localStorage.getItem("theme-v1")==="deep")document.documentElement.setAttribute("data-theme","deep")}catch(e){}</script>
+<script>try{var v=localStorage.getItem("theme-v1");if(v==="deep")v="dark";if(v==="dark"||v==="light")document.documentElement.setAttribute("data-theme",v)}catch(e){}</script>
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#1e2a52;--cd:#2a3868;--cd2:#394a86;--in:#1a2450;--tx:#f6f9ff;--mu:#c3d0f2;--bd:#6479bb;--ac:#4da3ff;--ac2:#a78bfa;--ok:#34d399;--bad:#fb7185;--wn:#fbbf24;
---card1:#2f3e74;--card2:#27356a;--dlg2:#222f5f;--hh:#26346a;--hdr1:#2f55b8;--hdr2:#6542bd;--glow1:#3355b0;--glow2:#6a45b5;--inset:rgba(14,20,52,.30);--rule:#43569a;--btnh:#4557a6;--bd2:#7a8fd0;--thc:#e6eeff;--ph:#9aa9d8;--dlgb:#8196d6;--lab:#d2dcf6;--staroff:#a3b1dc;--h1a:#ffffff;--h1b:#e6dcff}
-:root[data-theme="deep"]{--bg:#0a0f1e;--cd:#151c33;--cd2:#1d2748;--in:#0d1426;--tx:#eaf0ff;--mu:#a3b3d8;--bd:#3d4e80;--card1:#1a2342;--card2:#131a31;--dlg2:#111830;--hh:#161d38;--hdr1:#17224d;--hdr2:#251b4d;--glow1:#1c2d5e;--glow2:#2f1d58;--inset:rgba(8,12,26,.45);--rule:#2b3860;--btnh:#26346a;--bd2:#4a5f9a;--thc:#c9d7ff;--ph:#7384ad;--dlgb:#6076b8;--lab:#b9c7e8;--staroff:#6b7aa3;--h1a:#7cc4ff;--h1b:#c4b5fd}
+--card1:#2f3e74;--card2:#27356a;--dlg2:#222f5f;--hh:#26346a;--hdr1:#2f55b8;--hdr2:#6542bd;--glow1:#3355b0;--glow2:#6a45b5;--inset:rgba(14,20,52,.30);--rule:#43569a;--btnh:#4557a6;--bd2:#7a8fd0;--thc:#e6eeff;--ph:#9aa9d8;--dlgb:#8196d6;--lab:#d2dcf6;--staroff:#a3b1dc;--h1a:#ffffff;--h1b:#e6dcff;
+--a1:#4da3ff;--a2:#2dd4bf;--a3:#a78bfa;--a4:#fbbf24;--a5:#f472b6;--a6:#34d399;--gold:#fbbf24;--okt:#6ee7b7;--badt:#fda4af;--wnt:#fde68a;--link:#7cc4ff;--onbtn:#cfe4ff;--delt:#fda4af;--delb:#9f3a55;--zebra:rgba(255,255,255,.03);--hair:rgba(255,255,255,.1);--hov:rgba(77,163,255,.2);--toc:rgba(255,255,255,.04);--pillbg:rgba(255,255,255,.05);--sh1:rgba(0,0,0,.45);--sh2:rgba(0,0,0,.5);--sh3:rgba(0,0,0,.75);--gt1:#7cc4ff;--gt2:#c4b5fd}
+:root[data-theme="dark"]{--bg:#0a0f1e;--cd:#151c33;--cd2:#1d2748;--in:#0d1426;--tx:#eaf0ff;--mu:#a3b3d8;--bd:#3d4e80;--card1:#1a2342;--card2:#131a31;--dlg2:#111830;--hh:#161d38;--hdr1:#17224d;--hdr2:#251b4d;--glow1:#1c2d5e;--glow2:#2f1d58;--inset:rgba(8,12,26,.45);--rule:#2b3860;--btnh:#26346a;--bd2:#4a5f9a;--thc:#c9d7ff;--ph:#7384ad;--dlgb:#6076b8;--lab:#b9c7e8;--staroff:#6b7aa3;--h1a:#7cc4ff;--h1b:#c4b5fd}
+:root[data-theme="light"]{color-scheme:light;--bg:#edf1fb;--cd:#ffffff;--cd2:#e3eafb;--in:#ffffff;--tx:#1b2542;--mu:#56648f;--bd:#b6c3e4;--ac:#2563eb;--ac2:#7c3aed;--ok:#10b981;--bad:#e11d48;--wn:#f59e0b;
+--card1:#ffffff;--card2:#f3f6ff;--dlg2:#eef2fc;--hh:#e6ecfb;--hdr1:#2f6bf0;--hdr2:#7a45d6;--glow1:#cfdcff;--glow2:#e2d4ff;--inset:rgba(60,90,170,.05);--rule:#d3dcf1;--btnh:#d3defa;--bd2:#9fb1de;--thc:#1f2d5c;--ph:#8a97bd;--dlgb:#9fb1de;--lab:#3c4a78;--staroff:#a9b5d6;--h1a:#ffffff;--h1b:#f1e9ff;
+--a1:#2563eb;--a2:#0d9488;--a3:#7c3aed;--a4:#d97706;--a5:#db2777;--a6:#059669;--gold:#d97706;--okt:#047857;--badt:#be123c;--wnt:#a16207;--link:#1d4ed8;--onbtn:#1e40af;--delt:#be123c;--delb:#e11d48;--zebra:rgba(37,70,160,.045);--hair:rgba(37,70,160,.16);--hov:rgba(37,99,235,.12);--toc:rgba(37,70,160,.05);--pillbg:rgba(37,70,160,.05);--sh1:rgba(30,50,120,.16);--sh2:rgba(30,50,120,.28);--sh3:rgba(30,50,120,.38);--gt1:#2563eb;--gt2:#7c3aed}
 [hidden]{display:none!important}
 *{box-sizing:border-box;scrollbar-color:var(--bd2) var(--in)}
 body{margin:0;color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 520px at 8% -8%,var(--glow1) 0%,transparent 62%),radial-gradient(900px 460px at 100% 0%,var(--glow2) 0%,transparent 58%),var(--bg);background-attachment:fixed;min-height:100vh}
 main{max-width:1180px;margin:0 auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(90deg,var(--hdr1),var(--hdr2));box-shadow:0 6px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(90deg,var(--hdr1),var(--hdr2));box-shadow:0 6px 22px var(--sh2),inset 0 1px 0 rgba(255,255,255,.06)}
 h1{font-size:21px;margin:0;background:linear-gradient(90deg,var(--h1a),var(--h1b));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{display:flex;align-items:center;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--c,var(--ac));margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+h2{display:flex;align-items:center;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--c,var(--ac));margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
 h2::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c,var(--ac));margin-right:9px;box-shadow:0 0 8px var(--c,var(--ac))}
 .sub{color:var(--mu);font-size:12px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:14px}
-.cd{--c:#4da3ff;background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
-.grid>.cd:nth-child(6n+1){--c:#4da3ff}.grid>.cd:nth-child(6n+2){--c:#2dd4bf}.grid>.cd:nth-child(6n+3){--c:#a78bfa}.grid>.cd:nth-child(6n+4){--c:#fbbf24}.grid>.cd:nth-child(6n+5){--c:#f472b6}.grid>.cd:nth-child(6n+6){--c:#34d399}
-.two>.cd:nth-child(2n){--c:#a78bfa}
+.cd{--c:var(--a1);background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:12px;padding:14px;box-shadow:0 6px 18px var(--sh1),inset 0 1px 0 rgba(255,255,255,.05)}
+.grid>.cd:nth-child(6n+1){--c:var(--a1)}.grid>.cd:nth-child(6n+2){--c:var(--a2)}.grid>.cd:nth-child(6n+3){--c:var(--a3)}.grid>.cd:nth-child(6n+4){--c:var(--a4)}.grid>.cd:nth-child(6n+5){--c:var(--a5)}.grid>.cd:nth-child(6n+6){--c:var(--a6)}
+.two>.cd:nth-child(2n){--c:var(--a3)}
 .k{font-size:24px;font-weight:700;color:var(--c)}.l{color:var(--mu);font-size:12px}
 .ow{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--inset)}
 table{width:100%;border-collapse:collapse}
 th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
 th{color:var(--thc);font-weight:600;font-size:12px;background:var(--cd2);border-bottom:2px solid var(--c,var(--ac))}
 td.r,th.r{text-align:right}
-tbody tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+tbody tr:nth-child(even) td{background:var(--zebra)}
 tbody tr:last-child td{border-bottom:0}
 tbody tr.cl,tbody tr.sl,tbody tr.ki,tbody tr.cl2,tbody tr.tl,tbody tr.sp{cursor:pointer}
-tbody tr.cl:hover td,tbody tr.sl:hover td,tbody tr.ki:hover td,tbody tr.cl2:hover td,tbody tr.tl:hover td,tbody tr.sp:hover td{background:rgba(77,163,255,.2)}
+tbody tr.cl:hover td,tbody tr.sl:hover td,tbody tr.ki:hover td,tbody tr.cl2:hover td,tbody tr.tl:hover td,tbody tr.sp:hover td{background:var(--hov)}
 .bar{display:flex;align-items:center;gap:8px;margin:5px 0}.bar span:first-child{width:130px;font-size:12px;color:var(--mu)}
 .bar i{display:block;height:14px;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:4px;min-width:2px;box-shadow:0 0 8px rgba(77,163,255,.4)}
-.pill{padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--bd);background:rgba(255,255,255,.05)}
-.pill.ok{color:#6ee7b7;border-color:var(--ok);background:rgba(52,211,153,.15)}
-.pill.bad{color:#fda4af;border-color:var(--bad);background:rgba(251,113,133,.15)}
-.pill.wn{color:#fde68a;border-color:var(--wn);background:rgba(251,191,36,.15)}
+.pill{padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--bd);background:var(--pillbg)}
+.pill.ok{color:var(--okt);border-color:var(--ok);background:rgba(52,211,153,.15)}
+.pill.bad{color:var(--badt);border-color:var(--bad);background:rgba(251,113,133,.15)}
+.pill.wn{color:var(--wnt);border-color:var(--wn);background:rgba(251,191,36,.15)}
 input,select,textarea,button{font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd2);border-radius:8px;padding:6px 10px}
 input::placeholder,textarea::placeholder{color:var(--ph)}
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(77,163,255,.5);border-color:var(--ac)}
@@ -44,19 +48,19 @@ button{cursor:pointer;background:var(--cd2);font-weight:500}
 button:hover{border-color:var(--ac);background:var(--btnh)}
 button.p{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(99,102,241,.45)}
 button.p:hover{filter:brightness(1.12)}
-button.d{color:#fda4af;border-color:#9f3a55}button.d:hover{background:rgba(251,113,133,.16);border-color:var(--bad)}
-button.on{background:rgba(77,163,255,.2);border-color:var(--ac);color:#cfe4ff;font-weight:600}
-a.lk,a.tel{color:#7cc4ff;cursor:pointer;text-decoration:underline}
+button.d{color:var(--delt);border-color:var(--delb)}button.d:hover{background:rgba(251,113,133,.16);border-color:var(--bad)}
+button.on{background:rgba(77,163,255,.2);border-color:var(--ac);color:var(--onbtn);font-weight:600}
+a.lk,a.tel{color:var(--link);cursor:pointer;text-decoration:underline}
 .tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tb input{flex:1;min-width:160px}
 #login{max-width:360px;margin:12vh auto;padding:20px}#login form{display:grid;gap:10px;margin-top:10px}#le{color:var(--bad);font-size:12px;min-height:16px}
-dialog{border:1px solid var(--dlgb);border-top:3px solid var(--ac);border-radius:14px;background:linear-gradient(180deg,var(--card1),var(--dlg2));color:var(--tx);width:min(580px,94vw);padding:18px;box-shadow:0 0 0 1px rgba(77,163,255,.25),0 24px 70px rgba(0,0,0,.75)}
+dialog{border:1px solid var(--dlgb);border-top:3px solid var(--ac);border-radius:14px;background:linear-gradient(180deg,var(--card1),var(--dlg2));color:var(--tx);width:min(580px,94vw);padding:18px;box-shadow:0 0 0 1px rgba(77,163,255,.25),0 24px 70px var(--sh3)}
 dialog::backdrop{background:rgba(3,6,18,.72);backdrop-filter:blur(2px)}
 .f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f label{display:flex;flex-direction:column;font-size:12px;color:var(--lab);gap:3px}.f .w{grid-column:1/-1}
-.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
-.grid>.cd.clk{--c:#fbbf24;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.grid>.cd.clk:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(251,191,36,.25),0 6px 18px rgba(0,0,0,.45)}
-.grid>.cd.clk.on{outline:2px solid #fbbf24;box-shadow:0 0 22px rgba(251,191,36,.4)}
-.star{cursor:pointer;color:#fbbf24;font-size:17px;margin-right:6px;user-select:none}.star.off{color:var(--staroff)}.star.ro{cursor:default}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.grid>.cd.clk{--c:var(--gold);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.grid>.cd.clk:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(251,191,36,.25),0 6px 18px var(--sh1)}
+.grid>.cd.clk.on{outline:2px solid var(--gold);box-shadow:0 0 22px rgba(251,191,36,.4)}
+.star{cursor:pointer;color:var(--gold);font-size:17px;margin-right:6px;user-select:none}.star.off{color:var(--staroff)}.star.ro{cursor:default}
 @media (max-width:720px){
 main{padding:10px max(10px,env(safe-area-inset-right)) 28px max(10px,env(safe-area-inset-left))}
 header{padding:10px 12px;gap:8px}
@@ -71,7 +75,7 @@ header>div:last-child>*{flex:0 0 auto;white-space:nowrap;min-height:40px}
 .ow.cards{border:0;background:none;overflow:visible}
 #kt,#kt tbody,#at,#at tbody{display:block}
 #kt thead,#at thead{display:none}
-#kt tr.ki,#at tr.sp{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px;margin:0 0 12px;border:1px solid var(--bd);border-left:5px solid #34d399;border-radius:12px;background:linear-gradient(180deg,var(--card1),var(--card2));box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#kt tr.ki,#at tr.sp{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px;margin:0 0 12px;border:1px solid var(--bd);border-left:5px solid #34d399;border-radius:12px;background:linear-gradient(180deg,var(--card1),var(--card2));box-shadow:0 4px 12px var(--sh1)}
 #kt tr.ki.s-low{border-left-color:#fbbf24}
 #kt tr.ki.s-crit{border-left-color:#fb7185}
 #at tr.sp{border-left-color:#a78bfa}
@@ -126,20 +130,20 @@ main{padding:0!important}
 #kk .k{font-size:18px;line-height:1.2;white-space:nowrap}
 #kk .l{font-size:11px;line-height:1.2;margin-top:2px}
 #kk .ls,#kk .kc{display:none}
-.grid>.cd.clk.guide{--c:#a78bfa}
-.grid>.cd.clk.guide:hover{box-shadow:0 8px 22px rgba(167,139,250,.3),0 6px 18px rgba(0,0,0,.45)}
+.grid>.cd.clk.guide{--c:var(--a3)}
+.grid>.cd.clk.guide:hover{box-shadow:0 8px 22px rgba(167,139,250,.3),0 6px 18px var(--sh1)}
 #dlg15{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
 #dlg15 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
 #howto{line-height:1.6;font-size:14.5px}
-#howto h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,#7cc4ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
 #howto h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
 #howto ol,#howto ul{padding-left:24px;margin:6px 0 10px}#howto li{margin:4px 0}
 #howto .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
 #howto .tip,#howto .warn,#howto .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
 #howto .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
-#howto .warn{background:rgba(251,191,36,.12);border-left:4px solid #fbbf24}
-#howto .toc{background:rgba(255,255,255,.04);border:1px solid var(--bd)}
-#howto .toc a{color:#7cc4ff;text-decoration:none}#howto .toc a:hover{text-decoration:underline}
+#howto .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto .toc a{color:var(--link);text-decoration:none}#howto .toc a:hover{text-decoration:underline}
 @media print{
 #dlg15{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
 #dlg15 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
@@ -180,7 +184,7 @@ img.thumb,#kimg{cursor:zoom-in}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
-<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button class="p" id="add">+ Add job</button> <button id="th" title="Switch colour theme">Theme</button> <button id="out">Sign out</button></div></header>
+<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
@@ -191,7 +195,9 @@ img.thumb,#kimg{cursor:zoom-in}
 <div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
-<section id="sv" hidden><div class="tb"><button id="bk">← Back to jobs</button></div>
+<section id="sv" hidden><div class="tb"><button id="bk">← Back</button></div>
+<div class="cd" style="margin-bottom:12px"><h2>Appearance</h2><div class="sub" style="margin-bottom:8px">Choose how the site looks. Your choice is saved on this device only.</div><div class="tb" id="thm" style="margin-bottom:0"><button type="button" data-th="light">☀ Light</button><button type="button" data-th="mid">◐ Mid</button><button type="button" data-th="dark">● Dark</button></div></div>
+<div id="adm">
 <div class="cd" style="margin-bottom:12px"><h2>Users and access</h2><div class="sub" style="margin-bottom:8px">Admin: full access, including Settings. Standard user: for each area choose No access, View only or Can edit. "Jobs &amp; Overview" covers the Overview and Jobs pages. Untick Active to block someone without deleting them.</div><div class="ow"><table id="ut"></table></div>
 <form id="nu" class="tb" style="margin-top:10px"><input id="nn" placeholder="Full name"><input id="ne" type="email" placeholder="New user email" required><input id="np" type="text" placeholder="Temporary password (8+ characters)" minlength="8" required><select id="nr"><option value="user">Standard user</option><option value="admin">Admin (full access)</option></select><span class="sub nup">Jobs &amp; Overview</span><select id="pj"><option value="none">No access</option><option value="view">View only</option><option value="edit">Can edit</option></select><span class="sub nup">Timesheet</span><select id="pt"><option value="none">No access</option><option value="view">View only</option><option value="edit">Can edit</option></select><span class="sub nup">Stock Control &amp; Address Book</span><select id="pk"><option value="none">No access</option><option value="view">View only</option><option value="edit">Can edit</option></select><span class="sub nup">Re-order list</span><select id="nrl"><option value="true">Can edit</option><option value="false">View only</option></select><button class="p">Add user</button></form></div>
 <div class="two"><div class="cd"><h2>Clients</h2><div class="ow"><table id="clt"></table></div><form id="cla" class="tb" style="margin-top:10px"><input id="cln" placeholder="New client name" required><button class="p">Add</button></form></div>
@@ -199,7 +205,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <div class="two"><div class="cd"><h2>Operatives</h2><div class="sub" style="margin-bottom:8px">These appear in the Operative dropdown on jobs.</div><div class="ow"><table id="ot"></table></div><form id="oa" class="tb" style="margin-top:10px"><input id="on" placeholder="New operative name" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>Rejection reasons</h2><div class="sub" style="margin-bottom:8px">These appear in the Rejection dropdown on jobs.</div><div class="ow"><table id="rt"></table></div><form id="ra" class="tb" style="margin-top:10px"><input id="rn" placeholder="New reason, e.g. Rejected - Access" required><select id="rk"><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select><button class="p">Add</button></form></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Stock locations</h2><div class="sub" style="margin-bottom:8px">Where stock is held (warehouse, people, vans). Each active location is a column on the Stock Control page.</div><div class="ow"><table id="slt"></table></div><form id="sla" class="tb" style="margin-top:10px"><input id="sln" placeholder="New location, e.g. Van 2" required><button class="p">Add</button></form></div>
-<div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></section>
+<div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></div></section>
 <section id="ov" hidden><div class="grid" id="ok"></div><div class="cd"><h2>Clients and contracts</h2><div class="sub" style="margin-bottom:8px">Combined view of everything. Use the selector at the top to focus Jobs and Timesheet on one client or contract.</div><div class="ow"><table id="oc"></table></div></div></section>
 <section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button id="aex">⬇ Export</button><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
 <section id="kv" hidden>
@@ -464,6 +470,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <li>Large <span class="bt">+ In</span>, <span class="bt">− Out</span> and <span class="bt">Move</span> buttons run across the bottom of each card.</li>
 <li>Forms open full-screen, with Save and Cancel fixed at the bottom. Quantity boxes bring up a number keypad.</li>
 <li>When adding a photo, choose <b>Take Photo</b> to photograph the item where it is stored.</li>
+<li>To change how the site looks, open <b>Settings</b> from the top menu and choose <b>Light</b>, <b>Mid</b> or <b>Dark</b> under <b>Appearance</b>. Everyone can change this for themselves, and it is remembered on that device.</li>
 <li>For quick access, tap the Share button in Safari, choose <b>Add to Home Screen</b>, and the site opens like an app.</li>
 <li>You need a signal to load and save. If you have no signal, wait until you are back in coverage before recording stock.</li>
 </ul>
@@ -533,13 +540,13 @@ if(!ROLE||(!ADM()&&!Object.keys(PERM).length)){alert("Your account has no access
 view(first());return true}
 async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole()){await load();view(CV)}}
 async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
-function view(v){const ok={o:can("jobs","view"),j:can("jobs","view"),t:can("timesheet","view"),k:can("stock","view"),s:ADM(),a:can("stock","view")};if(!ok[v])v=first();CV=v;
+function view(v){const ok={o:can("jobs","view"),j:can("jobs","view"),t:can("timesheet","view"),k:can("stock","view"),s:true,a:can("stock","view")};if(!ok[v])v=first();CV=v;
 $("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#kv").hidden=v!="k";$("#av").hidden=v!="a";
 $("#sc").hidden=v=="o"||v=="s"||v=="k"||v=="a";$("#add").hidden=v!="j"||!can("jobs","edit");
 $("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidden=!ok.k;$("#set").hidden=!ok.s;$("#na").hidden=!ok.a;
 ["no","nj","nt","nk","set","na"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s","a"][i]?"on":"");
-if(v=="s")loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup()}
-$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#bk").onclick=()=>{view("j");load()};
+$("#adm").hidden=!ADM();if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup()}
+$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#bk").onclick=()=>{view(first());load()};
 async function loadSettings(){
 const [u,pm,us]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*"),sb.from("user_scope").select("*")]);
 USC={};(us.data||[]).forEach(x=>(USC[x.user_id]=USC[x.user_id]||[]).push(x));
@@ -933,9 +940,9 @@ p.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Dele
 const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error){alert(r.error.message);return}
 HS.rows=[];await histLoad(true);loadStock()})}
 
-function applyTheme(v){document.documentElement.setAttribute("data-theme",v);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v=="deep"?"#0a0f1e":"#1e2a52";$("#th").textContent=v=="deep"?"🎨 Mid theme":"🎨 Deep theme"}
-let TH="mid";try{if(localStorage.getItem("theme-v1")==="deep")TH="deep"}catch(e){}
+function applyTheme(v){document.documentElement.setAttribute("data-theme",v);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content={light:"#edf1fb",mid:"#1e2a52",dark:"#0a0f1e"}[v]||"#1e2a52";document.querySelectorAll("#thm button").forEach(b=>b.className=b.dataset.th==v?"on":"")}
+let TH="mid";try{let v=localStorage.getItem("theme-v1");if(v==="deep")v="dark";if(v==="dark"||v==="light"||v==="mid")TH=v}catch(e){}
 applyTheme(TH);
-$("#th").onclick=()=>{TH=TH=="deep"?"mid":"deep";applyTheme(TH);try{localStorage.setItem("theme-v1",TH)}catch(e){}};
+document.querySelectorAll("#thm button").forEach(b=>b.onclick=()=>{TH=b.dataset.th;applyTheme(TH);try{localStorage.setItem("theme-v1",TH)}catch(e){}});
 boot();
 </script></body></html>
