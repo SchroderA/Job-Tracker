@@ -182,10 +182,11 @@ img.thumb,#kimg{cursor:zoom-in}
 #dlg16 button{min-height:44px}
 }
 @media (max-width:720px){#kt tr.ki.s-off{border-left-color:var(--bd2)}}
+tbody tr.ar{cursor:pointer}tbody tr.ar:hover td,tbody tr.ar.sel td{background:var(--hov)}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
 <header><div><h1>Jobs Tracker</h1><div class="sub">Clients, contracts, jobs and timesheets · live data</div></div>
-<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
+<div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button id="nrv" hidden>Activity Review</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
@@ -206,15 +207,22 @@ img.thumb,#kimg{cursor:zoom-in}
 <div class="two"><div class="cd"><h2>Operatives</h2><div class="sub" style="margin-bottom:8px">These appear in the Operative dropdown on jobs.</div><div class="ow"><table id="ot"></table></div><form id="oa" class="tb" style="margin-top:10px"><input id="on" placeholder="New operative name" required><button class="p">Add</button></form></div>
 <div class="cd"><h2>Rejection reasons</h2><div class="sub" style="margin-bottom:8px">These appear in the Rejection dropdown on jobs.</div><div class="ow"><table id="rt"></table></div><form id="ra" class="tb" style="margin-top:10px"><input id="rn" placeholder="New reason, e.g. Rejected - Access" required><select id="rk"><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select><button class="p">Add</button></form></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Stock locations</h2><div class="sub" style="margin-bottom:8px">Where stock is held (warehouse, people, vans). Each active location is a column on the Stock Control page.</div><div class="ow"><table id="slt"></table></div><form id="sla" class="tb" style="margin-top:10px"><input id="sln" placeholder="New location, e.g. Van 2" required><button class="p">Add</button></form></div>
+<div class="cd" style="margin-bottom:12px"><h2>Activity review limits</h2><div class="sub" style="margin-bottom:8px">These limits decide what the Activity Review flags. Changes apply the next time you run the review.</div><div id="actset" class="f"></div></div>
 <div class="cd"><h2>SOR codes</h2><div class="tb"><button id="sa">+ Add SOR code</button></div><div class="ow"><table id="st"></table></div></div></div></section>
 <section id="ov" hidden><div class="grid" id="ok"></div><div class="cd"><h2>Clients and contracts</h2><div class="sub" style="margin-bottom:8px">Combined view of everything. Use the selector at the top to focus Jobs and Timesheet on one client or contract.</div><div class="ow"><table id="oc"></table></div></div></section>
+<section id="rv" hidden>
+<div class="cd" style="margin-bottom:12px"><h2>Activity review – unusual stock activity</h2><div class="sub" style="margin-bottom:8px">Highlights stock activity that may be worth a look. A flag is a prompt for a conversation, not proof of anything: big jobs and bulk deliveries can look unusual for good reasons. The limits can be changed in Settings → Activity review limits.</div><div class="tb"><select id="ard"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="p" id="arb">Run review</button><button id="arx">⬇ Export</button></div><div id="arn" class="sub"></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>By person</h2><div class="sub" style="margin-bottom:8px">“Person” is whoever is named in Taken by, or whoever recorded the entry if that box was left empty. Click a row to see only that person’s flags.</div><div class="ow"><table id="art"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2 id="arfh">Flagged activity</h2><div id="arf"></div></div>
+<div class="cd"><h2>Van stock used per day</h2><div class="ow"><table id="arv"></table></div><div class="sub" id="arm" style="margin-top:6px"></div></div>
+</section>
 <section id="av" hidden><div class="cd"><h2>Address Book – suppliers</h2><div class="tb"><input id="aq" placeholder="Search supplier, address, telephone or notes"><button id="aex">⬇ Export</button><button class="p" id="aadd">+ Add supplier</button></div><div class="ow cards"><table id="at"></table></div></div></section>
 <section id="kv" hidden>
 <div class="grid" id="kk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Stock</h2><div class="tb"><input id="kq" placeholder="Search item name or code"><select id="kc"></select><select id="kloc"></select><select id="ks"><option value="">All statuses</option><option>Out</option><option>Critical</option><option>Re-order</option><option>OK</option><option>Re-order off</option><option>Inactive</option></select><button id="kfx" class="on" hidden>★ Favorites only ✕</button><button id="kro">Re-order list</button><button id="kex">⬇ Export</button><button id="kai">+ Add item</button><button class="p" id="kam">Record movement</button></div><div class="ow cards"><table id="kt"></table></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Kits</h2><div class="sub" style="margin-bottom:8px">A kit is a set of stock items used together. Use a kit to record all of its items going out in one go.</div><div class="tb"><button id="kadd">+ New kit</button></div><div class="ow"><table id="kitt"></table></div></div>
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
-<datalist id="kcat"></datalist><datalist id="ksup"></datalist></section>
+<datalist id="kcat"></datalist><datalist id="ksup"></datalist><datalist id="ktb"></datalist></section>
 <section id="tv" hidden>
 <div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tex">⬇ Export</button></div>
 <div class="grid" id="tk"></div>
@@ -252,6 +260,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <li><a href="#" data-to="g17">Using Stock Control on an iPhone</a></li>
 <li><a href="#" data-to="g18">Who can do what</a></li>
 <li><a href="#" data-to="g19">Troubleshooting and common questions</a></li>
+<li><a href="#" data-to="g20">Activity review (administrators)</a></li>
 </ol></div>
 
 <h3 id="g1">1. The page at a glance</h3>
@@ -355,6 +364,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <li>Enter the <b>Quantity</b> used.</li>
 <li>Choose the <b>Location</b> it is coming from (for example the Van) and its <b>Condition</b>.</li>
 <li>Choose the <b>Contract</b> the stock was used on. This feeds the “Stock used by contract” report.</li>
+<li>In <b>Taken by</b>, type the name of the person who has the stock. Names already used are suggested as you type, so please keep the spelling the same each time. Administrators use this when reviewing stock activity.</li>
 <li>Add a <b>Reference</b>, such as the job number.</li>
 <li>Press <b>Save</b>.</li>
 </ol>
@@ -367,6 +377,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <li>Enter the <b>Quantity</b> to move.</li>
 <li>Choose <b>Move from location</b> and <b>Move from condition</b>.</li>
 <li>Choose <b>Move to location</b> and <b>Move to condition</b>. To change only the condition, leave the location the same.</li>
+<li>If the stock is going to a person, put their name in <b>Taken by</b>.</li>
 <li>Press <b>Save</b>. The total does not change; one place goes down and the other goes up. Both halves are saved together.</li>
 </ol>
 
@@ -417,7 +428,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <ol>
 <li>Press <span class="bt">Use kit</span> beside the kit.</li>
 <li>Enter the <b>Number of kits</b>, and choose the <b>location</b> and <b>condition</b> to take them from.</li>
-<li>Choose the <b>Contract</b> and add a <b>Reference</b> if you wish. Each component is recorded with “Kit:” and the kit name.</li>
+<li>Choose the <b>Contract</b> and add a <b>Reference</b> if you wish. Each component is recorded with “Kit:” and the kit name. Fill in <b>Taken by</b> with the person who has the kits.</li>
 <li>Check the preview. Any item shown in red is short at that location. If you carry on you are asked to confirm.</li>
 <li>Press <b>Use kit</b>.</li>
 </ol>
@@ -441,6 +452,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <li><b>Location</b>, <b>Condition</b> and <b>Quantity</b> – plus means stock added, minus means stock taken away.</li>
 <li><b>Price paid</b> – shown for deliveries.</li>
 <li><b>Contract</b>, <b>Reference</b> and <b>Notes</b> – as entered.</li>
+<li><b>Taken by</b> – who had the stock, if it was filled in.</li>
 <li><b>Changed by</b> – who made the change (see below).</li>
 </ul></li>
 <li>If there are more than 100 entries, press <span class="bt">Show more</span> to load older ones.</li>
@@ -481,7 +493,7 @@ img.thumb,#kimg{cursor:zoom-in}
 <ul>
 <li><b>View only</b> – can see everything on the page, read each item’s movement history, use search and filters, open the guide, print or share the Re-order list and export. Cannot add, change or record anything.</li>
 <li><b>Can edit</b> – can also add and edit items, add photos, set favorites, record received, used, moved and adjusted stock, and create and use kits.</li>
-<li><b>Administrators</b> – can also delete items and movement history entries (every deletion is logged), and manage stock locations and users in Settings, including setting each person’s name.</li>
+<li><b>Administrators</b> – can also delete items and movement history entries (every deletion is logged), manage stock locations and users in Settings, including setting each person’s name, and run the <b>Activity Review</b> (section 20).</li>
 </ul>
 <p><b>Re-order list:</b> an administrator can set each standard user to <b>Can edit</b> or <b>View only</b> for the Re-order list (Settings → Users). View only users can open, print and share the list, but cannot untick items or change quantities.</p>
 <p>If a button is missing, your access level probably does not include it. Ask an administrator to change your access in Settings.</p>
@@ -501,6 +513,19 @@ img.thumb,#kimg{cursor:zoom-in}
 <li><b>“Changed by” shows an email address instead of a name.</b> No name has been set for that person yet. Ask an administrator to type it in under <b>Settings → Users</b>; their past entries update automatically.</li>
 <li><b>I pressed the wrong thing.</b> Use an adjustment to correct the count, or ask an administrator to delete the line.</li>
 </ul>
+<h3 id="g20">20. Activity review (administrators)</h3>
+<p>The <b>Activity Review</b> page, in the top menu, helps administrators spot stock activity that may be worth a conversation. It does not prove anything: a big job or a bulk delivery can look unusual for good reasons.</p>
+<ol>
+<li>Open <b>Activity Review</b> and choose a period: 7, 14, 30 or 90 days.</li>
+<li>Press <span class="bt">Run review</span>.</li>
+<li><b>By person</b> shows what each person took, used, added, adjusted and deleted, with a score: the higher the score, the more flags. “Person” is whoever is named in <b>Taken by</b> on the entry, or whoever recorded it if that box was left empty.</li>
+<li>Click a person to see only their flags. Each flag says what happened, when, and why it was flagged, rated High, Medium or Low.</li>
+<li><b>Van stock used per day</b> compares each day’s van stock use with the number of jobs signed off that day.</li>
+<li>Press <span class="bt">⬇ Export</span> to download the flags or the summary.</li>
+</ol>
+<p><b>What gets flagged.</b> Large amounts taken from the Warehouse in a day, or in a week compared with the person’s own usual (once there is about four weeks of history); many removals in a few minutes; van stock use well above the usual per job, or on a day with no jobs signed off; unusually large deliveries; repeated upward stock-take adjustments or large write-downs; deleted entries; changes that switch off or lower re-order monitoring, or reduce an item’s cost; and entries that are late, outside working hours, or missing a contract or reference.</p>
+<p><b>Limits.</b> The limits behind each flag can be changed under <b>Settings → Activity review limits</b>.</p>
+<div class="tip">The review is only as good as the entries. Please record stock as it is used or moved, and fill in <b>Taken by</b>.</div>
 <p class="sub">End of guide.</p>
 </div>
 </dialog>
@@ -542,13 +567,13 @@ if(!ROLE||(!ADM()&&!Object.keys(PERM).length)){alert("Your account has no access
 view(first());return true}
 async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole()){await load();view(CV)}}
 async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
-function view(v){const ok={o:can("jobs","view"),j:can("jobs","view"),t:can("timesheet","view"),k:can("stock","view"),s:true,a:can("stock","view")};if(!ok[v])v=first();CV=v;
-$("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#kv").hidden=v!="k";$("#av").hidden=v!="a";
-$("#sc").hidden=v=="o"||v=="s"||v=="k"||v=="a";$("#add").hidden=v!="j"||!can("jobs","edit");
-$("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidden=!ok.k;$("#set").hidden=!ok.s;$("#na").hidden=!ok.a;
-["no","nj","nt","nk","set","na"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s","a"][i]?"on":"");
-$("#adm").hidden=!ADM();if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup()}
-$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#bk").onclick=()=>{view(first());load()};
+function view(v){const ok={o:can("jobs","view"),j:can("jobs","view"),t:can("timesheet","view"),k:can("stock","view"),s:true,a:can("stock","view"),r:ADM()};if(!ok[v])v=first();CV=v;
+$("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#kv").hidden=v!="k";$("#av").hidden=v!="a";$("#rv").hidden=v!="r";
+$("#sc").hidden=v=="o"||v=="s"||v=="k"||v=="a"||v=="r";$("#add").hidden=v!="j"||!can("jobs","edit");
+$("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidden=!ok.k;$("#set").hidden=!ok.s;$("#na").hidden=!ok.a;$("#nrv").hidden=!ok.r;
+["no","nj","nt","nk","set","na","nrv"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s","a","r"][i]?"on":"");
+$("#adm").hidden=!ADM();if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup();if(v=="r")actOpen()}
+$("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#nrv").onclick=()=>view("r");$("#bk").onclick=()=>{view(first());load()};
 async function loadSettings(){
 const [u,pm,us]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*"),sb.from("user_scope").select("*")]);
 USC={};(us.data||[]).forEach(x=>(USC[x.user_id]=USC[x.user_id]||[]).push(x));
@@ -562,7 +587,7 @@ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confir
 document.querySelectorAll("[data-pw]").forEach(b=>b.onclick=async()=>{const p=prompt("New password (at least 8 characters):");if(!p)return;try{await fn({action:"reset_password",user_id:b.dataset.pw,password:p});alert("Password changed")}catch(e){alert(e.message)}});
 const s=await sb.from("sor_codes").select("*").order("id");SOR=s.data||[];
 $("#st").innerHTML="<thead><tr><th>Contract</th><th>Code</th><th>Item ref</th><th>Description</th><th>Unit</th><th class=r>Rate</th></tr></thead><tbody>"+SOR.map((x,i)=>`<tr class="sl" data-s="${i}"><td>${esc((CTM[x.contract_id]||{}).name)}</td><td>${esc(x.sor_code)}</td><td>${esc(x.contract_code)}</td><td>${esc(x.description)}</td><td>${esc(x.unit)}</td><td class=r>${x.rate==null?"":gbp(x.rate)}</td></tr>`).join("")+"</tbody>";
-document.querySelectorAll("tr.sl").forEach(r=>r.onclick=()=>sedit(+r.dataset.s));await loadLists()}
+document.querySelectorAll("tr.sl").forEach(r=>r.onclick=()=>sedit(+r.dataset.s));await loadLists();await renderActSettings()}
 const nsync=()=>{const a=$("#nr").value=="admin";document.querySelectorAll(".nup,#pj,#pt,#pk,#nrl").forEach(e=>e.style.display=a?"none":"")};$("#nr").onchange=nsync;nsync();
 $("#nu").onsubmit=async e=>{e.preventDefault();const perms={};[["jobs","#pj"],["timesheet","#pt"],["stock","#pk"]].forEach(([m,id])=>{if($(id).value!="none")perms[m]=$(id).value});
 try{await fn({action:"create",email:$("#ne").value,password:$("#np").value,role:$("#nr").value,name:$("#nn").value,reorder_edit:$("#nrl").value=="true",permissions:perms});e.target.reset();nsync()}catch(x){alert(x.message)}loadSettings()};
@@ -583,9 +608,9 @@ let ITEMS=[],LOCS=[],LV=[],SM={},MV=[],USE=[],IM={},LM={},kid=null,FAVF=false,SU
 const CN=["new","good","used"];
 const cap=s=>s?String(s).charAt(0).toUpperCase()+String(s).slice(1):"";
 async function loadStock(){const d90=addD(iso(new Date()),-90);
-const [a,b,c,e,f,g,h]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name,phone").order("name"),sb.from("stock_last_cost").select("*"),sb.from("stock_kits").select("*, stock_kit_items(item_id,qty)").order("name")]);
-const er=[a,b,c,e,f,g,h].find(x=>x.error);if(er){alert(er.error.message);return}
-ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));USE=e.data||[];SUPD=f.data||[];LC={};(g.data||[]).forEach(x=>LC[x.item_id]=x);KITS=h.data||[];$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
+const [a,b,c,e,f,g,h,tb]=await Promise.all([sb.from("stock_items").select("*").order("name"),sb.from("stock_locations").select("*").order("sort_order").order("name"),sb.from("stock_levels").select("*").limit(5000),sb.from("stock_usage").select("*").gte("week",d90),sb.from("suppliers").select("name,phone").order("name"),sb.from("stock_last_cost").select("*"),sb.from("stock_kits").select("*, stock_kit_items(item_id,qty)").order("name"),sb.from("stock_taken_by_names").select("name")]);
+const er=[a,b,c,e,f,g,h,tb].find(x=>x.error);if(er){alert(er.error.message);return}
+ITEMS=a.data||[];LOCS=b.data||[];LV=(c.data||[]).map(x=>({...x,on_hand:+x.on_hand}));USE=e.data||[];SUPD=f.data||[];LC={};(g.data||[]).forEach(x=>LC[x.item_id]=x);KITS=h.data||[];$("#ktb").innerHTML=(tb.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");$("#ksup").innerHTML=(f.data||[]).map(s=>`<option value="${esc(s.name)}">`).join("");
 IM={};ITEMS.forEach(i=>IM[i.id]=i);LM={};LOCS.forEach(l=>LM[l.id]=l);
 SM={};LV.forEach(x=>{const s=SM[x.item_id]=SM[x.item_id]||{t:0,new:0,good:0,used:0,l:{}};s.t+=x.on_hand;s[x.condition]+=x.on_hand;const L=s.l[x.location_id]=s.l[x.location_id]||{};L[x.condition]=(L[x.condition]||0)+x.on_hand});
 IMGU={};const ps=ITEMS.filter(i=>i.image_path).map(i=>i.image_path);
@@ -656,14 +681,14 @@ if(!opts){alert("Add a stock item first");return}
 const AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in Settings first");return}
 const lo=()=>AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=s=>CN.map(c=>`<option value="${c}"${c==s?" selected":""}>${cap(c)}</option>`).join("");
 const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
-$("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="1" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvin">Price paid per unit £ (this delivery)<input name="price" type="number" step="0.01" inputmode="decimal"></label><label class="mvin" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="setcost" value="1" checked> Also set as this item's unit cost</label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
-const sync=()=>{const k=$("#mk").value;const qi=document.querySelector("#fm7 [name=qty]");if(k=="adjust")qi.removeAttribute("inputmode");else qi.setAttribute("inputmode","numeric");document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");document.querySelectorAll(".mvin").forEach(e=>e.style.display=k=="in"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example New to Used).":""};
+$("#fm7").innerHTML=`<h2 class="w">Record stock movement</h2><label class="w">Item<select name="item_id">${opts}</select></label><label>Type<select name="kind" id="mk"><option value="in">Received (in)</option><option value="out">Used (out)</option><option value="move">Move / change condition</option><option value="adjust">Adjustment (stock take)</option></select></label><label>Quantity<input name="qty" type="number" step="1" required></label><label><span id="mfl">Location</span><select name="location_id">${lo()}</select></label><label><span id="mfc">Condition</span><select name="condition">${co("new")}</select></label><label class="mvto">Move to location<select name="to_location_id">${lo()}</select></label><label class="mvto">Move to condition<select name="to_condition">${co("new")}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="mvin">Price paid per unit £ (this delivery)<input name="price" type="number" step="0.01" inputmode="decimal"></label><label class="mvin" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="setcost" value="1" checked> Also set as this item's unit cost</label><label class="mvct">Contract (for stock used)<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w mvtk">Taken by (who has the stock)<input name="taken_by" list="ktb" placeholder="Name"></label><label class="w">Reference (job number, delivery note, PO)<input name="reference"></label><label class="w">Notes<textarea name="notes" rows="2"></textarea></label><div class="sub w" id="mh"></div><div class="ft w"><button type="button" id="mx">Cancel</button><button class="p">Save</button></div>`;
+const sync=()=>{const k=$("#mk").value;const qi=document.querySelector("#fm7 [name=qty]");if(k=="adjust")qi.removeAttribute("inputmode");else qi.setAttribute("inputmode","numeric");document.querySelectorAll(".mvto").forEach(e=>e.style.display=k=="move"?"":"none");document.querySelectorAll(".mvct").forEach(e=>e.style.display=k=="out"?"":"none");document.querySelectorAll(".mvin").forEach(e=>e.style.display=k=="in"?"":"none");document.querySelectorAll(".mvtk").forEach(e=>e.style.display=k=="out"||k=="move"?"":"none");$("#mfl").textContent=k=="move"?"Move from location":"Location";$("#mfc").textContent=k=="move"?"Move from condition":"Condition";$("#mh").textContent=k=="adjust"?"For an adjustment, enter a plus or minus number to correct the count at that location and condition.":k=="move"?"Transfer between locations, or change condition (for example New to Used).":""};
 $("#mk").value=kind||"in";$("#mk").onchange=sync;sync();
 $("#mx").onclick=()=>$("#dlg7").close();$("#dlg7").showModal()}
 $("#fm7").onsubmit=async()=>{const o={};new FormData($("#fm7")).forEach((v,k)=>o[k]=v===""?null:v);const q=+o.qty,k=o.kind;
 if(!o.item_id||!q){alert("Choose an item and enter a quantity");return}
 const it=+o.item_id,lo=+o.location_id,cn=o.condition,a=Math.abs(q);
-const base={item_id:it,move_date:o.move_date||iso(new Date()),reference:o.reference,notes:o.notes,unit_cost:(IM[it]||{}).unit_cost};
+const base={item_id:it,move_date:o.move_date||iso(new Date()),reference:o.reference,notes:o.notes,unit_cost:(IM[it]||{}).unit_cost,taken_by:(k=="out"||k=="move")&&o.taken_by?o.taken_by.trim():null};
 let rows;
 if(k=="move"){const tl=+o.to_location_id,tc=o.to_condition;if(tl==lo&&tc==cn){alert("Choose a different location or condition to move to");return}
 if(a>avail(it,lo,cn)&&!confirm("Only "+avail(it,lo,cn)+" recorded there. Continue anyway?"))return;
@@ -859,7 +884,7 @@ $("#kadd").onclick=()=>kitEdit(0);
 function kitUse(id){if(!can("stock","edit"))return;const k=KITS.find(x=>x.id==id),AL=LOCS.filter(l=>l.active);if(!AL.length){alert("Add a stock location in Settings first");return}
 const lo=AL.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join(""),co=CN.map(c=>`<option value="${c}">${cap(c)}</option>`).join("");
 const cts=CT.filter(c=>c.active).map(c=>`<option value="${c.id}"${c.id==SCID()?" selected":""}>${esc(clabel(c))}</option>`).join("");
-$("#fm12").innerHTML=`<h2 class="w">Use kit – ${esc(k.name)}</h2><div class="sub w">Records every component of the kit as stock used.</div><label>Number of kits<input name="n" type="number" step="1" min="1" inputmode="numeric" value="1" required></label><label>Take from location<select name="location_id">${lo}</select></label><label>Condition<select name="condition">${co}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="w">Contract<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Reference (job number etc.)<input name="reference"></label><div class="w" id="kpre"></div><div class="ft w"><button type="button" id="kux">Cancel</button><button class="p">Use kit</button></div>`;
+$("#fm12").innerHTML=`<h2 class="w">Use kit – ${esc(k.name)}</h2><div class="sub w">Records every component of the kit as stock used.</div><label>Number of kits<input name="n" type="number" step="1" min="1" inputmode="numeric" value="1" required></label><label>Take from location<select name="location_id">${lo}</select></label><label>Condition<select name="condition">${co}</select></label><label>Date<input name="move_date" type="date" value="${iso(new Date())}"></label><label class="w">Contract<select name="contract_id"><option value="">–</option>${cts}</select></label><label class="w">Taken by (who has the stock)<input name="taken_by" list="ktb" placeholder="Name"></label><label class="w">Reference (job number etc.)<input name="reference"></label><div class="w" id="kpre"></div><div class="ft w"><button type="button" id="kux">Cancel</button><button class="p">Use kit</button></div>`;
 const f=$("#fm12"),pre=()=>{const n=+f.n.value||0,l=+f.location_id.value,c=f.condition.value;$("#kpre").innerHTML=(k.stock_kit_items||[]).map(x=>{const need=x.qty*n,have=avail(x.item_id,l,c);return `<div class="sub" style="${have<need?"color:var(--bad)":""}">${esc((IM[x.item_id]||{}).name)}: need ${need}, available here ${have}</div>`}).join("")};
 ["n","location_id","condition"].forEach(nm=>{f[nm].oninput=pre;f[nm].onchange=pre});pre();
 $("#kux").onclick=()=>$("#dlg12").close();kitUseId=id;$("#dlg12").showModal()}
@@ -867,7 +892,7 @@ $("#fm12").onsubmit=async()=>{const k=KITS.find(x=>x.id==kitUseId),f=$("#fm12"),
 const short=(k.stock_kit_items||[]).filter(x=>avail(x.item_id,lo,cn)<x.qty*n);
 if(short.length&&!confirm("Short at this location and condition: "+short.map(x=>(IM[x.item_id]||{}).name).join(", ")+". Record anyway?"))return;
 const b=crypto.randomUUID(),ref=(f.reference.value.trim()?f.reference.value.trim()+" – ":"")+"Kit: "+k.name;
-const rows=(k.stock_kit_items||[]).map(x=>({item_id:x.item_id,location_id:lo,condition:cn,kind:"out",qty_change:-(x.qty*n),move_date:f.move_date.value||iso(new Date()),contract_id:f.contract_id.value?+f.contract_id.value:null,reference:ref,unit_cost:(IM[x.item_id]||{}).unit_cost,batch_id:b}));
+const rows=(k.stock_kit_items||[]).map(x=>({item_id:x.item_id,location_id:lo,condition:cn,kind:"out",qty_change:-(x.qty*n),move_date:f.move_date.value||iso(new Date()),contract_id:f.contract_id.value?+f.contract_id.value:null,reference:ref,unit_cost:(IM[x.item_id]||{}).unit_cost,batch_id:b,taken_by:f.taken_by.value.trim()||null}));
 const r=await sb.from("stock_movements").insert(rows);if(r.error)alert(r.error.message);loadStock()};
 
 function roText(){const out=["Re-order list – "+dmy(iso(new Date()))];
@@ -902,10 +927,13 @@ return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":
 if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","Unit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
 AL.forEach(l=>{const L=s.l[l.id]||{};o[l.name]=(L.new||0)+(L.good||0)+(L.used||0)});
 return Object.assign(o,{"New":s.new,"Good":s.good,"Used":s.used,"Total":s.t,"Re-order level":+i.reorder_level,"Critical level":+i.critical_level,"Usual order qty":i.order_qty==null?"":+i.order_qty,"Active Re-Order":i.reorder_active===false?"No":"Yes","Status":kst(i),"Unit cost £":i.unit_cost==null?"":+i.unit_cost,"Value £":+(Math.max(s.t,0)*(+i.unit_cost||0)).toFixed(2)})})}
-if(d=="moves"){return (await allMov()).map(x=>({"Date":x.move_date,"Item":(IM[x.item_id]||{}).name||"","Type":klabel(x),"Location":(LM[x.location_id]||{}).name||"","Condition":cap(x.condition),"Quantity change":+x.qty_change,"Unit cost £":x.unit_cost==null?"":+x.unit_cost,"Contract":x.contract_id?((CTM[x.contract_id]||{}).name||""):"","Reference":x.reference||"","Notes":x.notes||"","Recorded":x.created_at||"","Changed by":x.created_by_name||(x.created_by?"Unknown user":"System / import")}))}
+if(d=="moves"){return (await allMov()).map(x=>({"Date":x.move_date,"Item":(IM[x.item_id]||{}).name||"","Type":klabel(x),"Location":(LM[x.location_id]||{}).name||"","Condition":cap(x.condition),"Quantity change":+x.qty_change,"Unit cost £":x.unit_cost==null?"":+x.unit_cost,"Contract":x.contract_id?((CTM[x.contract_id]||{}).name||""):"","Reference":x.reference||"","Notes":x.notes||"","Taken by":x.taken_by||"","Recorded":x.created_at||"","Changed by":x.created_by_name||(x.created_by?"Unknown user":"System / import")}))}
 if(d=="suppliers"){const r=await sb.from("suppliers").select("*").order("name");if(r.error)throw r.error;return (r.data||[]).map(s=>({"Supplier":s.name,"Address":s.address||"","Telephone":s.phone||"","Opening hours":s.opening_hours||"","Notes":s.notes||""}))}
+if(d=="actflags"||d=="actsum"){if(!ACT)throw new Error("Run the review first");
+if(d=="actflags")return ACT.flags.map(f=>({"Level":f.sev==3?"High":f.sev==2?"Medium":"Low","Person":f.person,"Date":f.date,"What":f.type,"Details":f.text}));
+return ACT.rows.map(a=>({"Person":a.name,"Score":a.score,"Entries":a.n,"Warehouse out £":+a.whOut.toFixed(2),"Van used £":+a.vanOut.toFixed(2),"Added £":+a.added.toFixed(2),"Adjusted up":a.adjUp,"Adjusted down £":+a.adjDown.toFixed(2),"Deleted":a.dels,"Flags":a.flags.length}))}
 return []}
-function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"]],stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]]}[kind];
+function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"]],stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]],activity:[["actflags","Flagged activity"],["actsum","Summary by person"]]}[kind];
 $("#fm14").innerHTML=`<h2 class="w">Export</h2><label class="w">What to export<select name="ds">${ds.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join("")}</select></label><label class="w">Format<select name="fmt"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label><div class="sub w">You can only export data you have permission to see.</div><div class="ft w"><button type="button" id="exx">Cancel</button><button class="p">Download</button></div>`;
 $("#exx").onclick=()=>$("#dlg14").close();$("#dlg14").showModal()}
 $("#fm14").onsubmit=async()=>{const f=new FormData($("#fm14")),d=f.get("ds"),fmt=f.get("fmt");try{dl(await exportRows(d),d+"-"+iso(new Date()),fmt)}catch(e){alert(e.message||e)}};
@@ -929,7 +957,7 @@ HS.rows=HS.rows.concat(m.data||[]);HS.more=(m.data||[]).length==100;if(a)HS.aud=
 function histRender(){const p=$("#kmh");if(!p||!HS)return;const it=IM[HS.id]||{name:"",unit:""};
 const who=m=>m.created_by_name||(m.created_by?"Unknown user":"System / import");
 const ts=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
-const rows=HS.rows.map(m=>`<tr><td data-l="Date">${dmy(m.move_date)}</td><td data-l="Recorded">${ts(m.created_at)}</td><td data-l="Type">${klabel(m)}</td><td data-l="Location">${esc((LM[m.location_id]||{}).name)}</td><td data-l="Condition">${cap(m.condition)}</td><td class=r data-l="Quantity">${m.qty_change>0?"+":""}${+m.qty_change} ${esc(it.unit)}</td><td class=r data-l="Price paid">${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td data-l="Contract">${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td data-l="Reference">${esc(m.reference)}</td><td style="white-space:normal" data-l="Notes">${esc(m.notes)}</td><td data-l="Changed by"><b>${esc(who(m))}</b></td><td>${ADM()?`<button type="button" class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`).join("");
+const rows=HS.rows.map(m=>`<tr><td data-l="Date">${dmy(m.move_date)}</td><td data-l="Recorded">${ts(m.created_at)}</td><td data-l="Type">${klabel(m)}</td><td data-l="Location">${esc((LM[m.location_id]||{}).name)}</td><td data-l="Condition">${cap(m.condition)}</td><td class=r data-l="Quantity">${m.qty_change>0?"+":""}${+m.qty_change} ${esc(it.unit)}</td><td class=r data-l="Price paid">${m.unit_cost!=null&&m.kind=="in"?gbp(+m.unit_cost):""}</td><td data-l="Contract">${esc(m.contract_id?(CTM[m.contract_id]||{}).name:"")}</td><td data-l="Reference">${esc(m.reference)}</td><td style="white-space:normal" data-l="Notes">${esc(m.notes)}</td><td data-l="Taken by">${esc(m.taken_by)}</td><td data-l="Changed by"><b>${esc(who(m))}</b></td><td>${ADM()?`<button type="button" class="d" data-dm="${m.id}" data-db="${m.batch_id||""}">Delete</button>`:""}</td></tr>`).join("");
 const AD=HS.aud.filter(a=>a.event=="movement deleted"),IA=HS.aud.filter(a=>a.event!="movement deleted");
 const aud=AD.length?`<h2 style="margin-top:14px">Deleted entries</h2>${AD.map(a=>{const d=a.detail||{};return `<div class="sub" style="margin:4px 0">${ts(a.at)} – <b>${esc(a.by_name||"Unknown user")}</b> deleted: ${klabel(d)} ${+d.qty_change>0?"+":""}${+d.qty_change} ${esc(it.unit)} (${esc((LM[d.location_id]||{}).name)}, ${esc(cap(d.condition))}, dated ${dmy(d.move_date)})${d.reference?" – "+esc(d.reference):""}${d.created_by_name?" – originally recorded by "+esc(d.created_by_name):""}</div>`}).join("")}`:"";
 const FL={name:"Item name",sku:"Code / SKU",category:"Category",unit:"Unit",supplier:"Supplier",unit_cost:"Unit cost",reorder_level:"Re-order level",critical_level:"Critical level",order_qty:"Usual order quantity",active:"Active",reorder_active:"Active Re-Order",notes:"Notes",image_path:"Photo"};
@@ -937,7 +965,7 @@ const fv=(c,v)=>v==null||v===""?"(blank)":c=="unit_cost"?gbp(+v):c=="active"||c=
 const chg=a=>{const d=a.detail||{};if(a.event=="item created")return "created this item";if(a.event=="item deleted")return "deleted this item";
 return "changed "+Object.entries(d.changes||{}).map(([c,x])=>c=="image_path"?(x.from&&x.to?"the photo (replaced)":x.to?"the photo (added)":"the photo (removed)"):(FL[c]||esc(c))+" from "+esc(fv(c,x.from))+" to "+esc(fv(c,x.to))).join("; ")};
 const ich=IA.length?`<h2 style="margin-top:14px">Item changes</h2>${IA.map(a=>`<div class="sub" style="margin:4px 0">${ts(a.at)} – <b>${esc(a.by_name||"Unknown user")}</b> ${chg(a)}</div>`).join("")}`:"";
-p.innerHTML=`<h2 style="margin-top:8px">Movement history – ${esc(it.name)}</h2>`+(HS.rows.length?`<div class="ow cards"><table id="kmht"><thead><tr><th>Date</th><th>Recorded</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th>Changed by</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sub">No movements recorded for this item yet.</div>`)+(HS.more?`<button type="button" id="kmhm" style="margin-top:8px">Show more</button>`:"")+ich+aud;
+p.innerHTML=`<h2 style="margin-top:8px">Movement history – ${esc(it.name)}</h2>`+(HS.rows.length?`<div class="ow cards"><table id="kmht"><thead><tr><th>Date</th><th>Recorded</th><th>Type</th><th>Location</th><th>Condition</th><th class=r>Quantity</th><th class=r>Price paid</th><th>Contract</th><th>Reference</th><th>Notes</th><th>Taken by</th><th>Changed by</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="sub">No movements recorded for this item yet.</div>`)+(HS.more?`<button type="button" id="kmhm" style="margin-top:8px">Show more</button>`:"")+ich+aud;
 const mb=$("#kmhm");if(mb)mb.onclick=()=>histLoad(false);
 p.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry? Stock levels will change, and the deletion is recorded with your name."+(b.dataset.db?" This entry is part of a linked set (a Move or a kit), so every line in the set will be removed.":"")+" For a correction, an adjustment is usually better."))return;
 const r=b.dataset.db?await sb.from("stock_movements").delete().eq("batch_id",b.dataset.db):await sb.from("stock_movements").delete().eq("id",b.dataset.dm);if(r.error){alert(r.error.message);return}
@@ -947,5 +975,128 @@ function applyTheme(v){document.documentElement.setAttribute("data-theme",v);con
 let TH="mid";try{let v=localStorage.getItem("theme-v1");if(v==="deep")v="dark";if(v==="dark"||v==="light"||v==="mid")TH=v}catch(e){}
 applyTheme(TH);
 document.querySelectorAll("#thm button").forEach(b=>b.onclick=()=>{TH=b.dataset.th;applyTheme(TH);try{localStorage.setItem("theme-v1",TH)}catch(e){}});
+let ACT=null,ACTSEL=null,AS={};
+const ACTDEF=[["wh_day_value","Warehouse withdrawals per person in one day (£)","150"],["wh_week_multiple","Weekly warehouse withdrawals compared with the person’s own usual (× times)","2.5"],["burst_count","Rapid removals: number of entries","8"],["burst_minutes","Rapid removals: within this many minutes","30"],["van_multiple","Van stock used per job compared with the usual (× times)","2"],["van_min_value","Ignore van days below (£)","30"],["addition_multiple","Delivery compared with the usual order quantity (× times)","3"],["addition_value","Large delivery where there is no usual quantity (£)","300"],["adj_up_count","Upward stock-take adjustments per week","2"],["adj_down_value","Stock written down per week (£)","50"],["backdate_days","Entry recorded later than (days)","3"],["oh_start","Working hours start (hour, 0 to 23)","6"],["oh_end","Working hours end (hour, 0 to 23)","19"],["warehouse_match","A location is the Warehouse if its name contains","warehouse"],["van_match","A location is a Van if its name contains","van"]];
+async function loadActSettings(){const r=await sb.from("activity_settings").select("*");AS={};(r.data||[]).forEach(x=>AS[x.key]=x.value);ACTDEF.forEach(([k,,d])=>{if(AS[k]==null)AS[k]=d})}
+async function renderActSettings(){await loadActSettings();
+$("#actset").innerHTML=ACTDEF.map(([k,l])=>`<label>${l}<input data-ak="${k}" value="${esc(AS[k])}"></label>`).join("");
+document.querySelectorAll("[data-ak]").forEach(e=>e.onchange=async()=>{const v=e.value.trim();if(v===""){alert("A value is needed. The previous value has been kept.");renderActSettings();return}
+const r=await sb.from("activity_settings").upsert({key:e.dataset.ak,value:v,updated_at:new Date().toISOString()});if(r.error)alert(r.error.message);ACT=null})}
+async function pageAll(mk){let out=[],f=0;for(;;){const r=await mk().range(f,f+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)break;f+=1000}return out}
+function analyse(D){
+const {from,to,mov:allMov,aud,jobsByDate,items,locs,cfg}=D;
+const num=(k,d)=>{const v=parseFloat(cfg[k]);return isNaN(v)?d:v};
+const C={whDay:num("wh_day_value",150),whMult:num("wh_week_multiple",2.5),burstN:num("burst_count",8),burstMin:num("burst_minutes",30),vanMult:num("van_multiple",2),vanMin:num("van_min_value",30),addMult:num("addition_multiple",3),addVal:num("addition_value",300),adjUp:num("adj_up_count",2),adjDown:num("adj_down_value",50),backDays:num("backdate_days",3),ohS:num("oh_start",6),ohE:num("oh_end",19)};
+const whM=String(cfg.warehouse_match||"warehouse").toLowerCase(),vanM=String(cfg.van_match||"van").toLowerCase();
+const lname=l=>String((locs[l]||{}).name||"").toLowerCase();
+const isWH=l=>lname(l).includes(whM),isVan=l=>lname(l).includes(vanM);
+const P=s=>{const a=s.split("-").map(Number);return Date.UTC(a[0],a[1]-1,a[2])};
+const F=t=>new Date(t).toISOString().slice(0,10);
+const monday=s=>{const t=P(s),dow=(new Date(t).getUTCDay()+6)%7;return F(t-dow*864e5)};
+const dayDiff=(a,b)=>Math.round((P(b)-P(a))/864e5);
+const pad=n=>String(n).padStart(2,"0");
+const localDate=iso=>{const c=new Date(iso);return c.getFullYear()+"-"+pad(c.getMonth()+1)+"-"+pad(c.getDate())};
+const hhmm=iso=>{const c=new Date(iso);return pad(c.getHours())+":"+pad(c.getMinutes())};
+const gbp0=v=>"£"+Math.round(v).toLocaleString("en-GB");
+const cost=m=>+m.unit_cost||+((items[m.item_id]||{}).unit_cost)||0;
+const val=m=>Math.abs(+m.qty_change)*cost(m);
+const who=m=>(String(m.taken_by||"").trim()||String(m.created_by_name||"").trim()||"Unknown");
+const key=s=>s.toLowerCase();
+const iname=id=>(items[id]||{}).name||"an item";
+const A={};
+const get=n=>{const k=key(n);return A[k]=A[k]||{name:n,n:0,whOut:0,vanOut:0,added:0,adjUp:0,adjDown:0,dels:0,late:0,off:0,noref:0,flags:[],score:0,_wd:{}}};
+const flag=(a,sev,type,date,text)=>{const f={sev,type,date,text,person:a.name};a.flags.push(f);a.score+=sev;return f};
+const mov=allMov.filter(m=>String(m.created_by_name||"")!=="Opening stock import");
+const win=mov.filter(m=>m.move_date>=from&&m.move_date<=to);
+const base=mov.filter(m=>m.move_date<from);
+const isWHout=m=>(m.kind==="out"||(m.kind==="move"&&+m.qty_change<0))&&isWH(m.location_id);
+// totals per person
+win.forEach(m=>{const a=get(who(m)),v=val(m);a.n++;
+if(isWHout(m)){a.whOut+=v;a._wd[m.move_date]=(a._wd[m.move_date]||0)+v}
+if(m.kind==="out"&&isVan(m.location_id))a.vanOut+=v;
+if(m.kind==="in")a.added+=v;
+if(m.kind==="adjust"){if(+m.qty_change>0)a.adjUp++;else a.adjDown+=v}});
+// 1. warehouse withdrawals per day over the limit
+Object.values(A).forEach(a=>Object.entries(a._wd).forEach(([d,v])=>{if(v>C.whDay)flag(a,v>2*C.whDay?3:2,"Warehouse withdrawals",d,gbp0(v)+" taken from the Warehouse in one day (limit "+gbp0(C.whDay)+")")}));
+// 2. weekly warehouse withdrawals against the person's own usual
+const periodWeeks=Math.max(1,(dayDiff(from,to)+1)/7),bw={};
+base.filter(isWHout).forEach(m=>{const k=key(who(m)),b=bw[k]=bw[k]||{v:0,w:new Set()};b.v+=val(m);b.w.add(monday(m.move_date))});
+Object.entries(A).forEach(([k,a])=>{const b=bw[k];if(!b||b.w.size<2)return;const usual=b.v/4,now=a.whOut/periodWeeks;
+if(usual>=20&&now>C.whMult*usual&&now-usual>=50)flag(a,2,"Warehouse withdrawals",to,"Weekly warehouse withdrawals of "+gbp0(now)+" against a usual "+gbp0(usual)+" (×"+(now/usual).toFixed(1)+")")});
+// 3. bursts of removals (a kit or a move counts once)
+const bm={};
+win.filter(m=>m.kind==="out"||(m.kind==="move"&&+m.qty_change<0)).forEach(m=>{const k=key(who(m));(bm[k]=bm[k]||{}) [m.batch_id||("i"+m.id)]=m});
+Object.entries(bm).forEach(([k,o])=>{const list=Object.values(o).sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));let i=0;const seen={};
+for(let j=0;j<list.length;j++){while(new Date(list[j].created_at)-new Date(list[i].created_at)>C.burstMin*60000)i++;
+if(j-i+1>=C.burstN){const tag=localDate(list[i].created_at)+"-"+hhmm(list[i].created_at).slice(0,2),n=j-i+1,txt=n+" removals recorded within "+C.burstMin+" minutes (around "+hhmm(list[i].created_at)+")";
+if(!seen[tag])seen[tag]={f:flag(A[k],2,"Rapid removals",list[i].move_date,txt),n};else if(n>seen[tag].n){seen[tag].n=n;seen[tag].f.text=txt}}}});
+// 4. van stock used per day against jobs signed off
+const vd={};
+win.filter(m=>m.kind==="out"&&isVan(m.location_id)).forEach(m=>{const d=vd[m.move_date]=vd[m.move_date]||{date:m.move_date,val:0,who:{},names:{}},k=key(who(m));d.val+=val(m);d.who[k]=(d.who[k]||0)+val(m);d.names[k]=who(m)});
+const vanDays=Object.values(vd).sort((a,b)=>a.date<b.date?1:-1);
+vanDays.forEach(d=>{d.jobs=jobsByDate[d.date]||0;d.per=d.jobs?d.val/d.jobs:null});
+const rs=vanDays.filter(d=>d.per!=null&&d.val>0).map(d=>d.per).sort((a,b)=>a-b);
+const median=rs.length?rs[Math.floor(rs.length/2)]:null;
+vanDays.forEach(d=>{let msg=null,sev=2;
+if(d.jobs===0&&d.val>=C.vanMin){msg=gbp0(d.val)+" of van stock used on a day with no jobs signed off";sev=1}
+else if(d.jobs>0&&median&&rs.length>=3&&d.per>C.vanMult*median&&d.val>=C.vanMin)msg=gbp0(d.per)+" of van stock used per job against a usual "+gbp0(median)+" ("+d.jobs+" job"+(d.jobs===1?"":"s")+", "+gbp0(d.val)+" in total)";
+d.flagged=!!msg;if(msg)Object.keys(d.who).forEach(k=>flag(A[k],sev,"Van consumption",d.date,msg))});
+// 5. unusually large deliveries
+const pm={};
+[...base,...win].filter(m=>m.kind==="in").sort((x,y)=>x.move_date<y.move_date?-1:x.move_date>y.move_date?1:(x.id-y.id)).forEach(m=>{
+const it=items[m.item_id]||{},q=+m.qty_change,v=val(m),ref=(+it.order_qty>0)?+it.order_qty:(pm[m.item_id]||0);
+if(m.move_date>=from&&m.move_date<=to){const a=get(who(m));
+if(ref>0&&q>C.addMult*ref&&v>=20)flag(a,2,"Large addition",m.move_date,"Received "+q+" × "+iname(m.item_id)+" ("+(q/ref).toFixed(1)+" times the usual "+ref+")");
+else if(ref===0&&v>C.addVal)flag(a,1,"Large addition",m.move_date,"Received "+q+" × "+iname(m.item_id)+" worth "+gbp0(v)+" with no usual delivery to compare")}
+pm[m.item_id]=Math.max(pm[m.item_id]||0,q)});
+// 6. adjustments by week
+const aw={};
+win.filter(m=>m.kind==="adjust").forEach(m=>{const a=get(who(m)),k=key(a.name)+"|"+monday(m.move_date),o=aw[k]=aw[k]||{a,wk:monday(m.move_date),upN:0,upU:0,downV:0};if(+m.qty_change>0){o.upN++;o.upU+=+m.qty_change}else o.downV+=val(m)});
+Object.values(aw).forEach(o=>{if(o.upN>=C.adjUp)flag(o.a,2,"Stock added by adjustment",o.wk,o.upN+" upward stock-take adjustments (+"+o.upU+" units) in the week starting "+o.wk);
+if(o.downV>=C.adjDown)flag(o.a,2,"Stock written down",o.wk,gbp0(o.downV)+" of stock adjusted down in the week starting "+o.wk)});
+// 7. deletions and item setting changes
+aud.forEach(r=>{const d=String(r.at).slice(0,10);if(d<from||d>to)return;const a=get(r.by_name||"Unknown"),x=r.detail||{};
+if(r.event==="movement deleted"){a.dels++;flag(a,3,"Deleted entry",d,"Deleted a stock entry: "+x.kind+" "+x.qty_change+" × "+iname(x.item_id)+" dated "+x.move_date)}
+else if(r.event==="item edited"){const ch=x.changes||{},nm=iname(r.item_id);
+if(ch.reorder_active&&ch.reorder_active.to===false)flag(a,1,"Item setting changed",d,"Switched Active Re-Order off for "+nm);
+[["reorder_level","re-order level"],["critical_level","critical level"]].forEach(([c,l])=>{const y=ch[c];if(y&&+y.from>0&&+y.to<=0.5*+y.from)flag(a,1,"Item setting changed",d,"Lowered the "+l+" for "+nm+" from "+y.from+" to "+y.to)});
+if(ch.unit_cost&&+ch.unit_cost.from>0&&+ch.unit_cost.to<=0.7*+ch.unit_cost.from)flag(a,1,"Item setting changed",d,"Reduced the unit cost of "+nm+" from £"+(+ch.unit_cost.from).toFixed(2)+" to £"+(+ch.unit_cost.to).toFixed(2))}});
+// 8. late entries, out of hours, missing reference
+win.forEach(m=>{const a=A[key(who(m))],c=new Date(m.created_at);
+if(dayDiff(m.move_date,localDate(m.created_at))>C.backDays)a.late++;
+const h=c.getHours();if(h<C.ohS||h>=C.ohE)a.off++;
+if(m.kind==="out"&&!m.contract_id&&!String(m.reference||"").trim())a.noref++});
+Object.values(A).forEach(a=>{
+if(a.late>=3)flag(a,1,"Late entries",to,a.late+" entries recorded more than "+C.backDays+" days after their date");
+if(a.off>=3)flag(a,1,"Out-of-hours entries",to,a.off+" entries recorded outside "+pad(C.ohS)+":00–"+pad(C.ohE)+":00");
+if(a.noref>=3)flag(a,1,"Missing details",to,a.noref+" stock-used entries with no contract or reference")});
+const rows=Object.values(A).sort((a,b)=>b.score-a.score||b.n-a.n);
+const flags=[].concat(...rows.map(a=>a.flags)).sort((a,b)=>b.sev-a.sev||(a.date<b.date?1:-1));
+return {rows,flags,vanDays,median,C,counts:{movements:win.length,people:rows.length}};
+}
+
+
+async function actRun(){const days=+$("#ard").value||30,to=iso(new Date()),from=addD(to,-days+1),pre=addD(from,-28);
+$("#arb").disabled=true;$("#arn").textContent="Running the review…";
+try{await loadActSettings();if(!ITEMS.length||!LOCS.length)await loadStock();
+const mov=await pageAll(()=>sb.from("stock_movements").select("*").gte("move_date",pre).lte("move_date",to).order("move_date").order("id"));
+const aud=await pageAll(()=>sb.from("stock_audit").select("*").gte("at",from+"T00:00:00").lte("at",to+"T23:59:59").order("id"));
+const jb={};ALL.forEach(j=>{if(j.signed)jb[j.signed]=(jb[j.signed]||0)+1});
+ACT=analyse({from,to,mov,aud,jobsByDate:jb,items:IM,locs:LM,cfg:AS});ACT.from=from;ACT.to=to;ACTSEL=null;actRender()}
+catch(e){alert("Could not run the review: "+(e.message||e));$("#arn").textContent=""}
+$("#arb").disabled=false}
+function actOpen(){if(!ACT)actRun();else actRender()}
+function actRender(){const R=ACT;if(!R)return;
+$("#arn").textContent=R.counts.movements+" stock movements from "+R.counts.people+" "+(R.counts.people==1?"person":"people")+", "+dmy(R.from)+" to "+dmy(R.to)+". "+(R.counts.movements<30?"There is not much activity in this period yet, so only the fixed limits can be applied. ":"")+"Comparing a person with their own usual needs about 4 weeks of earlier history.";
+const sp=s=>s>=6?"bad":s>=3?"wn":"";
+$("#art").innerHTML="<thead><tr><th>Person</th><th class=r>Score</th><th class=r>Entries</th><th class=r>Warehouse out</th><th class=r>Van used</th><th class=r>Added</th><th class=r>Adjusted up</th><th class=r>Adjusted down</th><th class=r>Deleted</th><th class=r>Flags</th></tr></thead><tbody>"+(R.rows.length?R.rows.map(a=>`<tr class="ar${ACTSEL==a.name.toLowerCase()?" sel":""}" data-p="${esc(a.name.toLowerCase())}"><td><b>${esc(a.name)}</b></td><td class=r><span class="pill ${sp(a.score)}">${a.score}</span></td><td class=r>${a.n}</td><td class=r>${gbp(a.whOut)}</td><td class=r>${gbp(a.vanOut)}</td><td class=r>${gbp(a.added)}</td><td class=r>${a.adjUp||""}</td><td class=r>${a.adjDown?gbp(a.adjDown):""}</td><td class=r>${a.dels||""}</td><td class=r>${a.flags.length||""}</td></tr>`).join(""):`<tr><td colspan=10 class=sub>No stock activity in this period.</td></tr>`)+"</tbody>";
+document.querySelectorAll("tr.ar").forEach(r=>r.onclick=()=>{ACTSEL=ACTSEL==r.dataset.p?null:r.dataset.p;actRender()});
+const fl=R.flags.filter(f=>!ACTSEL||f.person.toLowerCase()==ACTSEL);
+$("#arfh").textContent=ACTSEL?"Flagged activity – "+((R.rows.find(a=>a.name.toLowerCase()==ACTSEL)||{}).name||""):"Flagged activity";
+$("#arf").innerHTML=fl.length?`<div class="ow"><table><thead><tr><th>Level</th><th>Person</th><th>Date</th><th>What</th><th>Details</th></tr></thead><tbody>${fl.map(f=>`<tr><td><span class="pill ${f.sev==3?"bad":f.sev==2?"wn":""}">${f.sev==3?"High":f.sev==2?"Medium":"Low"}</span></td><td>${esc(f.person)}</td><td>${dmy(f.date)}</td><td>${esc(f.type)}</td><td style="white-space:normal">${esc(f.text)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="sub">Nothing is flagged ${ACTSEL?"for this person":"in this period"}.</div>`;
+$("#arv").innerHTML="<thead><tr><th>Date</th><th class=r>Van stock used</th><th class=r>Jobs signed off</th><th class=r>Per job</th><th>Taken by or recorded by</th><th>Review</th></tr></thead><tbody>"+(R.vanDays.length?R.vanDays.map(d=>`<tr><td>${dmy(d.date)}</td><td class=r>${gbp(d.val)}</td><td class=r>${d.jobs}</td><td class=r>${d.per==null?"":gbp(d.per)}</td><td style="white-space:normal">${esc(Object.values(d.names).join(", "))}</td><td>${d.flagged?'<span class="pill wn">Worth a look</span>':""}</td></tr>`).join(""):`<tr><td colspan=6 class=sub>No van stock was recorded as used in this period.</td></tr>`)+"</tbody>";
+$("#arm").textContent=R.median?"The usual (middle) van stock use per job in this period is "+gbp(R.median)+". Jobs are counted on the day they were signed off.":""}
+$("#arb").onclick=actRun;$("#arx").onclick=()=>openExport("activity");
+
 boot();
 </script></body></html>
