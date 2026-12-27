@@ -231,6 +231,18 @@ main{padding:0!important}
 .bx{border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--inset)}
 .f2{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f2 label{display:flex;flex-direction:column;font-size:12px;color:var(--lab);gap:3px}.f2 .w{grid-column:1/-1}
 @media (max-width:560px){.f2{grid-template-columns:1fr}}
+.vsel{font-weight:700;border-radius:8px;min-width:150px}
+.vs0{background:rgba(239,68,68,.28)!important;border-color:#ef4444!important}
+.vs1{background:rgba(250,204,21,.30)!important;border-color:#eab308!important}
+.vs2{background:rgba(34,197,94,.28)!important;border-color:#22c55e!important}
+.vdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media (max-width:720px){
+#twt thead{display:none}#twt,#twt tbody{display:block}
+#twt tr{display:block;padding:10px 12px;border-bottom:1px solid var(--hair)}
+#twt td{display:block;padding:2px 0;border:0}
+#twt td.ad{font-weight:700;font-size:15px}
+#twt .vsel{width:100%;min-height:44px;font-size:16px;margin-top:6px}
+}
 .tsm{display:none}
 td.tc{text-align:center;white-space:nowrap;line-height:1.3;min-width:96px}td.tc.ed{cursor:pointer}td.tc.ed:hover{background:var(--hov)}
 tr.tt td{font-weight:700}
@@ -274,6 +286,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <header><div><h1>Jobs Tracker</h1><div class="sub" id="greet"></div><div class="sub" id="vanline" hidden></div></div>
 <div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button id="nrv" hidden>Activity Review</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
+<div class="cd" style="margin-bottom:12px"><h2>Today's Work</h2><div class="sub" id="twsum" style="margin-bottom:8px"></div><div class="ow"><table id="twt"></table></div><div class="tb" style="margin-top:8px"><button id="twr">Refresh</button></div></div>
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
 <div class="cd"><h2>By operative</h2><div class="ow"><table id="ops"></table></div></div></div>
@@ -843,26 +856,28 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div id="howto3">
 <h1 class="gt">Jobs – step by step guide</h1>
 <p>This guide explains the Jobs page, one job at a time. Use the contents list to jump to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
-<div class="tip"><b>The three things you will do most</b><ol><li><b>A new job comes in:</b> press <span class="bt">+ Add job</span> (section 3).</li><li><b>A job moves on:</b> open it and fill in the next date, such as Signed off or Financial submitted (section 4).</li><li><b>Find a job:</b> type in the search box or use the filters (section 6).</li></ol></div>
+<div class="tip"><b>The three things you will do most</b><ol><li><b>A new job comes in:</b> press <span class="bt">+ Add job</span> (section 4).</li><li><b>A job moves on:</b> open it and fill in the next date, such as Signed off or Financial submitted (section 5).</li><li><b>Find a job:</b> type in the search box or use the filters (section 7).</li></ol></div>
 <div class="toc noprint"><b>Contents</b>
 <ol>
 <li><a href="#" data-to="j1">The page at a glance</a></li>
 <li><a href="#" data-to="j2">Choosing a client or contract</a></li>
-<li><a href="#" data-to="j3">Adding a new job</a></li>
-<li><a href="#" data-to="j4">Moving a job through its stages</a></li>
-<li><a href="#" data-to="j5">Rejected and cancelled jobs</a></li>
-<li><a href="#" data-to="j6">Finding jobs: search and filters</a></li>
-<li><a href="#" data-to="j7">The status boxes and reports</a></li>
-<li><a href="#" data-to="j8">Operatives and vans on jobs</a></li>
-<li><a href="#" data-to="j9">Editing and deleting a job</a></li>
-<li><a href="#" data-to="j10">Exporting</a></li>
-<li><a href="#" data-to="j11">Who can do what</a></li>
-<li><a href="#" data-to="j12">Troubleshooting and common questions</a></li>
+<li><a href="#" data-to="j3">Today’s Work</a></li>
+<li><a href="#" data-to="j4">Adding a new job</a></li>
+<li><a href="#" data-to="j5">Moving a job through its stages</a></li>
+<li><a href="#" data-to="j6">Rejected and cancelled jobs</a></li>
+<li><a href="#" data-to="j7">Finding jobs: search and filters</a></li>
+<li><a href="#" data-to="j8">The status boxes and reports</a></li>
+<li><a href="#" data-to="j9">Operatives and vans on jobs</a></li>
+<li><a href="#" data-to="j10">Editing and deleting a job</a></li>
+<li><a href="#" data-to="j11">Exporting</a></li>
+<li><a href="#" data-to="j12">Who can do what</a></li>
+<li><a href="#" data-to="j13">Troubleshooting and common questions</a></li>
 </ol></div>
 
 <h3 id="j1">1. The page at a glance</h3>
 <p>From top to bottom the Jobs page has:</p>
 <ul>
+<li><b>Today’s Work</b> – jobs that are In Progress, with a colour-coded visit status. This is at the very top of the page.</li>
 <li><b>Status boxes</b> – counts and money totals for the contracts you are looking at.</li>
 <li><b>Pipeline</b> – how many jobs are at each stage.</li>
 <li><b>By operative</b> – jobs, value claimed and rejections for each person.</li>
@@ -881,7 +896,25 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <div class="tip">When you add a job with one contract chosen, that contract is already selected for you. If you can only access certain clients or contracts, you only ever see those.</div>
 
-<h3 id="j3">3. Adding a new job</h3>
+<h3 id="j3">3. Today’s Work</h3>
+<p>The <b>Today’s Work</b> box at the top of the Jobs page lists every job whose <b>Status</b> is <b>In Progress</b>, one property per row. It follows the client / contract box at the top.</p>
+<p>The columns are <b>Contract</b>, <b>Property Address</b>, <b>Lead Operative</b>, <b>Date Received</b> and <b>Job status</b>. Use the Job status dropdown to track the visit through the day:</p>
+<ul>
+<li><span class="vdot vs0"></span><b>Not Visited Yet</b> (red) – the operative has not reached the property.</li>
+<li><span class="vdot vs1"></span><b>At Property</b> (yellow) – the operative is on site.</li>
+<li><span class="vdot vs2"></span><b>Job Complete</b> (green) – the visit is finished.</li>
+</ul>
+<ul>
+<li>Change a status straight from the box. It saves at once, with no Save button.</li>
+<li>A line under the heading counts how many are in each state. Jobs that are not yet visited are listed first.</li>
+<li>When the job’s main <b>Status</b> is changed from In Progress to anything else, its line leaves Today’s Work. This is done by opening the job and changing Status (section 5).</li>
+<li>A job that is moved back to In Progress starts again at Not Visited Yet.</li>
+<li>Press <span class="bt">Refresh</span> to load the latest changes made by other people.</li>
+<li>People with view-only Jobs access see the colour and status but cannot change it.</li>
+</ul>
+<p>The job’s main Status can only be set to In Progress on the job form. A new job starts as Received.</p>
+
+<h3 id="j4">4. Adding a new job</h3>
 <ol>
 <li>Choose the contract at the top (or choose it inside the form).</li>
 <li>Press <span class="bt">+ Add job</span>. The form has three boxes.</li>
@@ -892,12 +925,12 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ol>
 <p>The job is given the next <b>serial number</b> for its contract automatically. You do not enter it.</p>
 
-<h3 id="j4">4. Job status</h3>
+<h3 id="j5">5. Job status</h3>
 <p>Every job has a <b>Status</b>, chosen from a dropdown in the third box of the job form, to the right of <b>Signed off</b>. The choices are:</p>
 <ol>
 <li><b>Received</b> – the job has arrived. New jobs start here.</li>
 <li><b>In Progress</b> – work has started.</li>
-<li><b>Rejected / Cancelled</b> – the job was rejected or cancelled (section 5).</li>
+<li><b>Rejected / Cancelled</b> – the job was rejected or cancelled (section 6).</li>
 <li><b>PC Submitted</b> – practical completion has been sent to the client.</li>
 <li><b>Signed Off</b> – the work is signed off.</li>
 </ol>
@@ -910,7 +943,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>Any <b>PC rejected</b> date already recorded is still counted in <b>Practical completion rejections</b>.</li>
 </ul>
 
-<h3 id="j5">5. Rejected and cancelled jobs</h3>
+<h3 id="j6">6. Rejected and cancelled jobs</h3>
 <ol>
 <li>Open the job.</li>
 <li>Choose an <b>EBS Rejection reason</b> from the list.</li>
@@ -925,7 +958,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>Administrators add and edit the reasons in Settings.</li>
 </ul>
 
-<h3 id="j6">6. Finding jobs: search and filters</h3>
+<h3 id="j7">7. Finding jobs: search and filters</h3>
 <ul>
 <li><b>Search box</b> – type part of a job number, address or comment.</li>
 <li><b>All Stages</b> – show jobs with one status only.</li>
@@ -934,7 +967,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <p>Use them together. Newest received jobs are at the top. To clear a filter, choose its “All” option again.</p>
 
-<h3 id="j7">7. The status boxes and reports</h3>
+<h3 id="j8">8. The status boxes and reports</h3>
 <ul>
 <li><b>Jobs received</b> – every job in view, including rejected ones.</li>
 <li><b>Live jobs</b> – jobs that are not rejected or cancelled.</li>
@@ -949,7 +982,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <p><b>Needs attention</b> also checks jobs against the Timesheet (if you can see it): jobs whose operative was working for Everything. Boxed. that day, and jobs whose operative has no timesheet time on that contract that day. Past days only. A timesheet that is not filled in yet will show here.</p>
 <p>On the Timesheet page, jobs received, jobs signed off and jobs per hour use the dates entered here, so keep the <b>Received</b> and <b>Signed off</b> dates correct.</p>
 
-<h3 id="j8">8. Operatives and vans on jobs</h3>
+<h3 id="j9">9. Operatives and vans on jobs</h3>
 <ul>
 <li>The <b>Assigned Lead Operative</b> list shows the people assigned to the job’s contract (set in Settings → Operatives → Contracts and hours, the same list the Timesheet uses). Change the Contract in the form and the list changes with it. If a contract has nobody assigned yet, all active operatives are shown. A job’s existing operative always stays in the list.</li>
 <li>When you save a job, you are warned if its operative is recorded as working for Everything. Boxed. on the job’s date (the Date Received, or an older In progress date if the job has one). You can still save it.</li>
@@ -958,7 +991,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>Jobs with no operative, or an operative with no linked user or van, show a blank Van.</li>
 </ul>
 
-<h3 id="j9">9. Editing and deleting a job</h3>
+<h3 id="j10">10. Editing and deleting a job</h3>
 <ol>
 <li>Click the job’s row in the Jobs list.</li>
 <li>Change what you need and press <span class="bt">Save</span>, or press <span class="bt">Cancel</span> to leave it unchanged.</li>
@@ -968,10 +1001,10 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>To clear a date, empty its box and save.</li>
 </ul>
 
-<h3 id="j10">10. Exporting</h3>
+<h3 id="j11">11. Exporting</h3>
 <p>Administrators have an <span class="bt">⬇ Export</span> button next to the search box. It downloads the jobs currently shown, with your search and filters applied, as Excel or CSV. It includes every date, the van, the rejection and the stage.</p>
 
-<h3 id="j11">11. Who can do what</h3>
+<h3 id="j12">12. Who can do what</h3>
 <ul>
 <li><b>Jobs – view:</b> can see the page, all reports and open the lists. Cannot add or change jobs, and does not see <span class="bt">+ Add job</span>.</li>
 <li><b>Jobs – edit:</b> can add, change and delete jobs.</li>
@@ -979,7 +1012,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>Anyone limited to certain clients or contracts only sees and edits those jobs.</li>
 </ul>
 
-<h3 id="j12">12. Troubleshooting and common questions</h3>
+<h3 id="j13">13. Troubleshooting and common questions</h3>
 <ul>
 <li><b>I cannot save a new job.</b> A contract must be chosen in the form.</li>
 <li><b>Clicking a job does nothing.</b> Your account is view-only for Jobs.</li>
@@ -1005,8 +1038,8 @@ if(touch){const a=document.activeElement;if(a&&this.contains(a)&&!a.hasAttribute
 const $=s=>document.querySelector(s);
 const sb=supabase.createClient("https://jhskdvwomltpapwresbv.supabase.co","sb_publishable_B4t20rY7L_RXOONXlmbrNw_VH_Qy-to");
 let ALL=[],jobs=[],OPS={},RJ={},RK={},OPL=[],RJL=[],CL=[],CT=[],CTM={},SC="",VANS=[],VM={},UL=[],USV={},UVAN=null;
-const D=r=>({id:r.id,status:r.status,n:r.serial_no,date:r.received_date,time:r.received_time,contact:r.client_contact,cid:r.contract_id,job:r.job_number,address:r.address,operator:r.operatives?r.operatives.name:null,rejection:r.rejection_reasons?r.rejection_reasons.name:null,rejDate:r.rejection_date,van:r.van_id,vanManual:r.van_manual,wip:r.wip_date,signed:r.signed_off_date,pcSub:r.pc_submitted_date,pcRej:r.pc_rejected_date,pcRes:r.pc_resubmitted_date,claimed:r.claimed_amount==null?null:+r.claimed_amount,finSub:r.fin_submitted_date,finAcc:r.fin_accepted_date,notice:r.payer_notice_ref,kpi:r.kpi_period,comments:r.comments,paid:r.paid_date});
-async function toRow(o){return{status:o.rejection?REJ:(o.status||"Received"),serial_no:o.n==null?null:String(o.n),received_date:o.date,received_time:o.time||null,client_contact:o.contact,contract_id:+o.cid||null,job_number:o.job,address:o.address,operative_id:o.operator?OPS[o.operator]||null:null,rejection_reason_id:o.rejection?RJ[o.rejection]||null:null,rejection_date:o.rejection?o.rejDate:null,van_id:o.van?+o.van:null,van_manual:!!o.van,wip_date:o.wip,signed_off_date:o.signed,pc_submitted_date:o.pcSub,pc_rejected_date:o.pcRej,pc_resubmitted_date:o.pcRes,claimed_amount:o.claimed,fin_submitted_date:o.finSub,fin_accepted_date:o.finAcc,payer_notice_ref:o.notice,kpi_period:o.kpi,comments:o.comments,paid_date:o.paid}}
+const D=r=>({id:r.id,status:r.status,visit:r.visit_status,n:r.serial_no,date:r.received_date,time:r.received_time,contact:r.client_contact,cid:r.contract_id,job:r.job_number,address:r.address,operator:r.operatives?r.operatives.name:null,rejection:r.rejection_reasons?r.rejection_reasons.name:null,rejDate:r.rejection_date,van:r.van_id,vanManual:r.van_manual,wip:r.wip_date,signed:r.signed_off_date,pcSub:r.pc_submitted_date,pcRej:r.pc_rejected_date,pcRes:r.pc_resubmitted_date,claimed:r.claimed_amount==null?null:+r.claimed_amount,finSub:r.fin_submitted_date,finAcc:r.fin_accepted_date,notice:r.payer_notice_ref,kpi:r.kpi_period,comments:r.comments,paid:r.paid_date});
+async function toRow(o){return{status:o.rejection?REJ:(o.status||"Received"),visit_status:o.visit||"Not Visited Yet",serial_no:o.n==null?null:String(o.n),received_date:o.date,received_time:o.time||null,client_contact:o.contact,contract_id:+o.cid||null,job_number:o.job,address:o.address,operative_id:o.operator?OPS[o.operator]||null:null,rejection_reason_id:o.rejection?RJ[o.rejection]||null:null,rejection_date:o.rejection?o.rejDate:null,van_id:o.van?+o.van:null,van_manual:!!o.van,wip_date:o.wip,signed_off_date:o.signed,pc_submitted_date:o.pcSub,pc_rejected_date:o.pcRej,pc_resubmitted_date:o.pcRes,claimed_amount:o.claimed,fin_submitted_date:o.finSub,fin_accepted_date:o.finAcc,payer_notice_ref:o.notice,kpi_period:o.kpi,comments:o.comments,paid_date:o.paid}}
 async function load(){const [r,oa,ra,ca,ka,ta,va]=await Promise.all([sb.from("jobs").select("*, operatives(name), rejection_reasons(name)").order("received_date",{ascending:false}).limit(5000),sb.from("operatives").select("*").order("name"),sb.from("rejection_reasons").select("*").order("name"),sb.from("clients").select("*").order("name"),sb.from("contracts").select("*").order("name"),sb.from("timesheet_days").select("*").order("work_date"),sb.from("vans").select("*").order("registration")]);
 if(r.error){alert(r.error.message);return}
 OPL=oa.data||[];RJL=ra.data||[];CL=ca.data||[];CT=ka.data||[];TS=ta.data||[];
@@ -1340,6 +1373,13 @@ $("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives
 $("#ra").onsubmit=async e=>{e.preventDefault();const r=await sb.from("rejection_reasons").insert({name:$("#rn").value.trim(),kind:$("#rk").value});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
 $("#out").onclick=async()=>{await sb.auth.signOut();ALL=[];jobs=[];show(false)};
+const VS=["Not Visited Yet","At Property","Job Complete"];
+function renderToday(){const L=jobs.filter(j=>j.status=="In Progress").sort((a,b)=>VS.indexOf(a.visit||VS[0])-VS.indexOf(b.visit||VS[0])||(a.operator||"").localeCompare(b.operator||"")||(a.address||"").localeCompare(b.address||""));
+const n=VS.map(v=>L.filter(j=>(j.visit||VS[0])==v).length),ed=can("jobs","edit");
+$("#twsum").innerHTML=L.length?`<span class="vdot vs0"></span>${n[0]} not visited yet &nbsp; <span class="vdot vs1"></span>${n[1]} at property &nbsp; <span class="vdot vs2"></span>${n[2]} complete`:"Jobs appear here while their Status is In Progress.";
+$("#twt").innerHTML="<thead><tr><th>Contract</th><th>Property Address</th><th>Lead Operative</th><th>Date Received</th><th>Job status</th></tr></thead><tbody>"+(L.length?L.map(j=>{const v=j.visit||VS[0],k=VS.indexOf(v);return `<tr><td>${esc((CTM[j.cid]||{}).name)}</td><td class="ad">${esc(j.address)}</td><td>${esc(j.operator)}</td><td>${dmy(j.date)}</td><td>${ed?`<select class="vsel vs${k}" data-id="${j.id}">${VS.map(s=>`<option${s==v?" selected":""}>${s}</option>`).join("")}</select>`:`<span class="pill"><span class="vdot vs${k}"></span>${v}</span>`}</td></tr>`}).join(""):'<tr><td colspan="5" class="sub">No jobs are In Progress.</td></tr>')+"</tbody>";
+document.querySelectorAll("select.vsel").forEach(s=>s.onchange=async()=>{const j=ALL.find(x=>x.id==s.dataset.id);if(!j)return;const r=await sb.from("jobs").update({visit_status:s.value,updated_at:new Date().toISOString()}).eq("id",j.id);if(r.error){alert(r.error.message);renderToday();return}j.visit=s.value;renderToday()})}
+$("#twr").onclick=()=>load();
 const REJ="Rejected / Cancelled";
 const ST=["Received","In Progress",REJ,"PC Submitted","Signed Off"];
 const stage=j=>j.status||"Received";
@@ -1367,6 +1407,7 @@ const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0
 $("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
 const old=live.filter(j=>(j.status=="Received"||j.status=="In Progress")&&age(j)>3),nf=live.filter(j=>j.status=="Signed Off"&&age(j)>14);
 $("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not yet Signed Off or PC Submitted</p><p><b>${nf.length}</b> jobs Signed Off for over 14 days (since received) with no PC submitted</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
+renderToday();
 if(TE.length){const today=iso(new Date()),hasC=new Set(TE.filter(x=>x.activity=="contract").map(x=>x.operative_id)),cf=[],nt=[];
 live.forEach(j=>{const id=OPS[j.operator],d=j.wip||j.date;if(!id||!d||d>today)return;
 if(TE.some(x=>x.activity=="eb"&&x.operative_id==id&&x.work_date==d))cf.push(j);
@@ -1396,6 +1437,7 @@ $("#fm").onsubmit=async()=>{try{const o=cur<0?{}:{...jobs[cur]};
 new FormData($("#fm")).forEach((v,k)=>{o[k]=v===""?null:(k=="claimed"?+v:v)});
 const row=await toRow(o);
 if(!row.contract_id){alert("Choose a contract");return}
+if(cur>=0&&jobs[cur].status!="In Progress"&&row.status=="In Progress")row.visit_status="Not Visited Yet";
 {const wd=row.wip_date||row.received_date;if(row.operative_id&&wd&&can("timesheet","view")){const q=await sb.from("timesheet_entries").select("id").eq("operative_id",row.operative_id).eq("work_date",wd).eq("activity","eb").limit(1);
 if(q.data&&q.data.length&&!confirm(o.operator+" is recorded as working for Everything. Boxed. on "+dmy(wd)+". Save this job against them anyway?")){$("#dlg").showModal();return}}}let r;if(cur<0){row.serial_no=String(Math.max(0,...ALL.filter(j=>j.cid==row.contract_id).map(j=>parseInt(j.n)||0))+1);r=await sb.from("jobs").insert(row)}
 else{row.updated_at=new Date().toISOString();r=await sb.from("jobs").update(row).eq("id",jobs[cur].id)}
