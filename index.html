@@ -107,7 +107,7 @@ tr.rr.off td{opacity:.35}
 @media print{
 body{background:#fff!important;color:#000!important}
 body>#login{display:none!important}
-main>*:not(#dlg10):not(#dlg15):not(#dlg18):not(#dlg20){display:none!important}
+main>*:not(#dlg10):not(#dlg15):not(#dlg18):not(#dlg20):not(#dlg21):not(#dlg22):not(#dlg23){display:none!important}
 main{padding:0!important}
 #dlg10{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
 #dlg10 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
@@ -195,6 +195,102 @@ main{padding:0!important}
 #dlg18 .hh button{min-height:44px;font-size:15px}
 #howto2{font-size:15px}
 }
+#dlg21{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg21 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
+#howto4{line-height:1.6;font-size:14.5px}
+#howto4 h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto4 h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto4 ol,#howto4 ul{padding-left:24px;margin:6px 0 10px}#howto4 li{margin:4px 0}
+#howto4 .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto4 .tip,#howto4 .warn,#howto4 .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto4 .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto4 .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto4 .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto4 .toc a{color:var(--link);text-decoration:none}#howto4 .toc a:hover{text-decoration:underline}
+@media print{
+#dlg21{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg21 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg21 .noprint{display:none!important}
+#dlg21 h3{break-after:avoid}
+#dlg21 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg21{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg21 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg21 .hh button{min-height:44px;font-size:15px}
+#howto4{font-size:15px}
+}
+@media print{#dlg21:not([open]){display:none!important}}
+#dlg22{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg22 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
+#howto5{line-height:1.6;font-size:14.5px}
+#howto5 h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto5 h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto5 ol,#howto5 ul{padding-left:24px;margin:6px 0 10px}#howto5 li{margin:4px 0}
+#howto5 .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto5 .tip,#howto5 .warn,#howto5 .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto5 .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto5 .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto5 .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto5 .toc a{color:var(--link);text-decoration:none}#howto5 .toc a:hover{text-decoration:underline}
+@media print{
+#dlg22{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg22 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg22 .noprint{display:none!important}
+#dlg22 h3{break-after:avoid}
+#dlg22 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg22{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg22 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg22 .hh button{min-height:44px;font-size:15px}
+#howto5{font-size:15px}
+}
+@media print{#dlg22:not([open]){display:none!important}}
+#dlg23{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg23 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
+#howto6{line-height:1.6;font-size:14.5px}
+#howto6 h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto6 h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto6 ol,#howto6 ul{padding-left:24px;margin:6px 0 10px}#howto6 li{margin:4px 0}
+#howto6 .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto6 .tip,#howto6 .warn,#howto6 .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto6 .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto6 .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto6 .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto6 .toc a{color:var(--link);text-decoration:none}#howto6 .toc a:hover{text-decoration:underline}
+@media print{
+#dlg23{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg23 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg23 .noprint{display:none!important}
+#dlg23 h3{break-after:avoid}
+#dlg23 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg23{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg23 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg23 .hh button{min-height:44px;font-size:15px}
+#howto6{font-size:15px}
+}
+@media print{#dlg23:not([open]){display:none!important}}
 #dlg20{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
 #dlg20 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
 #howto3{line-height:1.6;font-size:14.5px}
@@ -864,6 +960,213 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <p class="sub">End of guide.</p>
 </div></dialog>
+<dialog id="dlg21" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Overview – How to guide</b><span><button type="button" id="hp4">Print guide</button> <button type="button" class="p" id="hx4">Close</button></span></div>
+<div id="howto4">
+<h1 class="gt">Overview – step by step guide</h1>
+<p>This guide is opened from the purple <span class="bt">Overview How to</span> box at the end of the status boxes on the Overview page. It explains what the Overview page shows.</p>
+<div class="tip"><b>In short</b><ol><li>The Overview is a combined view of <b>all</b> clients and contracts.</li><li>The boxes at the top give the headline figures.</li><li>The Clients and contracts table breaks them down by client and contract.</li></ol></div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="ov1">What the Overview page is</a></li>
+<li><a href="#" data-to="ov2">The status boxes</a></li>
+<li><a href="#" data-to="ov3">The Clients and contracts table</a></li>
+<li><a href="#" data-to="ov4">Opening the other pages</a></li>
+<li><a href="#" data-to="ov5">The How to guides</a></li>
+<li><a href="#" data-to="ov6">Who can see the Overview</a></li>
+<li><a href="#" data-to="ov7">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="ov1">1. What the Overview page is</h3>
+<p>The Overview shows everything together: every client and every contract you have access to. It is for checking the big picture, not for entering data. The <b>client / contract</b> box at the top is not shown here. To look at one client or contract, go to the Jobs or Timesheet page and choose it there.</p>
+
+<h3 id="ov2">2. The status boxes</h3>
+<ul>
+<li><b>Active clients</b> – clients that have at least one active contract.</li>
+<li><b>Active contracts</b> – contracts marked active in Settings.</li>
+<li><b>Jobs</b> – the number of jobs recorded.</li>
+<li><b>Total claimed</b> – the Claimed £ on all jobs.</li>
+<li><b>Claimed, not yet paid</b> – the value of jobs claimed but not yet marked paid.</li>
+<li><b>Marked paid</b> – the value of jobs marked paid.</li>
+<li><b>Hours recorded</b> – timesheet hours (only if you have Timesheet access).</li>
+</ul>
+<p>The last boxes, in purple, open the How to guides (section 4).</p>
+<div class="tip">The “not yet paid” and “paid” figures use the financial and Paid dates already recorded on jobs. Those boxes are no longer on the job form, so nobody can change them there.</div>
+
+<h3 id="ov3">3. The Clients and contracts table</h3>
+<p>Each client has a line, with its contracts listed underneath it, and a line at the bottom for everything combined. Inactive contracts are marked “(inactive)”. The columns are:</p>
+<ul>
+<li><b>Jobs</b> and <b>Claimed</b> – how many jobs and their claimed value.</li>
+<li><b>Not yet accepted</b> – claimed but not yet financially accepted or paid.</li>
+<li><b>Accepted, unpaid</b> – accepted but not yet paid.</li>
+<li><b>Paid</b> – value paid.</li>
+<li><b>Rejected / cancelled</b> – the number of jobs with a rejection reason.</li>
+<li><b>Rejection rate</b> – rejected or cancelled jobs as a percentage of all jobs.</li>
+<li><b>Hours</b> – contract hours from the Timesheet (people’s hours plus earlier team records). Days worked for Everything. Boxed. are not included.</li>
+<li><b>Claimed vs minimum</b> – the value claimed as a percentage of the contract’s <b>Minimum spend £ (ex VAT)</b>, which an administrator sets in Settings → Contracts. Blank if no minimum is set.</li>
+</ul>
+
+<h3 id="ov4">4. Opening the other pages</h3>
+<p>Use the buttons along the top: Overview, Jobs, Timesheet, Stock Control, Address Book, Activity Review and Settings. You only see the ones you have access to. Activity Review and Settings are for administrators.</p>
+
+<h3 id="ov5">5. The How to guides</h3>
+<p>The purple boxes at the end of the status boxes open the guides. Which ones you see depends on your access:</p>
+<ul>
+<li><b>Jobs How to</b> and <b>Overview How to</b> – anyone who can see Jobs.</li>
+<li><b>Timesheet How to</b> – anyone who can see the Timesheet.</li>
+<li><b>Address Book How to</b> – anyone who can see Stock Control.</li>
+<li><b>Activity Review How to</b> – administrators.</li>
+</ul>
+<p>The Stock Control guide is opened from the purple How to box on the Stock Control page itself.</p>
+
+<h3 id="ov6">6. Who can see the Overview</h3>
+<p>You need access to Jobs to see the Overview. If your account is limited to certain clients or contracts, you only see those, and the totals cover only them.</p>
+
+<h3 id="ov7">7. Troubleshooting and common questions</h3>
+<ul>
+<li><b>The figures look low.</b> You may be limited to some clients or contracts. Ask an administrator to check your contract access.</li>
+<li><b>There is no Hours box.</b> Your account does not have Timesheet access.</li>
+<li><b>Claimed vs minimum is blank.</b> No minimum spend has been set for that contract in Settings.</li>
+<li><b>I want to change a job or timesheet.</b> Do that on the Jobs or Timesheet page. The Overview is for viewing only.</li>
+</ul>
+
+<p class="sub">End of guide.</p>
+</div></dialog>
+<dialog id="dlg22" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Address Book – How to guide</b><span><button type="button" id="hp5">Print guide</button> <button type="button" class="p" id="hx5">Close</button></span></div>
+<div id="howto5">
+<h1 class="gt">Address Book – step by step guide</h1>
+<p>This guide is opened from the purple <span class="bt">Address Book How to</span> box at the end of the status boxes on the Overview page. It explains the Address Book of suppliers.</p>
+<div class="tip"><b>In short</b><ol><li>Find a supplier with the search box.</li><li>Tap a telephone number on a phone to call.</li><li>Administrators add and change suppliers.</li></ol></div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="ab1">What the Address Book is</a></li>
+<li><a href="#" data-to="ab2">Finding a supplier</a></li>
+<li><a href="#" data-to="ab3">Calling a supplier</a></li>
+<li><a href="#" data-to="ab4">Adding, changing or deleting a supplier (administrators)</a></li>
+<li><a href="#" data-to="ab5">Keeping names matching the Re-order list</a></li>
+<li><a href="#" data-to="ab6">Exporting (administrators)</a></li>
+<li><a href="#" data-to="ab7">Using the Address Book on an iPhone</a></li>
+<li><a href="#" data-to="ab8">Who can do what</a></li>
+<li><a href="#" data-to="ab9">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="ab1">1. What the Address Book is</h3>
+<p>A list of your product suppliers with their address, telephone number, opening hours and notes. It is also used by the Re-order list in Stock Control, which shows each supplier’s telephone number.</p>
+
+<h3 id="ab2">2. Finding a supplier</h3>
+<p>Type in the search box. It looks in the supplier name, address, telephone, opening hours and notes at the same time. Clear the box to see everyone.</p>
+
+<h3 id="ab3">3. Calling a supplier</h3>
+<p>The telephone number is a link. On an iPhone, tap it to start a call.</p>
+
+<h3 id="ab4">4. Adding, changing or deleting a supplier (administrators)</h3>
+<ol>
+<li>To add one, press <span class="bt">+ Add supplier</span>. To change one, click its row.</li>
+<li>Fill in <b>Supplier name</b> (required), <b>Address</b>, <b>Telephone number</b>, <b>Opening hours</b> and <b>Notes</b>.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<ul>
+<li>To remove a supplier, open it, press <span class="bt">Delete</span> and confirm. Stock items keep their Supplier text, so deleting does not change them.</li>
+<li>Press <span class="bt">Cancel</span> to leave without changing anything.</li>
+</ul>
+
+<h3 id="ab5">5. Keeping names matching the Re-order list</h3>
+<p>The Re-order list matches each item’s <b>Supplier</b> to a supplier here by name, ignoring capital letters, to show the telephone number. Spell the supplier the same way in both places. If an item’s supplier is not in the Address Book, the Re-order list still works but shows no number.</p>
+
+<h3 id="ab6">6. Exporting (administrators)</h3>
+<p>Press <span class="bt">⬇ Export</span>, choose Excel or CSV and press Download to get the supplier list.</p>
+
+<h3 id="ab7">7. Using the Address Book on an iPhone</h3>
+<p>Each supplier is a card with its details listed underneath. The search box and telephone links work the same way.</p>
+
+<h3 id="ab8">8. Who can do what</h3>
+<ul>
+<li><b>Anyone with Stock Control access</b> can open the Address Book and read it.</li>
+<li><b>Administrators</b> are the only people who can add, change, delete and export suppliers.</li>
+</ul>
+
+<h3 id="ab9">9. Troubleshooting and common questions</h3>
+<ul>
+<li><b>I cannot see the Address Book button.</b> It needs Stock Control access.</li>
+<li><b>There is no Add supplier button or nothing happens when I click a row.</b> Only administrators can change suppliers.</li>
+<li><b>No telephone number on the Re-order list.</b> The item’s Supplier is spelled differently from the Address Book name, or the supplier has no telephone number.</li>
+</ul>
+
+<p class="sub">End of guide.</p>
+</div></dialog>
+<dialog id="dlg23" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Activity Review – How to guide</b><span><button type="button" id="hp6">Print guide</button> <button type="button" class="p" id="hx6">Close</button></span></div>
+<div id="howto6">
+<h1 class="gt">Activity Review – step by step guide</h1>
+<p>This guide is opened from the purple <span class="bt">Activity Review How to</span> box at the end of the status boxes on the Overview page. It explains the Activity Review, which is for administrators.</p>
+<div class="warn"><b>Please read this first.</b> A flag is a prompt for a conversation, not proof of anything. Big jobs and bulk deliveries can look unusual for good reasons.</div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="ar1">What the Activity Review is</a></li>
+<li><a href="#" data-to="ar2">Running the review</a></li>
+<li><a href="#" data-to="ar3">The By person table</a></li>
+<li><a href="#" data-to="ar4">Flagged activity</a></li>
+<li><a href="#" data-to="ar5">Van stock used per day</a></li>
+<li><a href="#" data-to="ar6">Changing the limits</a></li>
+<li><a href="#" data-to="ar7">Exporting</a></li>
+<li><a href="#" data-to="ar8">Who can use it</a></li>
+<li><a href="#" data-to="ar9">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="ar1">1. What the Activity Review is</h3>
+<p>It checks the stock movement records for activity that looks unusual and lists it. It is rule-based: it compares people’s activity with limits you set and with their own usual pattern. It does not change anything.</p>
+
+<h3 id="ar2">2. Running the review</h3>
+<ol>
+<li>Choose how far back to look: last 7, 14, 30 or 90 days.</li>
+<li>Press <span class="bt">Run review</span>.</li>
+<li>A line shows how many stock movements from how many people were checked, and the dates covered. If there are very few movements, it warns that the results are less reliable.</li>
+</ol>
+
+<h3 id="ar3">3. The By person table</h3>
+<p>One line per person, where “person” is whoever is named in <b>Taken by</b> on the entry, or whoever recorded it if that was left empty. The columns are Person, Van, <b>Score</b>, Entries, Warehouse out, Van used, Added, Adjusted up, Adjusted down, Deleted and Flags.</p>
+<ul>
+<li>The <b>Score</b> adds up the flags: High counts 3, Medium 2 and Low 1. A higher score is worth a closer look.</li>
+<li>Click a row to show only that person’s flags. Click it again to show everyone.</li>
+</ul>
+
+<h3 id="ar4">4. Flagged activity</h3>
+<p>Each flag shows its level (High, Medium or Low), the person, the date, what it is and the details. The types are:</p>
+<ul>
+<li><b>Warehouse withdrawals</b> – a lot taken from the Warehouse in one day, or in a week compared with the person’s own usual.</li>
+<li><b>Rapid removals</b> – many entries in a short time.</li>
+<li><b>Van consumption</b> – a van’s stock use per job far above the usual.</li>
+<li><b>Large addition</b> – a delivery much bigger than the item’s usual order quantity, or a large one with nothing to compare.</li>
+<li><b>Stock added by adjustment</b> and <b>Stock written down</b> – repeated upward stock-take adjustments, or a lot of stock adjusted down, in a week.</li>
+<li><b>Deleted entry</b> – a stock entry that was deleted.</li>
+<li><b>Item setting changed</b> – Active Re-Order switched off, or a re-order or critical level or unit cost lowered.</li>
+<li><b>Late entries</b> and <b>Out-of-hours entries</b> – entries recorded days after their date, or outside working hours.</li>
+<li><b>Missing details</b> – stock-used entries with no contract or reference.</li>
+</ul>
+
+<h3 id="ar5">5. Van stock used per day</h3>
+<p>The last table shows, for each day, the value of van stock used, the jobs signed off that day, the amount per job, the van and who took the stock, and whether that day was flagged. Jobs are counted on the day they were signed off. A line under the table gives the usual (middle) van stock use per job for the period.</p>
+
+<h3 id="ar6">6. Changing the limits</h3>
+<p>The limits that decide what is flagged are in <b>Settings → Activity review limits</b>, for example the warehouse value per day, how many rapid removals count and the working hours. Changes apply the next time you run the review.</p>
+
+<h3 id="ar7">7. Exporting</h3>
+<p>Press <span class="bt">⬇ Export</span> and choose <b>Flagged activity</b> or <b>Summary by person</b>, then Excel or CSV.</p>
+
+<h3 id="ar8">8. Who can use it</h3>
+<p>Administrators only. The button is not shown to anyone else.</p>
+
+<h3 id="ar9">9. Troubleshooting and common questions</h3>
+<ul>
+<li><b>Nothing is flagged.</b> That may be good news. Try a longer period or lower the limits in Settings.</li>
+<li><b>Too many flags.</b> Raise the limits in Settings.</li>
+<li><b>A person appears twice.</b> The same person has been typed in Taken by with different spellings. Use the same spelling each time.</li>
+<li><b>The results look thin.</b> There were few stock movements in the period. Choose a longer one.</li>
+</ul>
+
+<p class="sub">End of guide.</p>
+</div></dialog>
 <dialog id="dlg20" style="width:min(900px,96vw)">
 <div class="hh noprint"><b>Jobs – How to guide</b><span><button type="button" id="hp3">Print guide</button> <button type="button" class="p" id="hx3">Close</button></span></div>
 <div id="howto3">
@@ -1249,7 +1552,7 @@ function applyScope(){jobs=ALL.filter(inScope)}
 $("#sc").onchange=()=>{SC=$("#sc").value;applyScope();render();if(!$("#tv").hidden)renderTs()};
 function renderOv(){
 const sum=a=>a.reduce((s,j)=>s+(+j.claimed||0),0);
-const line=(label,ids,ind,min)=>{const a=ALL.filter(j=>ids.includes(j.cid)),n=a.length,v=sum(a),na=sum(a.filter(j=>!j.finAcc&&!j.paid)),ac=sum(a.filter(j=>j.finAcc&&!j.paid)),p=sum(a.filter(j=>j.paid)),rj=a.filter(j=>j.rejection).length,h=TS.filter(x=>ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0);
+const line=(label,ids,ind,min)=>{const a=ALL.filter(j=>ids.includes(j.cid)),n=a.length,v=sum(a),na=sum(a.filter(j=>!j.finAcc&&!j.paid)),ac=sum(a.filter(j=>j.finAcc&&!j.paid)),p=sum(a.filter(j=>j.paid)),rj=a.filter(j=>j.rejection).length,h=TS.filter(x=>ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0)+TE.filter(x=>x.activity=="contract"&&ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0);
 const st=ind==1?"":ind==2?' style="font-weight:700;border-top:2px solid var(--bd)"':' style="font-weight:600"';
 return {html:`<tr${st}><td style="padding-left:${ind==1?24:8}px">${esc(label)}</td><td class=r>${n}</td><td class=r>${gbp(v)}</td><td class=r>${gbp(na)}</td><td class=r>${gbp(ac)}</td><td class=r>${gbp(p)}</td><td class=r>${rj}</td><td class=r>${n?(rj/n*100).toFixed(1)+"%":""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${min?(v/min*100).toFixed(0)+"% of "+gbp(min):""}</td></tr>`,n,v,na,ac,p,h}};
 let body="";CL.forEach(k=>{const cs=CT.filter(c=>c.client_id==k.id);if(!cs.length)return;body+=line(k.name,cs.map(c=>c.id),0).html;cs.forEach(c=>body+=line(c.name+(c.active?"":" (inactive)"),[c.id],1,c.min_spend).html)});
@@ -1303,7 +1606,7 @@ const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add
 let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
 const jr=jobs.filter(j=>days.includes(j.date)).length,js=jobs.filter(j=>days.includes(j.signed)).length;
 $("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
-$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+(can("jobs","view")?`<div class="cd clk guide" data-gd="jobs" title="How to use the Jobs page"><div class="k">?</div><div class="l">Jobs How to</div></div>`:"")+(can("timesheet","view")?`<div class="cd clk guide" data-gd="ts" title="How to use the Timesheet"><div class="k">?</div><div class="l">Timesheet How to</div></div>`:"");
+$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+(can("jobs","view")?`<div class="cd clk guide" data-gd="ov" title="How to use the Overview"><div class="k">?</div><div class="l">Overview How to</div></div><div class="cd clk guide" data-gd="jobs" title="How to use the Jobs page"><div class="k">?</div><div class="l">Jobs How to</div></div>`:"")+(can("timesheet","view")?`<div class="cd clk guide" data-gd="ts" title="How to use the Timesheet"><div class="k">?</div><div class="l">Timesheet How to</div></div>`:"")+(can("stock","view")?`<div class="cd clk guide" data-gd="ab" title="How to use the Address Book"><div class="k">?</div><div class="l">Address Book How to</div></div>`:"")+(ADM()?`<div class="cd clk guide" data-gd="ar" title="How to use the Activity Review"><div class="k">?</div><div class="l">Activity Review How to</div></div>`:"");
 const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
 let rows="",cards="";const dt=days.map(()=>0);
 ppl.forEach(o=>{let wh=0;const eh=days.reduce((p,d)=>{const e=ebOf(o.id,d);return p+((e&&hrs(e))||0)},0);const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
@@ -1588,7 +1891,8 @@ $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("times
 function showImg(src,cap){$("#limg").src=src;$("#lcap").textContent=cap||"";$("#dlg16").showModal()}
 $("#lx").onclick=()=>$("#dlg16").close();$("#limg").onclick=()=>$("#dlg16").close();
 $("#dlg16").onclick=e=>{if(e.target===$("#dlg16"))$("#dlg16").close()};
-$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hx3").onclick=()=>$("#dlg20").close();$("#hp3").onclick=()=>window.print();$("#dlg20").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp2").onclick=()=>window.print();document.addEventListener("click",e=>{const g=e.target.closest("[data-gd]");if(g)$(g.dataset.gd=="jobs"?"#dlg20":"#dlg18").showModal()});$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
+$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hx3").onclick=()=>$("#dlg20").close();$("#hp3").onclick=()=>window.print();$("#dlg20").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp2").onclick=()=>window.print();document.addEventListener("click",e=>{const g=e.target.closest("[data-gd]");if(g)$({jobs:"#dlg20",ts:"#dlg18",ov:"#dlg21",ab:"#dlg22",ar:"#dlg23"}[g.dataset.gd]).showModal()});
+[[21,4],[22,5],[23,6]].forEach(([d,h])=>{$("#hx"+h).onclick=()=>$("#dlg"+d).close();$("#hp"+h).onclick=()=>window.print();$("#dlg"+d).onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}}});$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
 $("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 function kimgUI(){const im=$("#kimg");if(!im)return;const has=!im.hidden;$("#kfile").hidden=has;$("#kimgx").hidden=!IED||!has;$("#kimgh").hidden=!has}
 let HS=null;
