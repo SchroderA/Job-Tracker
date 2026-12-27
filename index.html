@@ -403,7 +403,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div><div class="ow"><table id="awwk"></table></div></div><div><div class="ow"><table id="awop"></table></div></div></div>
 <div class="ow" id="awcw" style="margin-bottom:12px" hidden><table id="awct"></table></div>
 <div class="ow" style="margin-bottom:12px"><table id="awbl"></table></div>
-<h2>Failed attendances</h2><div class="ow"><table id="awfa"></table></div></div>
+</div>
 <div class="cd"><h2>Jobs</h2><div class="tb"><button class="p" id="add">+ Add job</button><button id="jrs" title="Return to the standard order">Reset sort</button><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
@@ -1302,7 +1302,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>Practical completion rejections</b>, <b>Jobs rejected</b>, <b>Jobs cancelled</b> – counts.</li>
 </ul>
 <p><b>Pipeline</b> shows how many jobs have each status. <b>By operative</b> shows jobs, claimed total, average per job, PC rejections and rejected or cancelled jobs, with “Unassigned” for jobs with no operative. <b>By week received</b> groups jobs by the Monday of the week they arrived.</p>
-<p><b>Additional Works</b> adds up the values entered in the Additional Works box on each job: <b>EXTRA Black Bags</b>, <b>SqM Paint</b>, <b>Hazard Bags</b>, <b>Blackout Blinds</b> (counted as the number of jobs with a blind fitted, with a separate count for each size) and <b>Failed Attendance</b> (the number of jobs marked Yes). It shows five totals, then tables by week received and by operative, and by contract when more than one contract is in view. Jobs are placed in the week they were <b>received</b>. Below that, <b>Failed attendances</b> lists each job marked Yes, with its date, address, operative, status and comments. Click an address to open the job.</p>
+<p><b>Additional Works</b> adds up the values entered in the Additional Works box on each job: <b>EXTRA Black Bags</b>, <b>SqM Paint</b>, <b>Hazard Bags</b>, <b>Blackout Blinds</b> (counted as the number of jobs with a blind fitted, with a separate count for each size) and <b>Failed Attendance</b> (the number of jobs marked Yes). It shows five totals, then tables by week received and by operative, and by contract when more than one contract is in view. Jobs are placed in the week they were <b>received</b>. Click an address to open the job.</p>
 <p><b>Needs attention</b> counts jobs received more than 3 days ago that are still Received or In Progress, and jobs that have been Signed Off for more than 14 days since they were received without a PC being submitted. These limits are placeholders until the contract’s own deadlines are set.</p>
 <p><b>Needs attention</b> also checks jobs against the Timesheet (if you can see it): jobs whose operative was working for Everything. Boxed. that day, and jobs whose operative has no timesheet time on that contract that day. Past days only. A timesheet that is not filled in yet will show here.</p>
 <p>On the Timesheet page, jobs received, jobs signed off and jobs per hour use the dates entered here, so keep the <b>Received</b> and <b>Signed off</b> dates correct.</p>
@@ -1709,7 +1709,6 @@ $("#awop").innerHTML=th("Operative")+grp(j=>person(j)||"Unassigned",x=>x,0);
 $("#awcw").hidden=!MC();$("#awct").innerHTML=th("Contract")+grp(j=>j.cid,x=>(CTM[x]||{}).name||"",0);
 $("#awbl").innerHTML="<thead><tr><th>Blackout blind size</th><th class=r>Jobs</th></tr></thead><tbody>"+BL.map(s=>`<tr><td>${s}</td><td class=r>${jobs.filter(j=>j.blinds==s).length||""}</td></tr>`).join("")+`<tr class="tt"><td>Total</td><td class=r>${T.l||""}</td></tr></tbody>`;
 const fa=jobs.filter(j=>j.failed=="Yes").sort((a,b)=>(b.date||"").localeCompare(a.date||"")),ed=can("jobs","edit");
-$("#awfa").innerHTML="<thead><tr><th>Date received</th><th>Job</th>"+(MC()?"<th>Contract</th>":"")+"<th>Address</th><th>Operative</th><th>Status</th><th>Comments</th></tr></thead><tbody>"+(fa.length?fa.map(j=>`<tr><td>${dmy(j.date)}</td><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${ed?`<a href="#" class="lk awa" data-id="${j.id}">${esc(j.address)}</a>`:esc(j.address)}</td><td>${esc(j.operator)}</td><td>${esc(j.status)}</td><td style="white-space:normal">${esc(j.comments)}</td></tr>`).join(""):'<tr><td colspan="7" class="sub">No failed attendances recorded.</td></tr>')+"</tbody>";
 document.querySelectorAll("a.awa").forEach(a=>a.onclick=e=>{e.preventDefault();const i=jobs.findIndex(x=>x.id==a.dataset.id);if(i>=0)edit(i)})}
 const VS=["Not Visited Yet","Up Next","At Property","Job Complete"],VC=["vs0","vsn","vs1","vs2"];
 function renderToday(){const L=jobs.filter(j=>j.status=="In Progress").sort((a,b)=>VS.indexOf(a.visit||VS[0])-VS.indexOf(b.visit||VS[0])||(a.operator||"").localeCompare(b.operator||"")||(a.address||"").localeCompare(b.address||""));
