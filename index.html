@@ -904,7 +904,6 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <p>The job shows the <b>furthest step you have filled in</b>. For example, once <b>Paid</b> has a date it is Paid, whatever else is filled in.</p>
 <ul>
 <li>Any <b>PC rejected</b> date already recorded is still counted in <b>Practical completion rejections</b>. It does not change the stage.</li>
-<li><b>Age (d)</b> in the Jobs list is the number of days since the job was received. It stops showing once the job is Paid.</li>
 </ul>
 
 <h3 id="j5">5. Rejected and cancelled jobs</h3>
@@ -1374,7 +1373,7 @@ table()}
 function table(){
 const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
 const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||""));
-$("#jt").innerHTML="<thead><tr><th>Job</th>"+(MC()?"<th>Contract</th>":"")+"<th>Received</th><th>Address</th><th>Operative</th><th>Van</th><th>Rejection</th><th>Stage</th><th class=r>Claimed</th><th class=r>Age (d)</th></tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j))}</td><td>${esc((VM[j.van]||{}).registration)}</td><td>${esc(j.rejection)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td><td class=r>${j.paid?"":age(j)}</td></tr>`}).join("")+"</tbody>";
+$("#jt").innerHTML="<thead><tr><th>Job</th>"+(MC()?"<th>Contract</th>":"")+"<th>Received</th><th>Address</th><th>Operative</th><th>Rejection</th><th>Stage</th><th class=r>Claimed</th></tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j))}</td><td>${esc(j.rejection)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td></tr>`}).join("")+"</tbody>";
 document.querySelectorAll("tr.cl").forEach(r=>r.onclick=()=>edit(+r.dataset.i))}
 const F=[["cid","Contract","ct"],["job","Job number"],["date","Received","date"],["time","Time Received","time"],["address","Address",,1],["contact","Client contact"],["operator","Operative","op"],["rejection","Rejection","rj"],["rejDate","Rejection date","date"],["van","Van","van"],["claimed","Claimed £","number"],["wip","In progress","date"],["signed","Signed off","date"],["pcSub","PC submitted","date"],["pcRej","PC rejected","date"],["finSub","Financial submitted","date"],["finAcc","Financial accepted","date"],["notice","Payer notice ref"],["paid","Paid","date"],["comments","Comments",,1]];
 let cur=-1;
