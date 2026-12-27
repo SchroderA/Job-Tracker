@@ -520,6 +520,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <p><b>Made a mistake?</b> The safest fix is an adjustment (section 10), which leaves a clear trail. Administrators also see a <span class="bt">Delete</span> button on each history line. Deleting changes the stock levels, and deleting part of a linked set (a Move or a kit) removes the whole set.</p>
 
 <h3 id="g15">15. Exporting to Excel or CSV</h3>
+<div class="warn">Export is available to administrators only. If you do not see the Export button, ask an administrator.</div>
 <ol>
 <li>Press <span class="bt">⬇ Export</span> in the toolbar.</li>
 <li>Choose what to export: <b>Stock levels</b> (one row per item, with a column for each location, the totals, status and value) or <b>Stock movement history (all)</b> (every movement ever recorded for all items, including who made each change and when).</li>
@@ -633,7 +634,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <h3 id="t1">1. The page at a glance</h3>
 <p>From top to bottom the page has:</p>
 <ul>
-<li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">How to</span> (this guide), <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span>.</li>
+<li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">How to</span> (this guide), <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span> (administrators only).</li>
 <li><b>The status boxes</b> – a quick count for the week shown.</li>
 <li><b>Weekly timesheet</b> – one row per person, one column per day (Monday to Sunday).</li>
 <li><b>Hours by person this week</b> – hours worked against standard hours.</li>
@@ -767,7 +768,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <h3 id="t12">12. Exporting to Excel or CSV</h3>
 <ol>
 <li>Choose the client or contract you want (a whole client or All is fine).</li>
-<li>Press <span class="bt">⬇ Export</span>, choose Excel or CSV, then <span class="bt">Download</span>.</li>
+<li>Press <span class="bt">⬇ Export</span> (administrators only), choose Excel or CSV, then <span class="bt">Download</span>.</li>
 </ol>
 <p>You can also choose <b>Everything. Boxed. days (with who entered them)</b>, and administrators can choose <b>Timesheet change log</b> (every add, change and delete, with who and when).</p>
 <p>The timesheet file has one row per person per day: Date, Day, Client, Contract, Person, Start, Finish, Hours, Van and Comments. It covers all weeks, not just the one on screen. Earlier team records are included with the person shown as “Team (earlier record)”. You only export what you are allowed to see.</p>
@@ -844,7 +845,7 @@ $("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hi
 $("#sc").hidden=v=="o"||v=="s"||v=="k"||v=="a"||v=="r";$("#add").hidden=v!="j"||!can("jobs","edit");
 $("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidden=!ok.k;$("#set").hidden=!ok.s;$("#na").hidden=!ok.a;$("#nrv").hidden=!ok.r;
 ["no","nj","nt","nk","set","na","nrv"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s","a","r"][i]?"on":"");
-$("#adm").hidden=!ADM();if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup();if(v=="r")actOpen()}
+$("#adm").hidden=!ADM();["#jex","#tex","#kex","#aex"].forEach(s=>{const b=$(s);if(b)b.hidden=!ADM()});if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup();if(v=="r")actOpen()}
 $("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#nrv").onclick=()=>view("r");$("#bk").onclick=()=>{view(first());load()};
 async function loadSettings(){
 const [u,pm,us,av,vs]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*"),sb.from("user_scope").select("*"),sb.from("van_assignments").select("*").is("end_date",null),sb.from("vans").select("*").order("registration")]);
