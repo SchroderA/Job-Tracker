@@ -186,9 +186,10 @@ tbody tr.ar{cursor:pointer}tbody tr.ar:hover td,tbody tr.ar.sel td{background:va
 tbody tr.ki.noedit{cursor:default}tbody tr.ki.noedit:hover td{background:transparent}
 tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transparent}
 #greet{color:#fff;opacity:.95;font-size:14px;font-weight:600;min-height:1.2em}
+#vanline{color:#fff;opacity:.9;font-size:12px;margin-top:2px}
 </style></head><body><div id="login" class="cd"><h1>Jobs Tracker</h1><div class="sub">Sign in to continue</div><form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="p" type="submit">Sign in</button><div id="le"></div></form></div>
 <main id="app" hidden>
-<header><div><h1>Jobs Tracker</h1><div class="sub" id="greet"></div></div>
+<header><div><h1>Jobs Tracker</h1><div class="sub" id="greet"></div><div class="sub" id="vanline" hidden></div></div>
 <div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button id="nrv" hidden>Activity Review</button> <button class="p" id="add">+ Add job</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
 <div class="grid" id="kpi"></div>
@@ -543,7 +544,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>For the Jobs page, link each operative to their user account under <b>Settings → Operatives</b> (the <b>Linked user</b> column). A job then takes the van of its operative automatically. You can also pick a van directly on the job.</li>
 <li>Under <b>Settings → Stock locations</b>, tick <b>Van location</b> beside any location that is a van. The location called Van is already ticked.</li>
 </ol>
-<p><b>Where the van appears.</b> <b>Jobs</b> show a Van column. <b>Timesheet</b> days take the van of the person entering them, which can be changed. <b>Stock movements</b> to or from a van location are stamped with the van of the person who took the stock (the name in <b>Taken by</b>, if it matches a user) or, if not, the person who recorded it. It shows in the movement history. The <b>Activity Review</b> shows each person’s van, and the exports include a Van column. A person’s current van also appears next to their greeting at the top of the page.</p>
+<p><b>Where the van appears.</b> <b>Jobs</b> show a Van column. <b>Timesheet</b> days take the van of the person entering them, which can be changed. <b>Stock movements</b> to or from a van location are stamped with the van of the person who took the stock (the name in <b>Taken by</b>, if it matches a user) or, if not, the person who recorded it. It shows in the movement history. The <b>Activity Review</b> shows each person’s van, and the exports include a Van column. On the Stock Control page, the person’s current van also appears under their greeting, as “Your Van is: …”.</p>
 <p class="sub">End of guide.</p>
 </div>
 </dialog>
@@ -1127,7 +1128,7 @@ $("#arm").textContent=R.median?"The usual (middle) van stock use per job in this
 $("#arb").onclick=actRun;$("#arx").onclick=()=>openExport("activity");
 
 const firstName=s=>String(s||"").trim().split(/\s+/)[0]||"";
-function greet(){const h=new Date().getHours(),g=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening",e=$("#greet");if(e)e.textContent=(UNAME?g+", "+UNAME:g)+(UVAN&&VM[UVAN]?" · Van "+VM[UVAN].registration:"")}
+function greet(){const h=new Date().getHours(),g=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening",e=$("#greet");if(e)e.textContent=UNAME?g+", "+UNAME:g;const vl=$("#vanline"),reg=UVAN&&VM[UVAN]?VM[UVAN].registration:"";if(vl){vl.textContent=reg?"Your Van is: "+reg:"";vl.hidden=!(CV=="k"&&reg)}}
 setInterval(greet,60000);
 async function renderVans(){const [v,a]=await Promise.all([sb.from("vans").select("*").order("registration"),sb.from("van_assignments").select("*").is("end_date",null)]);if(v.error)return;
 VANS=v.data||[];VM={};VANS.forEach(x=>VM[x.id]=x);
