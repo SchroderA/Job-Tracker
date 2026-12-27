@@ -106,7 +106,7 @@ tr.rr.off td{opacity:.35}
 @media print{
 body{background:#fff!important;color:#000!important}
 body>#login{display:none!important}
-main>*:not(#dlg10):not(#dlg15):not(#dlg18){display:none!important}
+main>*:not(#dlg10):not(#dlg15):not(#dlg18):not(#dlg20){display:none!important}
 main{padding:0!important}
 #dlg10{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
 #dlg10 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
@@ -194,6 +194,38 @@ main{padding:0!important}
 #dlg18 .hh button{min-height:44px;font-size:15px}
 #howto2{font-size:15px}
 }
+#dlg20{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg20 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
+#howto3{line-height:1.6;font-size:14.5px}
+#howto3 h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto3 h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto3 ol,#howto3 ul{padding-left:24px;margin:6px 0 10px}#howto3 li{margin:4px 0}
+#howto3 .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto3 .tip,#howto3 .warn,#howto3 .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto3 .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto3 .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto3 .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto3 .toc a{color:var(--link);text-decoration:none}#howto3 .toc a:hover{text-decoration:underline}
+@media print{
+#dlg20{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg20 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg20 .noprint{display:none!important}
+#dlg20 h3{break-after:avoid}
+#dlg20 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg20{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg20 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg20 .hh button{min-height:44px;font-size:15px}
+#howto3{font-size:15px}
+}
+@media print{#dlg20:not([open]){display:none!important}}
 @media print{#dlg15:not([open]),#dlg18:not([open]){display:none!important}}
 #dlg6.wide{width:min(1060px,96vw)}
 .tsm{display:none}
@@ -245,7 +277,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div class="cd"><h2>By week received</h2><div class="ow"><table id="wks"></table></div></div>
 <div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Rejections and cancellations</h2><div class="ow"><table id="rjt"></table></div></div>
-<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button></div>
+<div class="cd"><h2>Jobs</h2><div class="tb"><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button><button id="jguide" class="p">How to</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
 <section id="sv" hidden><div class="tb"><button id="bk">← Back</button></div>
@@ -803,6 +835,161 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <p class="sub">End of guide.</p>
 </div></dialog>
+<dialog id="dlg20" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Jobs – How to guide</b><span><button type="button" id="hp3">Print guide</button> <button type="button" class="p" id="hx3">Close</button></span></div>
+<div id="howto3">
+<h1 class="gt">Jobs – step by step guide</h1>
+<p>This guide explains the Jobs page, one job at a time. Use the contents list to jump to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
+<div class="tip"><b>The three things you will do most</b><ol><li><b>A new job comes in:</b> press <span class="bt">+ Add job</span> (section 3).</li><li><b>A job moves on:</b> open it and fill in the next date, such as Signed off or Financial submitted (section 4).</li><li><b>Find a job:</b> type in the search box or use the filters (section 6).</li></ol></div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="j1">The page at a glance</a></li>
+<li><a href="#" data-to="j2">Choosing a client or contract</a></li>
+<li><a href="#" data-to="j3">Adding a new job</a></li>
+<li><a href="#" data-to="j4">Moving a job through its stages</a></li>
+<li><a href="#" data-to="j5">Rejected and cancelled jobs</a></li>
+<li><a href="#" data-to="j6">Finding jobs: search and filters</a></li>
+<li><a href="#" data-to="j7">The status boxes and reports</a></li>
+<li><a href="#" data-to="j8">Operatives and vans on jobs</a></li>
+<li><a href="#" data-to="j9">Editing and deleting a job</a></li>
+<li><a href="#" data-to="j10">Exporting</a></li>
+<li><a href="#" data-to="j11">Who can do what</a></li>
+<li><a href="#" data-to="j12">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="j1">1. The page at a glance</h3>
+<p>From top to bottom the Jobs page has:</p>
+<ul>
+<li><b>Status boxes</b> – counts and money totals for the contracts you are looking at.</li>
+<li><b>Pipeline</b> – how many jobs are at each stage.</li>
+<li><b>By operative</b> – jobs, value claimed and rejections for each person.</li>
+<li><b>By week received</b> – jobs and value for each week.</li>
+<li><b>Needs attention</b> – jobs that are taking too long.</li>
+<li><b>Rejections and cancellations</b> – each reason, how many jobs, and the value. Click a reason to see the jobs.</li>
+<li><b>Jobs</b> – the full list, with the search box and filters above it. This is where you open a job.</li>
+</ul>
+<p>The purple <span class="bt">How to</span> button next to Export opens this guide. <span class="bt">+ Add job</span> is at the top right of the page.</p>
+
+<h3 id="j2">2. Choosing a client or contract</h3>
+<p>Use the <b>client / contract</b> box at the top of the page.</p>
+<ul>
+<li><b>One contract</b> – everything on the page is for that contract only.</li>
+<li><b>A client, or All clients and contracts</b> – the page combines the contracts and the Jobs list gains a <b>Contract</b> column, so you can see which job belongs to which.</li>
+</ul>
+<div class="tip">When you add a job with one contract chosen, that contract is already selected for you. If you can only access certain clients or contracts, you only ever see those.</div>
+
+<h3 id="j3">3. Adding a new job</h3>
+<ol>
+<li>Choose the contract at the top (or choose it inside the form).</li>
+<li>Press <span class="bt">+ Add job</span>.</li>
+<li>Check <b>Contract</b>. It must be set.</li>
+<li>Enter the <b>Job number</b>, the <b>Address</b> and the <b>Client contact</b>.</li>
+<li><b>Received</b> is today’s date. Change it if the job arrived on another day.</li>
+<li>Choose the <b>Operative</b> if you know who is doing it.</li>
+<li>Add any <b>Comments</b>.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<p>The job is given the next <b>serial number</b> for its contract automatically. You do not enter it.</p>
+
+<h3 id="j4">4. Moving a job through its stages</h3>
+<p>You do not choose a stage. The stage is worked out from the dates you fill in. Open the job (click its row) and enter the date when each step happens:</p>
+<ol>
+<li><b>Received</b> – the job arrived.</li>
+<li><b>In progress</b> – work has started.</li>
+<li><b>Signed off</b> – the work is signed off.</li>
+<li><b>PC submitted</b> – practical completion sent to the client.</li>
+<li><b>Financial submitted</b> – the claim is sent. Enter the <b>Claimed £</b> amount too.</li>
+<li><b>Financial accepted</b> – the client accepts the claim.</li>
+<li><b>Payer notice ref</b> – the payer notice reference.</li>
+<li><b>Paid</b> – payment received.</li>
+</ol>
+<p>The job shows the <b>furthest step you have filled in</b>. For example, once <b>Paid</b> has a date it is Paid, whatever else is filled in.</p>
+<ul>
+<li><b>PC rejected</b> is a date you fill in if the client rejects the practical completion. It is counted in <b>Practical completion rejections</b>. It does not change the stage, so the job carries on being worked through.</li>
+<li><b>Age (d)</b> in the Jobs list is the number of days since the job was received. It stops showing once the job is Paid.</li>
+</ul>
+
+<h3 id="j5">5. Rejected and cancelled jobs</h3>
+<ol>
+<li>Open the job.</li>
+<li>Choose a <b>Rejection</b> reason from the list.</li>
+<li>Enter the <b>Rejection date</b>.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<ul>
+<li>The job becomes <b>Rejected / cancelled</b>, whatever other dates it has. It is no longer counted as a live job.</li>
+<li>Each reason is marked as <b>Rejected</b> or <b>Cancelled</b>. That decides which count it goes into: <b>Jobs rejected</b> or <b>Jobs cancelled</b>.</li>
+<li>In <b>Rejections and cancellations</b>, click a reason to see every job with that reason: the date rejected, job number, address, operative, amount and comments.</li>
+<li>If a rejected job is reinstated, clear the <b>Rejection</b> box and save. It returns to its stage.</li>
+<li>Administrators add and edit the reasons in Settings.</li>
+</ul>
+
+<h3 id="j6">6. Finding jobs: search and filters</h3>
+<ul>
+<li><b>Search box</b> – type part of a job number, address or comment.</li>
+<li><b>All stages</b> – show one stage only, including Rejected / cancelled.</li>
+<li><b>All operatives</b> – show one person’s jobs.</li>
+<li><b>All rejections</b> – show jobs with one rejection reason.</li>
+</ul>
+<p>Use them together. Newest received jobs are at the top. To clear a filter, choose its “All” option again.</p>
+
+<h3 id="j7">7. The status boxes and reports</h3>
+<ul>
+<li><b>Jobs received</b> – every job in view, including rejected ones.</li>
+<li><b>Live jobs</b> – jobs that are not rejected or cancelled.</li>
+<li><b>Total claimed</b> – the Claimed £ on all jobs.</li>
+<li><b>Claimed, not yet accepted</b> – claimed but not yet financially accepted or paid.</li>
+<li><b>Accepted, not yet paid</b> – financially accepted but not yet paid.</li>
+<li><b>Marked paid</b> – jobs with a Paid date.</li>
+<li><b>Practical completion rejections</b>, <b>Jobs rejected</b>, <b>Jobs cancelled</b> – counts.</li>
+</ul>
+<p><b>Pipeline</b> shows how many jobs are at each stage. <b>By operative</b> shows jobs, claimed total, average per job, PC rejections and rejected or cancelled jobs, with “Unassigned” for jobs with no operative. <b>By week received</b> groups jobs by the Monday of the week they arrived.</p>
+<p><b>Needs attention</b> counts jobs received more than 3 days ago and not yet signed off, and jobs signed off more than 14 days after receipt with no financial submission. These limits are placeholders until the contract’s own deadlines are set.</p>
+<p><b>Needs attention</b> also checks jobs against the Timesheet (if you can see it): jobs whose operative was working for Everything. Boxed. that day, and jobs whose operative has no timesheet time on that contract that day. Past days only. A timesheet that is not filled in yet will show here.</p>
+<p>On the Timesheet page, jobs received, jobs signed off and jobs per hour use the dates entered here, so keep the <b>Received</b> and <b>Signed off</b> dates correct.</p>
+
+<h3 id="j8">8. Operatives and vans on jobs</h3>
+<ul>
+<li>The <b>Operative</b> list shows the people assigned to the job’s contract (set in Settings → Operatives → Contracts and hours, the same list the Timesheet uses). Change the Contract in the form and the list changes with it. If a contract has nobody assigned yet, all active operatives are shown. A job’s existing operative always stays in the list.</li>
+<li>When you save a job, you are warned if its operative is recorded as working for Everything. Boxed. on the job’s date (the In progress date, or the Received date if there is none). You can still save it.</li>
+<li>The <b>Van</b> is filled in automatically. If the operative is linked to a user who has a van, the job takes that van for the <b>In progress</b> date, or the Received date if there is no In progress date yet. Leave Van as “Automatic”.</li>
+<li>If you choose a van by hand, it is kept and not changed again by the automatic rule.</li>
+<li>Jobs with no operative, or an operative with no linked user or van, show a blank Van.</li>
+</ul>
+
+<h3 id="j9">9. Editing and deleting a job</h3>
+<ol>
+<li>Click the job’s row in the Jobs list.</li>
+<li>Change what you need and press <span class="bt">Save</span>, or press <span class="bt">Cancel</span> to leave it unchanged.</li>
+</ol>
+<ul>
+<li>To remove a job completely, open it and press <span class="bt">Delete</span>, then confirm. This cannot be undone. A rejected or cancelled job is better kept, so it stays in the reports.</li>
+<li>To clear a date, empty its box and save.</li>
+</ul>
+
+<h3 id="j10">10. Exporting</h3>
+<p>Administrators have an <span class="bt">⬇ Export</span> button next to the search box. It downloads the jobs currently shown, with your search and filters applied, as Excel or CSV. It includes every date, the van, the rejection and the stage.</p>
+
+<h3 id="j11">11. Who can do what</h3>
+<ul>
+<li><b>Jobs – view:</b> can see the page, all reports and open the lists. Cannot add or change jobs, and does not see <span class="bt">+ Add job</span>.</li>
+<li><b>Jobs – edit:</b> can add, change and delete jobs.</li>
+<li><b>Administrators:</b> everything above, plus export, and managing operatives, rejection reasons, contracts and users in Settings.</li>
+<li>Anyone limited to certain clients or contracts only sees and edits those jobs.</li>
+</ul>
+
+<h3 id="j12">12. Troubleshooting and common questions</h3>
+<ul>
+<li><b>I cannot save a new job.</b> A contract must be chosen in the form.</li>
+<li><b>Clicking a job does nothing.</b> Your account is view-only for Jobs.</li>
+<li><b>An operative is missing from the list.</b> They are inactive, not added in Settings, or not assigned to this contract. An administrator can assign them in Settings → Operatives → Edit.</li>
+<li><b>A job is stuck at an early stage.</b> The next date has not been filled in. Open the job and enter it.</li>
+<li><b>A job shows as Rejected / cancelled by mistake.</b> Clear its Rejection box and save.</li>
+<li><b>The Van is blank.</b> The operative has no linked user, or the user had no van on that date. Choose a van by hand if needed.</li>
+<li><b>There is no Export button.</b> Export is for administrators only.</li>
+</ul>
+<p class="sub">End of guide.</p>
+</div></dialog>
 <dialog id="dlg19" style="width:min(1000px,96vw)"><div class="hh" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Timesheet change log</b><button type="button" class="p" id="lgx">Close</button></div><div class="sub" style="margin-bottom:8px">Every time entry added, changed or deleted, newest first (latest 300).</div><div class="ow"><table id="lgt"></table></div></dialog>
 <dialog id="dlg17" style="width:min(560px,96vw)"><form method="dialog" id="fm17" class="f"></form></dialog>
 <dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
@@ -824,6 +1011,7 @@ if(r.error){alert(r.error.message);return}
 OPL=oa.data||[];RJL=ra.data||[];CL=ca.data||[];CT=ka.data||[];TS=ta.data||[];
 OPS={};RJ={};RK={};CTM={};OPL.forEach(x=>OPS[x.name]=x.id);RJL.forEach(x=>{RJ[x.name]=x.id;RK[x.name]=x.kind});CT.forEach(c=>CTM[c.id]=c);VANS=va.data||[];VM={};VANS.forEach(x=>VM[x.id]=x);
 ALL=r.data.map(D);buildScope();applyScope();
+try{await loadSched()}catch(e){}TE=[];if(can("timesheet","view")){try{TE=await allRows("timesheet_entries","work_date","id")}catch(e){}}
 $("#of").innerHTML='<option value="">All operatives</option>'+OPL.map(x=>`<option>${esc(x.name)}</option>`).join("");
 $("#rf").innerHTML='<option value="">All rejections</option>'+RJL.map(x=>`<option>${esc(x.name)}</option>`).join("");
 render();renderOv();greet()}
@@ -840,12 +1028,13 @@ if(!ROLE||(!ADM()&&!Object.keys(PERM).length)){alert("Your account has no access
 view(first());return true}
 async function boot(){const s=await sb.auth.getSession();const on=!!(s.data&&s.data.session);show(on);if(on&&await loadRole()){await load();view(CV)}}
 async function fn(body){const r=await sb.functions.invoke("manage-users",{body});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch(e){}throw new Error(m)}return r.data}
+async function jobsTs(){if(!can("timesheet","view"))return;try{TE=await allRows("timesheet_entries","work_date","id")}catch(e){return}render()}
 function view(v){const ok={o:can("jobs","view"),j:can("jobs","view"),t:can("timesheet","view"),k:can("stock","view"),s:true,a:can("stock","view"),r:ADM()};if(!ok[v])v=first();CV=v;greet();
 $("#ov").hidden=v!="o";$("#jv").hidden=v!="j";$("#sv").hidden=v!="s";$("#tv").hidden=v!="t";$("#kv").hidden=v!="k";$("#av").hidden=v!="a";$("#rv").hidden=v!="r";
 $("#sc").hidden=v=="o"||v=="s"||v=="k"||v=="a"||v=="r";$("#add").hidden=v!="j"||!can("jobs","edit");
 $("#no").hidden=!ok.o;$("#nj").hidden=!ok.j;$("#nt").hidden=!ok.t;$("#nk").hidden=!ok.k;$("#set").hidden=!ok.s;$("#na").hidden=!ok.a;$("#nrv").hidden=!ok.r;
 ["no","nj","nt","nk","set","na","nrv"].forEach((id,i)=>$("#"+id).className=v==["o","j","t","k","s","a","r"][i]?"on":"");
-$("#adm").hidden=!ADM();["#jex","#tex","#kex","#aex"].forEach(s=>{const b=$(s);if(b)b.hidden=!ADM()});if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup();if(v=="r")actOpen()}
+$("#adm").hidden=!ADM();["#jex","#tex","#kex","#aex"].forEach(s=>{const b=$(s);if(b)b.hidden=!ADM()});if(v=="s"&&ADM())loadSettings();if(v=="t")loadTs();if(v=="j")jobsTs();if(v=="o")renderOv();if(v=="k")loadStock();if(v=="a")loadSup();if(v=="r")actOpen()}
 $("#set").onclick=()=>view("s");$("#no").onclick=()=>{view("o");load()};$("#nj").onclick=()=>{view("j");load()};$("#nt").onclick=()=>view("t");$("#nk").onclick=()=>view("k");$("#na").onclick=()=>view("a");$("#nrv").onclick=()=>view("r");$("#bk").onclick=()=>{view(first());load()};
 async function loadSettings(){
 const [u,pm,us,av,vs]=await Promise.all([sb.from("profiles").select("*").order("email"),sb.from("user_permissions").select("*"),sb.from("user_scope").select("*"),sb.from("van_assignments").select("*").is("end_date",null),sb.from("vans").select("*").order("registration")]);
@@ -1177,6 +1366,12 @@ const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0
 $("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
 const old=live.filter(j=>!j.signed&&age(j)>3),nf=live.filter(j=>j.signed&&!j.finSub&&age(j)>14);
 $("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not signed off</p><p><b>${nf.length}</b> jobs signed off with no financial completion submitted after 14 days</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
+if(TE.length){const today=iso(new Date()),hasC=new Set(TE.filter(x=>x.activity=="contract").map(x=>x.operative_id)),cf=[],nt=[];
+live.forEach(j=>{const id=OPS[j.operator],d=j.wip||j.date;if(!id||!d||d>today)return;
+if(TE.some(x=>x.activity=="eb"&&x.operative_id==id&&x.work_date==d))cf.push(j);
+else if(hasC.has(id)&&!TE.some(x=>x.activity=="contract"&&x.operative_id==id&&x.contract_id==j.cid&&x.work_date==d))nt.push(j)});
+const ln=a=>a.slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.operator)} · ${dmy(j.wip||j.date)}</div>`).join("");
+$("#att").innerHTML+=`<hr style="border:0;border-top:1px solid var(--hair);margin:10px 0"><p><b>${cf.length}</b> jobs where the operative is recorded as working for Everything. Boxed. that day</p>${ln(cf)}<p><b>${nt.length}</b> jobs where the operative has no timesheet time on the contract that day</p>${ln(nt)}<p class="sub">Uses the In progress date, or the Received date if there is none. The timesheet may simply not be filled in yet.</p>`}
 table()}
 function table(){
 const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
@@ -1188,13 +1383,18 @@ let cur=-1;
 const inp=(k,t,v)=>t=="van"?`<select name="${k}"><option value="">Automatic (from the operative)</option>${VANS.filter(x=>x.active||x.id==v).map(x=>`<option value="${x.id}"${x.id==v?" selected":""}>${esc(x.registration)}</option>`).join("")}</select>`:t=="ct"?`<select name="${k}"><option value="">–</option>${CT.filter(c=>c.active||c.id==v).map(c=>`<option value="${c.id}"${c.id==v?" selected":""}>${esc(clabel(c))}</option>`).join("")}</select>`:t=="op"||t=="rj"?`<select name="${k}"><option value="">–</option>${(t=="op"?OPL:RJL).filter(x=>x.active||x.name==v).map(x=>`<option${x.name==v?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`:`<input name="${k}" type="${t||"text"}" step="0.01" value="${esc(v)}">`;
 function edit(i){if(!can("jobs","edit"))return;cur=i;const j=i<0?{cid:SCID(),date:iso(new Date())}:jobs[i];
 $("#fm").innerHTML=F.map(([k,l,t,w])=>`<label class="${w?"w":""}">${l}${inp(k,t,k=="van"&&!j.vanManual?"":j[k])}</label>`).join("")+`<div class="ft w">${i>=0?'<button type="button" class="d" id="del">Delete</button>':""}<button type="button" id="cx">Cancel</button><button type="submit" class="p">Save</button></div>`;
+const fillOps=()=>{const f=$("#fm").elements,cid=+f.cid.value||0,keep=f.operator.value||"",asg=new Set(OC.filter(c=>c.contract_id==cid).map(c=>c.operative_id));
+f.operator.innerHTML='<option value="">–</option>'+OPL.filter(x=>(x.active&&(!asg.size||asg.has(x.id)))||x.name==keep).map(x=>`<option${x.name==keep?" selected":""}>${esc(x.name)}</option>`).join("")};
+fillOps();$("#fm").elements.cid.onchange=fillOps;
 $("#cx").onclick=()=>$("#dlg").close();
 if(i>=0)$("#del").onclick=async()=>{if(confirm("Delete this job?")){const r=await sb.from("jobs").delete().eq("id",jobs[i].id);if(r.error)alert(r.error.message);$("#dlg").close();load()}};
 $("#dlg").showModal()}
 $("#fm").onsubmit=async()=>{try{const o=cur<0?{}:{...jobs[cur]};
 new FormData($("#fm")).forEach((v,k)=>{o[k]=v===""?null:(k=="claimed"?+v:v)});
 const row=await toRow(o);
-if(!row.contract_id){alert("Choose a contract");return}let r;if(cur<0){row.serial_no=String(Math.max(0,...ALL.filter(j=>j.cid==row.contract_id).map(j=>parseInt(j.n)||0))+1);r=await sb.from("jobs").insert(row)}
+if(!row.contract_id){alert("Choose a contract");return}
+{const wd=row.wip_date||row.received_date;if(row.operative_id&&wd&&can("timesheet","view")){const q=await sb.from("timesheet_entries").select("id").eq("operative_id",row.operative_id).eq("work_date",wd).eq("activity","eb").limit(1);
+if(q.data&&q.data.length&&!confirm(o.operator+" is recorded as working for Everything. Boxed. on "+dmy(wd)+". Save this job against them anyway?")){$("#dlg").showModal();return}}}let r;if(cur<0){row.serial_no=String(Math.max(0,...ALL.filter(j=>j.cid==row.contract_id).map(j=>parseInt(j.n)||0))+1);r=await sb.from("jobs").insert(row)}
 else{row.updated_at=new Date().toISOString();r=await sb.from("jobs").update(row).eq("id",jobs[cur].id)}
 if(r.error)alert(r.error.message)}catch(e){alert(e.message)}load()};
 $("#add").onclick=()=>edit(-1);
@@ -1302,7 +1502,7 @@ $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("times
 function showImg(src,cap){$("#limg").src=src;$("#lcap").textContent=cap||"";$("#dlg16").showModal()}
 $("#lx").onclick=()=>$("#dlg16").close();$("#limg").onclick=()=>$("#dlg16").close();
 $("#dlg16").onclick=e=>{if(e.target===$("#dlg16"))$("#dlg16").close()};
-$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hp2").onclick=()=>window.print();$("#tguide").onclick=()=>$("#dlg18").showModal();$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
+$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hx3").onclick=()=>$("#dlg20").close();$("#hp3").onclick=()=>window.print();$("#jguide").onclick=()=>$("#dlg20").showModal();$("#dlg20").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp2").onclick=()=>window.print();$("#tguide").onclick=()=>$("#dlg18").showModal();$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
 $("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 function kimgUI(){const im=$("#kimg");if(!im)return;const has=!im.hidden;$("#kfile").hidden=has;$("#kimgx").hidden=!IED||!has;$("#kimgh").hidden=!has}
 let HS=null;
