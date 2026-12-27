@@ -199,6 +199,7 @@ main{padding:0!important}
 .tsm{display:none}
 td.tc{text-align:center;white-space:nowrap;line-height:1.3;min-width:96px}td.tc.ed{cursor:pointer}td.tc.ed:hover{background:var(--hov)}
 tr.tt td{font-weight:700}
+.eb{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:6px;background:rgba(167,139,250,.22);border:1px solid rgba(167,139,250,.55);font-size:11.5px;font-weight:600;white-space:nowrap}
 #fm17 label.ck{display:flex;flex-direction:row;align-items:center;gap:8px;margin:4px 0}
 #fm17 input[type=checkbox]{width:auto;min-height:0}
 #fm17 .wr{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
@@ -279,6 +280,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="grid" id="tk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Weekly timesheet</h2><div class="sub" style="margin-bottom:8px"><span id="tn2"></span> Faint dots are scheduled days with nothing recorded.</div><div class="ow tsd"><table id="tg"></table></div><div class="tsm" id="tgm"></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Hours by person this week</h2><div class="ow"><table id="tps"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Everything. Boxed. days</h2><div class="sub" style="margin-bottom:8px">Days an operative worked for the parent company, Everything. Boxed., instead of EB PMC Services contracts. Each entry records who entered it and when.</div><div class="ow" style="margin-bottom:10px"><table id="tebs"></table></div><div class="ow"><table id="teb"></table></div><div class="tb" style="margin-top:8px"><button id="ebmore" hidden>Show more</button><button id="tlog" hidden>Change log</button></div></div>
 <div class="cd"><h2>Weekly summary</h2><div class="ow"><table id="tws"></table></div></div></section>
 <dialog id="dlg9"><form method="dialog" id="fm9" class="f"></form></dialog>
 <dialog id="dlg10" style="width:min(920px,96vw)"><div id="ro"></div></dialog>
@@ -608,23 +610,24 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div id="howto2">
 <h1 class="gt">Timesheet – step by step guide</h1>
 <p>This guide explains the Timesheet page, one job at a time. Use the contents list to jump straight to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
-<div class="tip"><b>The three things you will do most</b><ol><li><b>Start of the week:</b> choose the contract, then press <span class="bt">Fill standard hours</span> (section 5).</li><li><b>A day was different:</b> tap that person’s day and change the times (section 4).</li><li><b>Check the week:</b> read the totals and the <b>Hours by person</b> table (sections 3 and 7).</li></ol></div>
+<div class="tip"><b>The three things you will do most</b><ol><li><b>Start of the week:</b> choose the contract, then press <span class="bt">Fill standard hours</span> (section 6).</li><li><b>A day was different:</b> tap that person’s day and change the times (section 4).</li><li><b>Check the week:</b> read the totals and the <b>Hours by person</b> table (sections 3 and 8).</li></ol></div>
 <div class="toc noprint"><b>Contents</b>
 <ol>
 <li><a href="#" data-to="t1">The page at a glance</a></li>
 <li><a href="#" data-to="t2">Choosing a client or contract</a></li>
 <li><a href="#" data-to="t3">Reading the weekly timesheet</a></li>
 <li><a href="#" data-to="t4">Entering or changing a day</a></li>
-<li><a href="#" data-to="t5">Fill standard hours</a></li>
-<li><a href="#" data-to="t6">Moving between weeks</a></li>
-<li><a href="#" data-to="t7">Hours by person and the weekly summary</a></li>
-<li><a href="#" data-to="t8">Team (earlier records)</a></li>
-<li><a href="#" data-to="t9">Setting up people, contracts and standard hours (administrators)</a></li>
-<li><a href="#" data-to="t10">Vans</a></li>
-<li><a href="#" data-to="t11">Exporting to Excel or CSV</a></li>
-<li><a href="#" data-to="t12">Using the Timesheet on an iPhone</a></li>
-<li><a href="#" data-to="t13">Who can do what</a></li>
-<li><a href="#" data-to="t14">Troubleshooting and common questions</a></li>
+<li><a href="#" data-to="t5">Days working for Everything. Boxed.</a></li>
+<li><a href="#" data-to="t6">Fill standard hours</a></li>
+<li><a href="#" data-to="t7">Moving between weeks</a></li>
+<li><a href="#" data-to="t8">Hours by person and the weekly summary</a></li>
+<li><a href="#" data-to="t9">Team (earlier records)</a></li>
+<li><a href="#" data-to="t10">Setting up people, contracts and standard hours (administrators)</a></li>
+<li><a href="#" data-to="t11">Vans</a></li>
+<li><a href="#" data-to="t12">Exporting to Excel or CSV</a></li>
+<li><a href="#" data-to="t13">Using the Timesheet on an iPhone</a></li>
+<li><a href="#" data-to="t14">Who can do what</a></li>
+<li><a href="#" data-to="t15">Troubleshooting and common questions</a></li>
 </ol></div>
 
 <h3 id="t1">1. The page at a glance</h3>
@@ -644,7 +647,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>One contract chosen</b> – you see the people assigned to that contract and you can enter or change times.</li>
 <li><b>A whole client, or All clients and contracts</b> – you see everyone on those contracts, with times combined across them. This is for checking and reporting only. To enter or change times, choose a single contract.</li>
 </ul>
-<div class="tip">People are kept separate by contract. A person only appears on the contracts an administrator has ticked for them (section 9). If you can only access certain clients or contracts, you only see those.</div>
+<div class="tip">People are kept separate by contract. A person only appears on the contracts an administrator has ticked for them (section 10). If you can only access certain clients or contracts, you only see those.</div>
 
 <h3 id="t3">3. Reading the weekly timesheet</h3>
 <ol>
@@ -653,9 +656,10 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>A faint <b>dot</b> (·) means that day is a standard working day for that person but nothing has been recorded yet. A blank cell means a day off with nothing recorded.</li>
 <li><b>⚠ Check</b> means a start and finish were entered but the finish is not later than the start, so the hours cannot be worked out. Open the day and correct it.</li>
 <li><b>Note</b> means the day has a comment but no times.</li>
-<li>The <b>Total</b> row (shown when there is more than one person) adds up each day and the week.</li>
+<li>A purple <b>EB</b> tag means the person worked for Everything. Boxed. that day (section 5). Those hours are not included in the contract hours.</li>
+<li>The <b>Total</b> row (shown when there is more than one person) adds up each day and the week for contract hours.</li>
 </ol>
-<p>The status boxes show, for the week: <b>Days worked</b>, <b>People working</b>, <b>Hours recorded</b> and <b>Avg hours per person-day</b>. If there are earlier team records in the week, a <b>Team hours (earlier records)</b> box appears. If you can see Jobs, <b>Jobs received</b> and <b>Jobs signed off</b> for the week appear too.</p>
+<p>The status boxes show, for the week: <b>Days worked</b>, <b>People working</b>, <b>Hours recorded</b> (contract hours), <b>Everything. Boxed. hours</b> and <b>Avg hours per person-day</b>. If there are earlier team records in the week, a <b>Team hours (earlier records)</b> box appears. If you can see Jobs, <b>Jobs received</b> and <b>Jobs signed off</b> for the week appear too.</p>
 <div class="tip">Hours are simply finish minus start. No break is taken off, and a shift cannot run past midnight.</div>
 
 <h3 id="t4">4. Entering or changing a day</h3>
@@ -664,7 +668,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>Go to the right week, then tap the person’s box for the day.</li>
 <li>A window opens with the person’s name and date. If it is a new entry, <b>Start</b> and <b>Finish</b> are already filled with that person’s standard hours.</li>
 <li>Change <b>Start</b> and <b>Finish</b> if needed. <span class="bt">Use standard hours</span> puts the standard times back.</li>
-<li>Leave <b>Van</b> on Automatic unless the person used a different van that day (section 10).</li>
+<li>Leave <b>Van</b> on Automatic unless the person used a different van that day (section 11).</li>
 <li>Add any <b>Comments</b>, such as a late start or the reason for a short day.</li>
 <li>Press <span class="bt">Save</span>.</li>
 </ol>
@@ -676,7 +680,36 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <div class="warn">If someone did not work on a standard day, do not leave the dot: either leave it empty (nothing recorded) or add a comment such as “Annual leave”.</div>
 
-<h3 id="t5">5. Fill standard hours</h3>
+<h3 id="t5">5. Days working for Everything. Boxed.</h3>
+<p>Sometimes an operative has no EB PMC Services work and spends the day (or part of it) working for the parent company, <b>Everything. Boxed.</b> These days are recorded on the timesheet, shown separately, reported separately and logged so they can be audited.</p>
+<h4>Recording an Everything. Boxed. day</h4>
+<ol>
+<li>Go to the right week and tap the person’s box for the day.</li>
+<li>In the window, set <b>Working for</b> to <b>Everything. Boxed. (parent company)</b>.</li>
+<li>Enter the <b>Start</b> and <b>Finish</b> times. Standard hours are filled in for you.</li>
+<li>In <b>What did they work on?</b>, say what they did. This box must be filled in.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<ul>
+<li>You can do this with any view selected, including All clients and contracts, because Everything. Boxed. is not one of your contracts. Contract hours still need a single contract.</li>
+<li>A person can have an Everything. Boxed. entry and a contract entry on the same day, for example the morning on a contract and the afternoon for Everything. Boxed. Open the day and switch <b>Working for</b> to edit each one.</li>
+<li>There is one Everything. Boxed. entry per person per day.</li>
+<li><span class="bt">Fill standard hours</span> skips any day already marked as Everything. Boxed.</li>
+</ul>
+<h4>Where it shows</h4>
+<ul>
+<li>In the weekly timesheet the day shows a purple <b>EB</b> tag with the times and hours. There is an <b>EB hours</b> column, and the status box <b>Everything. Boxed. hours</b>.</li>
+<li><b>Hours by person this week</b> shows contract hours, Everything. Boxed. hours and the total, compared with standard hours.</li>
+<li>The <b>Weekly summary</b> has an Everything. Boxed. hours column.</li>
+<li>The <b>Everything. Boxed. days</b> box shows hours by person across all weeks, and a list of every day with what was worked on, <b>who entered it and when</b>, and who last changed it and when. Press <span class="bt">Show more</span> for older days.</li>
+</ul>
+<h4>Audit trail</h4>
+<ul>
+<li>Every time entry that is added, changed or deleted is logged with the person who did it and the time, including what it was before and after. This cannot be edited from the system.</li>
+<li>Administrators can read the log with <span class="bt">Change log</span> in the Everything. Boxed. days box, or export it (section 12).</li>
+</ul>
+
+<h3 id="t6">6. Fill standard hours</h3>
 <p>This adds each person’s standard hours for the whole week in one go, so you only change the days that were different.</p>
 <ol>
 <li>Choose a single contract and go to the week you want.</li>
@@ -691,29 +724,29 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 </ul>
 <div class="tip">Fill the week at the end of the week, after you know there were no changes, or at the start and then correct the exceptions. Either way, check the week before it is used.</div>
 
-<h3 id="t6">6. Moving between weeks</h3>
+<h3 id="t7">7. Moving between weeks</h3>
 <ul>
 <li><span class="bt">← Previous week</span> and <span class="bt">Next week →</span> move one week at a time.</li>
 <li><span class="bt">This week</span> jumps back to the current week.</li>
 </ul>
 
-<h3 id="t7">7. Hours by person and the weekly summary</h3>
+<h3 id="t8">8. Hours by person and the weekly summary</h3>
 <p><b>Hours by person this week</b> shows, for the week on screen:</p>
 <ul>
 <li><b>Days</b> – days with a start time.</li>
-<li><b>Hours</b> – hours recorded.</li>
+<li><b>Contract hours</b> – hours recorded on the contracts shown.</li><li><b>Everything. Boxed.</b> – hours worked for the parent company.</li><li><b>Total hours</b> – the two added together.</li>
 <li><b>Standard hours</b> – what the person’s standard working days add up to for the week.</li>
-<li><b>Difference</b> – hours minus standard hours. A plus is extra time; a minus is less than standard (this includes days not yet entered).</li>
+<li><b>Difference</b> – total hours minus standard hours. A plus is extra time; a minus is less than standard (this includes days not yet entered).</li>
 </ul>
 <p><b>Weekly summary</b> lists every week with people, person-days, hours, average hours per person-day and days missing a finish time (days with a start but no usable finish). If you can see Jobs it also shows jobs received, jobs signed off and <b>Jobs per hour</b> (signed off divided by hours).</p>
 
-<h3 id="t8">8. Team (earlier records)</h3>
+<h3 id="t9">9. Team (earlier records)</h3>
 <p>Before the timesheet recorded individual people, one start and finish was kept for the whole team each day. Those records are still there. They appear as a <b>Team (earlier records)</b> row. Tap one to edit it (single contract only). They are counted separately from the people’s hours so that nothing is counted twice.</p>
 
-<h3 id="t9">9. Setting up people, contracts and standard hours (administrators)</h3>
+<h3 id="t10">10. Setting up people, contracts and standard hours (administrators)</h3>
 <p>Go to <b>Settings</b> and find the <b>Operatives</b> box.</p>
 <h4>Add a person</h4>
-<ol><li>Type their name in the <b>New operative name</b> box under the Operatives table and press <span class="bt">Add</span>. They start with the standard hours <b>Monday to Friday, 07:00–17:00</b>.</li><li>In the new row, choose their login from the <b>Linked user</b> dropdown. This connects the person to their user account, so their assigned van follows them (section 10). Leave it as None for someone who has no login.</li><li>They will not appear on any timesheet until you give them a contract (below).</li></ol>
+<ol><li>Type their name in the <b>New operative name</b> box under the Operatives table and press <span class="bt">Add</span>. They start with the standard hours <b>Monday to Friday, 07:00–17:00</b>.</li><li>In the new row, choose their login from the <b>Linked user</b> dropdown. This connects the person to their user account, so their assigned van follows them (section 11). Leave it as None for someone who has no login.</li><li>They will not appear on any timesheet until you give them a contract (below).</li></ol>
 <h4>Choose their contracts and hours</h4>
 <ol>
 <li>In the <b>Contracts and hours</b> column press <span class="bt">Edit</span> for that person.</li>
@@ -728,17 +761,18 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 
 </ul>
 
-<h3 id="t10">10. Vans</h3>
+<h3 id="t11">11. Vans</h3>
 <p>When an entry is saved, the van is filled in automatically from the person’s <b>linked user</b> and the van assigned to that user on that date (Settings → Users, Van column). If the person has no linked login or no van, it is left blank. You can pick a van by hand in the day window; that choice is kept.</p>
 
-<h3 id="t11">11. Exporting to Excel or CSV</h3>
+<h3 id="t12">12. Exporting to Excel or CSV</h3>
 <ol>
 <li>Choose the client or contract you want (a whole client or All is fine).</li>
 <li>Press <span class="bt">⬇ Export</span>, choose Excel or CSV, then <span class="bt">Download</span>.</li>
 </ol>
-<p>The file has one row per person per day: Date, Day, Client, Contract, Person, Start, Finish, Hours, Van and Comments. It covers all weeks, not just the one on screen. Earlier team records are included with the person shown as “Team (earlier record)”. You only export what you are allowed to see.</p>
+<p>You can also choose <b>Everything. Boxed. days (with who entered them)</b>, and administrators can choose <b>Timesheet change log</b> (every add, change and delete, with who and when).</p>
+<p>The timesheet file has one row per person per day: Date, Day, Client, Contract, Person, Start, Finish, Hours, Van and Comments. It covers all weeks, not just the one on screen. Earlier team records are included with the person shown as “Team (earlier record)”. You only export what you are allowed to see.</p>
 
-<h3 id="t12">12. Using the Timesheet on an iPhone</h3>
+<h3 id="t13">13. Using the Timesheet on an iPhone</h3>
 <ul>
 <li>Each person is a <b>card</b> with their name and week hours at the top, and a line per day below.</li>
 <li>Saturday and Sunday only show if they are standard working days for that person or have something recorded.</li>
@@ -746,26 +780,29 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>The week bar, status boxes and totals work the same way.</li>
 </ul>
 
-<h3 id="t13">13. Who can do what</h3>
+<h3 id="t14">14. Who can do what</h3>
 <ul>
 <li><b>Timesheet – view:</b> can see the timesheet, the totals and export. Cannot change anything.</li>
 <li><b>Timesheet – edit:</b> can enter, change and delete times for anyone assigned to the contract, and use <span class="bt">Fill standard hours</span>.</li>
+<li><b>Everything. Boxed. days:</b> anyone with Timesheet edit can record them, and anyone with Timesheet view can see them. Only administrators can read the change log.</li>
 <li><b>Administrators:</b> everything above, plus choosing people’s contracts, standard hours, linked users and active status in Settings.</li>
 <li>Anyone limited to certain clients or contracts only sees and edits those.</li>
 </ul>
 
-<h3 id="t14">14. Troubleshooting and common questions</h3>
+<h3 id="t15">15. Troubleshooting and common questions</h3>
 <ul>
-<li><b>A person is missing from the grid.</b> They are not assigned to the contract you chose, or they are inactive. Ask an administrator to check section 9.</li>
+<li><b>A person is missing from the grid.</b> They are not assigned to the contract you chose, or they are inactive. Ask an administrator to check section 10.</li>
 <li><b>Tapping a day does nothing, or says to choose a single contract.</b> You have a client or All chosen. Pick one contract at the top. If it still does nothing, your account may be view-only.</li>
 <li><b>There is no Fill standard hours button.</b> It only shows when you can edit and a single contract is chosen.</li>
 <li><b>The day shows ⚠ Check.</b> The finish is not later than the start. Open the day and correct it.</li>
 <li><b>The standard hours are wrong for one person.</b> An administrator can change them in Settings → Operatives → Edit.</li>
+<li><b>It will not save an Everything. Boxed. day.</b> It needs a start time, a finish time that is later, and a note of what was worked on.</li>
 <li><b>I saved a day by mistake.</b> Open it and press Delete, or correct the times.</li>
 <li><b>Why is the van blank?</b> The person has no linked login or no van on that date. Choose the van by hand if needed.</li>
 </ul>
 <p class="sub">End of guide.</p>
 </div></dialog>
+<dialog id="dlg19" style="width:min(1000px,96vw)"><div class="hh" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Timesheet change log</b><button type="button" class="p" id="lgx">Close</button></div><div class="sub" style="margin-bottom:8px">Every time entry added, changed or deleted, newest first (latest 300).</div><div class="ow"><table id="lgt"></table></div></dialog>
 <dialog id="dlg17" style="width:min(560px,96vw)"><form method="dialog" id="fm17" class="f"></form></dialog>
 <dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
 <dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
@@ -1000,9 +1037,11 @@ async function loadSched(){const [oc,os]=await Promise.all([allRows("operative_c
 async function loadTs(){try{const [a,b]=await Promise.all([sb.from("timesheet_days").select("*").order("work_date"),allRows("timesheet_entries","work_date","id"),loadSched()]);if(a.error)throw a.error;TS=a.data||[];TE=b}catch(e){alert(e.message||e);return}if(!TW)TW=wk(iso(new Date()));renderTs()}
 function tsPeople(ids){const set=new Set();OC.filter(x=>ids.includes(x.contract_id)).forEach(x=>set.add(x.operative_id));TE.filter(x=>ids.includes(x.contract_id)).forEach(x=>set.add(x.operative_id));return OPL.filter(o=>set.has(o.id)&&(o.active||TE.some(e=>e.operative_id==o.id&&ids.includes(e.contract_id)))).sort((x,y)=>x.name.localeCompare(y.name))}
 const stdH=(op,d)=>{const s=(OSC[op]||{})[wdn(d)];return s?hrs({start_time:s.s,finish_time:s.f}):null};
-function cellTxt(op,d,recs){const es=recs.filter(x=>x.operative_id==op&&x.work_date==d);if(!es.length)return (OSC[op]||{})[wdn(d)]?'<span class="sub">·</span>':"";
+const ebOf=(op,d)=>TE.find(x=>x.activity=="eb"&&x.operative_id==op&&x.work_date==d);
+function cellTxt0(op,d,recs){const es=recs.filter(x=>x.operative_id==op&&x.work_date==d);if(!es.length)return (OSC[op]||{})[wdn(d)]?'<span class="sub">·</span>':"";
 const st=es.map(x=>x.start_time).filter(Boolean).sort()[0],fi=es.map(x=>x.finish_time).filter(Boolean).sort().pop(),hv=es.map(hrs).filter(x=>x!=null),h=hv.length?hv.reduce((p,q)=>p+q,0):null;
 if(!st)return "Note";return t5(st)+(fi?"–"+t5(fi):" – ?")+"<br><b>"+(h!=null?h.toFixed(2):"⚠ Check")+"</b>"}
+function cellTxt(op,d,recs){const a=cellTxt0(op,d,recs),e=ebOf(op,d);if(!e)return a;const h=hrs(e),ex=`<span class="eb">EB ${t5(e.start_time)}${e.finish_time?"–"+t5(e.finish_time):" – ?"} · ${h!=null?h.toFixed(2):"⚠ Check"}</span>`;return (a&&a.indexOf("·</span>")<0?a+"<br>":"")+ex}
 const opH=(op,d,recs)=>recs.filter(x=>x.operative_id==op&&x.work_date==d).map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0);
 function renderTs(){
 const ids=scopeIds(),one=ids.length==1,ed=can("timesheet","edit")&&one;
@@ -1011,55 +1050,77 @@ const days=[0,1,2,3,4,5,6].map(i=>addD(TW,i));
 $("#tw").textContent=dmy(days[0])+" – "+dmy(days[6]);
 $("#tfill").hidden=!ed;
 const ppl=tsPeople(ids),wr=recs.filter(x=>days.includes(x.work_date)),wl=leg.filter(x=>days.includes(x.work_date));
+const ebAll=TE.filter(x=>x.activity=="eb"&&ppl.some(o=>o.id==x.operative_id)),web=ebAll.filter(x=>days.includes(x.work_date));let ebt=0;web.forEach(x=>{const h=hrs(x);if(h!=null)ebt+=h});
 const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add(x.work_date));
 let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
 const jr=jobs.filter(j=>days.includes(j.date)).length,js=jobs.filter(j=>days.includes(j.signed)).length;
 $("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
-$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
 let rows="",cards="";const dt=days.map(()=>0);
-ppl.forEach(o=>{let wh=0;const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
-rows+=`<tr><td><b>${esc(o.name)}</b>${o.active?"":' <span class="sub">(inactive)</span>'}</td>${tds}<td class="r"><b>${wh?wh.toFixed(2):""}</b></td></tr>`;
-cards+=`<div class="tsc"><div class="tsh"><b>${esc(o.name)}</b><span>${wh?wh.toFixed(2)+" h":""}</span></div>`+days.map((d,i)=>{const x=cellTxt(o.id,d,recs);if(i>4&&!x)return "";return `<div class="tsr${ed?" ed":""}" data-tc="1" ${att(o.id,d)}><span>${WD[i]} ${dmy(d).slice(0,5)}</span><span style="text-align:right">${x.replace("<br>"," · ")}</span></div>`}).join("")+"</div>"});
+ppl.forEach(o=>{let wh=0;const eh=days.reduce((p,d)=>{const e=ebOf(o.id,d);return p+((e&&hrs(e))||0)},0);const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
+rows+=`<tr><td><b>${esc(o.name)}</b>${o.active?"":' <span class="sub">(inactive)</span>'}</td>${tds}<td class="r"><b>${wh?wh.toFixed(2):""}</b></td><td class="r"><b>${eh?eh.toFixed(2):""}</b></td></tr>`;
+cards+=`<div class="tsc"><div class="tsh"><b>${esc(o.name)}</b><span>${wh?wh.toFixed(2)+" h":""}${eh?" · EB "+eh.toFixed(2)+" h":""}</span></div>`+days.map((d,i)=>{const x=cellTxt(o.id,d,recs);if(i>4&&!x)return "";return `<div class="tsr${ed?" ed":""}" data-tc="1" ${att(o.id,d)}><span>${WD[i]} ${dmy(d).slice(0,5)}</span><span style="text-align:right">${x.replace(/<br>/g," · ")}</span></div>`}).join("")+"</div>"});
 if(leg.length){let lh=0;const tds=days.map(d=>{const es=wl.filter(x=>x.work_date==d),h=es.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0);lh+=h;const x=es.length?(es[0].start_time?t5(es[0].start_time)+(es[0].finish_time?"–"+t5(es[0].finish_time):" – ?")+"<br><b>"+(h?h.toFixed(2):"⚠ Check")+"</b>":"Note"):"";return `<td class="tc${ed?" ed":""}" ${es.length?`data-lg="${d}"`:""}>${x}</td>`}).join("");
-rows+=`<tr><td><b>Team</b> <span class="sub">(earlier records)</span></td>${tds}<td class="r"><b>${lh?lh.toFixed(2):""}</b></td></tr>`;
+rows+=`<tr><td><b>Team</b> <span class="sub">(earlier records)</span></td>${tds}<td class="r"><b>${lh?lh.toFixed(2):""}</b></td><td></td></tr>`;
 cards+=`<div class="tsc"><div class="tsh"><b>Team</b> <span class="sub">earlier records</span></div>`+days.map((d,i)=>{const es=wl.filter(x=>x.work_date==d);if(!es.length)return "";const h=hrs(es[0]);return `<div class="tsr${ed?" ed":""}" data-lg="${d}"><span>${WD[i]} ${dmy(d).slice(0,5)}</span><span>${es[0].start_time?t5(es[0].start_time)+"–"+t5(es[0].finish_time)+" · "+(h!=null?h.toFixed(2):"⚠ Check"):"Note"}</span></div>`}).join("")+"</div>"}
-if(!ppl.length&&!leg.length){rows=`<tr><td colspan="9" class="sub">No people are assigned to the selected contract(s) yet. An administrator can do this in Settings → Operatives → Contracts and hours.</td></tr>`;cards='<div class="sub">No people are assigned to the selected contract(s) yet.</div>'}
-$("#tg").innerHTML="<thead><tr><th>Person</th>"+days.map((d,i)=>`<th class="r" style="text-align:center">${WD[i]}<br><span class="sub">${dmy(d).slice(0,5)}</span></th>`).join("")+'<th class="r">Week hours</th></tr></thead><tbody>'+rows+(ppl.length>1?`<tr class="tt"><td>Total</td>${dt.map(h=>`<td class="tc">${h?h.toFixed(2):""}</td>`).join("")}<td class="r">${tot?tot.toFixed(2):""}</td></tr>`:"")+"</tbody>";
+if(!ppl.length&&!leg.length){rows=`<tr><td colspan="10" class="sub">No people are assigned to the selected contract(s) yet. An administrator can do this in Settings → Operatives → Contracts and hours.</td></tr>`;cards='<div class="sub">No people are assigned to the selected contract(s) yet.</div>'}
+$("#tg").innerHTML="<thead><tr><th>Person</th>"+days.map((d,i)=>`<th class="r" style="text-align:center">${WD[i]}<br><span class="sub">${dmy(d).slice(0,5)}</span></th>`).join("")+'<th class="r">Week hours</th><th class="r">EB hours</th></tr></thead><tbody>'+rows+(ppl.length>1?`<tr class="tt"><td>Total</td>${dt.map(h=>`<td class="tc">${h?h.toFixed(2):""}</td>`).join("")}<td class="r">${tot?tot.toFixed(2):""}</td><td class="r">${ebt?ebt.toFixed(2):""}</td></tr>`:"")+"</tbody>";
 $("#tgm").innerHTML=cards;
 document.querySelectorAll("[data-tc]").forEach(e=>e.onclick=()=>tsEdit(+e.dataset.o,e.dataset.d));
 document.querySelectorAll("[data-lg]").forEach(e=>e.onclick=()=>tedit(e.dataset.lg));
-let sh=0,stt=0,sd=0;
-$("#tps").innerHTML="<thead><tr><th>Person</th><th class=r>Days</th><th class=r>Hours</th><th class=r>Standard hours</th><th class=r>Difference</th></tr></thead><tbody>"+ppl.map(o=>{const es=wr.filter(x=>x.operative_id==o.id),h=es.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0),dd=new Set(es.filter(x=>x.start_time).map(x=>x.work_date)).size,s=days.reduce((p,d)=>p+(stdH(o.id,d)||0),0);sh+=h;stt+=s;sd+=dd;
-return `<tr><td>${esc(o.name)}</td><td class=r>${dd||""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${s?s.toFixed(2):""}</td><td class=r>${h||s?((h-s>0?"+":"")+(h-s).toFixed(2)):""}</td></tr>`}).join("")+(ppl.length>1?`<tr class="tt"><td>Total</td><td class=r>${sd||""}</td><td class=r>${sh?sh.toFixed(2):""}</td><td class=r>${stt?stt.toFixed(2):""}</td><td class=r>${sh||stt?((sh-stt>0?"+":"")+(sh-stt).toFixed(2)):""}</td></tr>`:"")+"</tbody>";
-const W={};const g=k=>W[k]=W[k]||{pd:0,h:0,m:0,lh:0,a:0,b:0,p:new Set()};
+let sh=0,se=0,stt=0,sd=0;
+$("#tps").innerHTML="<thead><tr><th>Person</th><th class=r>Days</th><th class=r>Contract hours</th><th class=r>Everything. Boxed.</th><th class=r>Total hours</th><th class=r>Standard hours</th><th class=r>Difference</th></tr></thead><tbody>"+ppl.map(o=>{const es=wr.filter(x=>x.operative_id==o.id),eb=web.filter(x=>x.operative_id==o.id),h=es.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0),e=eb.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0),dd=new Set(es.concat(eb).filter(x=>x.start_time).map(x=>x.work_date)).size,s=days.reduce((p,d)=>p+(stdH(o.id,d)||0),0),tt=h+e;sh+=h;se+=e;stt+=s;sd+=dd;
+return `<tr><td>${esc(o.name)}</td><td class=r>${dd||""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${e?e.toFixed(2):""}</td><td class=r>${tt?tt.toFixed(2):""}</td><td class=r>${s?s.toFixed(2):""}</td><td class=r>${tt||s?((tt-s>0?"+":"")+(tt-s).toFixed(2)):""}</td></tr>`}).join("")+(ppl.length>1?`<tr class="tt"><td>Total</td><td class=r>${sd||""}</td><td class=r>${sh?sh.toFixed(2):""}</td><td class=r>${se?se.toFixed(2):""}</td><td class=r>${sh+se?(sh+se).toFixed(2):""}</td><td class=r>${stt?stt.toFixed(2):""}</td><td class=r>${sh+se||stt?((sh+se-stt>0?"+":"")+(sh+se-stt).toFixed(2)):""}</td></tr>`:"")+"</tbody>";
+renderEb(ebAll,ppl);
+const W={};const g=k=>W[k]=W[k]||{pd:0,h:0,m:0,lh:0,a:0,b:0,e:0,p:new Set()};
+ebAll.forEach(r=>{g(wk(r.work_date)).e+=hrs(r)||0});
 recs.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(r.start_time)x.p.add(r.operative_id);if(h!=null){x.h+=h;x.pd++}else if(r.start_time)x.m++});
 leg.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(h!=null)x.lh+=h;else if(r.start_time)x.m++});
 jobs.forEach(j=>{if(j.date)g(wk(j.date)).a++;if(j.signed)g(wk(j.signed)).b++});
 const HL=leg.length>0;
-$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Hours</th><th class=r>Avg per person-day</th>"+(HL?"<th class=r>Team hours (earlier)</th>":"")+"<th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k],hh=x.h||x.lh;return `<tr><td>${dmy(k)}</td><td class=r>${x.p.size||""}</td><td class=r>${x.pd||""}</td><td class=r>${x.h?x.h.toFixed(2):""}</td><td class=r>${x.pd?(x.h/x.pd).toFixed(2):""}</td>${HL?`<td class=r>${x.lh?x.lh.toFixed(2):""}</td>`:""}<td class=r>${x.m||""}</td>${HJ()?`<td class=r>${x.a}</td><td class=r>${x.b}</td><td class=r>${hh?(x.b/hh).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
+$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Hours</th><th class=r>Avg per person-day</th><th class=r>Everything. Boxed. hours</th>"+(HL?"<th class=r>Team hours (earlier)</th>":"")+"<th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k],hh=x.h||x.lh;return `<tr><td>${dmy(k)}</td><td class=r>${x.p.size||""}</td><td class=r>${x.pd||""}</td><td class=r>${x.h?x.h.toFixed(2):""}</td><td class=r>${x.pd?(x.h/x.pd).toFixed(2):""}</td><td class=r>${x.e?x.e.toFixed(2):""}</td>${HL?`<td class=r>${x.lh?x.lh.toFixed(2):""}</td>`:""}<td class=r>${x.m||""}</td>${HJ()?`<td class=r>${x.a}</td><td class=r>${x.b}</td><td class=r>${hh?(x.b/hh).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
 $("#tp").onclick=()=>{TW=addD(TW,-7);renderTs()};$("#tn").onclick=()=>{TW=addD(TW,7);renderTs()};$("#tc").onclick=()=>{TW=wk(iso(new Date()));renderTs()};
 $("#tfill").onclick=async()=>{const cid=SCID();if(!cid||!can("timesheet","edit"))return;const days=[0,1,2,3,4,5,6].map(i=>addD(TW,i)),rows=[];
-tsPeople([cid]).filter(o=>o.active&&OC.some(c=>c.operative_id==o.id&&c.contract_id==cid)).forEach(o=>days.forEach(d=>{const s=(OSC[o.id]||{})[wdn(d)];if(s&&!TE.some(e=>e.operative_id==o.id&&e.contract_id==cid&&e.work_date==d))rows.push({operative_id:o.id,contract_id:cid,work_date:d,start_time:s.s,finish_time:s.f})}));
+tsPeople([cid]).filter(o=>o.active&&OC.some(c=>c.operative_id==o.id&&c.contract_id==cid)).forEach(o=>days.forEach(d=>{const s=(OSC[o.id]||{})[wdn(d)];if(s&&!ebOf(o.id,d)&&!TE.some(e=>e.activity=="contract"&&e.operative_id==o.id&&e.contract_id==cid&&e.work_date==d))rows.push({operative_id:o.id,contract_id:cid,work_date:d,start_time:s.s,finish_time:s.f})}));
 if(!rows.length){alert("Nothing to fill: everyone already has their standard days recorded for this week.");return}
-const n=new Set(rows.map(r=>r.operative_id)).size;if(!confirm("Add standard hours for "+n+" "+(n==1?"person":"people")+" ("+rows.length+" days) this week? Days that already have an entry are not changed."))return;
+const n=new Set(rows.map(r=>r.operative_id)).size;if(!confirm("Add standard hours for "+n+" "+(n==1?"person":"people")+" ("+rows.length+" days) this week? Days that already have an entry, or are marked as Everything. Boxed., are not changed."))return;
 const r=await sb.from("timesheet_entries").insert(rows);if(r.error)alert(r.error.message);loadTs()};
-function tsEdit(op,d){if(!can("timesheet","edit"))return;const cid=SCID();if(!cid){alert("Choose a single contract at the top to enter or edit times.");return}
-const o=OPL.find(x=>x.id==op)||{name:""},r=TE.find(x=>x.operative_id==op&&x.contract_id==cid&&x.work_date==d)||{},sd=(OSC[op]||{})[wdn(d)],sv=r.id?r:{start_time:sd?sd.s:"",finish_time:sd?sd.f:""};
-$("#fm3").innerHTML=`<h2 class="w">${esc(o.name)} – ${dn(d)} ${dmy(d)}</h2><input type="hidden" name="operative_id" value="${op}"><input type="hidden" name="work_date" value="${d}"><input type="hidden" name="contract_id" value="${cid}"><label>Start<input name="start_time" type="time" value="${t5(sv.start_time)}"></label><label>Finish<input name="finish_time" type="time" value="${t5(sv.finish_time)}"></label>${sd?`<div class="sub w">Standard hours: ${t5(sd.s)}–${t5(sd.f)} <button type="button" id="tstd">Use standard hours</button></div>`:'<div class="sub w">This is not a standard working day for this person.</div>'}<label class="w">Van<select name="van_id"><option value="">Automatic (this person's van that day)</option>${VANS.filter(x=>x.active||x.id==r.van_id).map(x=>`<option value="${x.id}"${x.id==r.van_id?" selected":""}>${esc(x.registration)}</option>`).join("")}</select></label><label class="w">Comments<textarea name="comments" rows="3">${esc(r.comments)}</textarea></label><div class="ft w">${r.id?'<button type="button" class="d" id="tdel">Delete</button>':""}<button type="button" id="tx">Cancel</button><button class="p">Save</button></div>`;
+let EBN=40;
+function renderEb(ebAll,ppl){const L=ebAll.slice().sort((a,b)=>b.work_date.localeCompare(a.work_date)||0),nm=id=>(OPL.find(o=>o.id==id)||{}).name||"";
+const by={};L.forEach(x=>{const b=by[x.operative_id]=by[x.operative_id]||{d:0,h:0,last:""};b.d++;b.h+=hrs(x)||0;if(!b.last||x.work_date>b.last)b.last=x.work_date});
+$("#tebs").innerHTML="<thead><tr><th>Person</th><th class=r>Days (all weeks)</th><th class=r>Hours (all weeks)</th><th>Most recent</th></tr></thead><tbody>"+(Object.keys(by).length?Object.keys(by).sort((a,b)=>nm(a).localeCompare(nm(b))).map(k=>`<tr><td>${esc(nm(k))}</td><td class=r>${by[k].d}</td><td class=r>${by[k].h.toFixed(2)}</td><td>${dmy(by[k].last)}</td></tr>`).join(""):'<tr><td colspan="4" class="sub">No Everything. Boxed. days recorded.</td></tr>')+"</tbody>";
+const dt=s=>s?new Date(s).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+$("#teb").innerHTML="<thead><tr><th>Date</th><th>Day</th><th>Person</th><th>Start</th><th>Finish</th><th class=r>Hours</th><th>Worked on</th><th>Entered by</th><th>Entered</th><th>Last changed by</th><th>Last changed</th></tr></thead><tbody>"+L.slice(0,EBN).map(x=>{const h=hrs(x),ch=x.updated_at&&x.created_at&&Math.abs(new Date(x.updated_at)-new Date(x.created_at))>2000;return `<tr><td>${dmy(x.work_date)}</td><td>${dn(x.work_date)}</td><td>${esc(nm(x.operative_id))}</td><td>${t5(x.start_time)}</td><td>${t5(x.finish_time)}</td><td class=r>${h!=null?h.toFixed(2):"⚠ Check"}</td><td style="white-space:normal">${esc(x.comments)}</td><td>${esc(x.created_by_name||"")}</td><td>${dt(x.created_at)}</td><td>${ch?esc(x.updated_by_name||""):""}</td><td>${ch?dt(x.updated_at):""}</td></tr>`}).join("")+"</tbody>";
+$("#ebmore").hidden=L.length<=EBN;$("#ebmore").onclick=()=>{EBN+=40;renderTs()};$("#tlog").hidden=!ADM();$("#tlog").onclick=showTsLog}
+async function showTsLog(){let a;try{a=(await allRows("timesheet_audit","id")).reverse().slice(0,300)}catch(e){alert(e.message||e);return}
+const nm=id=>(OPL.find(o=>o.id==id)||{}).name||"",f=r=>r?[(r.start?t5(r.start):"")+(r.finish?"–"+t5(r.finish):""),r.comments].filter(Boolean).join(" · "):"",dt=s=>new Date(s).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+$("#lgt").innerHTML="<thead><tr><th>When</th><th>By</th><th>Action</th><th>Person</th><th>Date</th><th>Worked for</th><th>Before</th><th>After</th></tr></thead><tbody>"+a.map(x=>`<tr><td>${dt(x.at)}</td><td>${esc(x.by_name||"System")}</td><td>${cap(x.action=="insert"?"added":x.action=="update"?"changed":"deleted")}</td><td>${esc(nm(x.operative_id))}</td><td>${dmy(x.work_date)}</td><td>${x.activity=="eb"?"Everything. Boxed.":esc((CTM[x.contract_id]||{}).name||"")}</td><td style="white-space:normal">${esc(f(x.old_row))}</td><td style="white-space:normal">${esc(f(x.new_row))}</td></tr>`).join("")+"</tbody>";$("#dlg19").showModal()}
+$("#lgx").onclick=()=>$("#dlg19").close();
+function tsEdit(op,d){if(!can("timesheet","edit"))return;const cid=SCID();
+const o=OPL.find(x=>x.id==op)||{name:""},sd=(OSC[op]||{})[wdn(d)],cn=cid?(CTM[cid]||{}).name:"";
+const get=k=>k=="eb"?ebOf(op,d):cid?TE.find(x=>x.activity=="contract"&&x.operative_id==op&&x.contract_id==cid&&x.work_date==d):null;
+let kind=(!cid||(!get("c")&&get("eb")))?"eb":"c";
+const draw=()=>{const eb=kind=="eb",r=get(kind)||{},sv=r.id?r:{start_time:sd?sd.s:"",finish_time:sd?sd.f:"",comments:""};
+$("#fm3").innerHTML=`<h2 class="w">${esc(o.name)} – ${dn(d)} ${dmy(d)}</h2><input type="hidden" name="operative_id" value="${op}"><input type="hidden" name="work_date" value="${d}"><input type="hidden" name="activity" value="${eb?"eb":"contract"}"><input type="hidden" name="contract_id" value="${eb?"":cid}"><input type="hidden" name="id" value="${r.id||""}"><label class="w">Working for<select id="tact">${cid?`<option value="c"${eb?"":" selected"}>${esc(cn)}</option>`:""}<option value="eb"${eb?" selected":""}>Everything. Boxed. (parent company)</option></select></label>${cid?"":'<div class="sub w">Choose a single contract at the top if you need to enter contract hours.</div>'}<label>Start<input name="start_time" type="time" value="${t5(sv.start_time)}"></label><label>Finish<input name="finish_time" type="time" value="${t5(sv.finish_time)}"></label>${sd?`<div class="sub w">Standard hours: ${t5(sd.s)}–${t5(sd.f)} <button type="button" id="tstd">Use standard hours</button></div>`:'<div class="sub w">This is not a standard working day for this person.</div>'}${eb?"":`<label class="w">Van<select name="van_id"><option value="">Automatic (this person's van that day)</option>${VANS.filter(x=>x.active||x.id==r.van_id).map(x=>`<option value="${x.id}"${x.id==r.van_id?" selected":""}>${esc(x.registration)}</option>`).join("")}</select></label>`}<label class="w">${eb?"What did they work on? (required)":"Comments"}<textarea name="comments" rows="3"${eb?" required":""}>${esc(r.comments)}</textarea></label>${eb?'<div class="sub w">Everything. Boxed. days are reported separately and every entry and change is logged with who made it.</div>':""}<div class="ft w">${r.id?'<button type="button" class="d" id="tdel">Delete</button>':""}<button type="button" id="tx">Cancel</button><button class="p">Save</button></div>`;
+$("#tact").onchange=()=>{kind=$("#tact").value;draw()};
 $("#tx").onclick=()=>$("#dlg3").close();
 if(sd)$("#tstd").onclick=()=>{$("#fm3").elements.start_time.value=t5(sd.s);$("#fm3").elements.finish_time.value=t5(sd.f)};
-if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this entry?")){const x=await sb.from("timesheet_entries").delete().eq("id",r.id);if(x.error)alert(x.error.message);$("#dlg3").close();loadTs()}};
-$("#dlg3").showModal()}
+if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this entry?")){const x=await sb.from("timesheet_entries").delete().eq("id",r.id);if(x.error)alert(x.error.message);$("#dlg3").close();loadTs()}}};
+draw();$("#dlg3").showModal()}
 function tedit(d){const cid=SCID();if(!can("timesheet","edit")||!cid)return;const r=TS.find(x=>x.work_date==d&&x.contract_id==cid)||{};
 $("#fm3").innerHTML=`<h2 class="w">${dn(d)} ${dmy(d)}</h2><input type="hidden" name="work_date" value="${d}"><input type="hidden" name="contract_id" value="${cid}"><label>Start (first report started)<input name="start_time" type="time" value="${t5(r.start_time)}"></label><label>Finish (last report emailed)<input name="finish_time" type="time" value="${t5(r.finish_time)}"></label><label class="w">Team<input name="team" value="${esc(r.team)}"></label><label class="w">Van<select name="van_id"><option value="">Automatic (my assigned van)</option>${VANS.filter(x=>x.active||x.id==r.van_id).map(x=>`<option value="${x.id}"${x.id==r.van_id?" selected":""}>${esc(x.registration)}</option>`).join("")}</select></label><label class="w">Comments<textarea name="comments" rows="3">${esc(r.comments)}</textarea></label><div class="ft w">${r.id?'<button type="button" class="d" id="tdel">Delete</button>':""}<button type="button" id="tx">Cancel</button><button class="p">Save</button></div>`;
 $("#tx").onclick=()=>$("#dlg3").close();
 if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this day?")){const x=await sb.from("timesheet_days").delete().eq("id",r.id);if(x.error)alert(x.error.message);$("#dlg3").close();loadTs()}};
 $("#dlg3").showModal()}
-$("#fm3").onsubmit=async e=>{const o={};new FormData($("#fm3")).forEach((v,k)=>o[k]=v===""?null:v);o.updated_at=new Date().toISOString();
-if(o.operative_id){o.operative_id=+o.operative_id;o.contract_id=+o.contract_id;o.van_id=o.van_id?+o.van_id:null;if(o.start_time&&o.finish_time&&o.finish_time<=o.start_time){e.preventDefault();alert("Finish must be after start.");return}
+$("#fm3").onsubmit=async e=>{const o={};new FormData($("#fm3")).forEach((v,k)=>o[k]=v===""?null:v);
+if(o.operative_id){const id=o.id;delete o.id;const eb=o.activity=="eb";o.operative_id=+o.operative_id;o.contract_id=eb?null:+o.contract_id;o.van_id=o.van_id?+o.van_id:null;
+if(o.start_time&&o.finish_time&&o.finish_time<=o.start_time){e.preventDefault();alert("Finish must be after start.");return}
+if(eb&&(!o.start_time||!o.finish_time)){e.preventDefault();alert("Enter a start and finish time for Everything. Boxed. days.");return}
+if(eb&&!(o.comments||"").trim()){e.preventDefault();alert("Please say what they worked on.");return}
 if(!o.start_time&&!o.finish_time&&!o.comments){e.preventDefault();alert("Enter a start time, or a comment.");return}
-const x=await sb.from("timesheet_entries").upsert(o,{onConflict:"operative_id,contract_id,work_date"});if(x.error)alert(x.error.message);loadTs();return}
+const x=id?await sb.from("timesheet_entries").update(o).eq("id",id):await sb.from("timesheet_entries").insert(o);if(x.error)alert(x.error.code=="23505"?"That person already has an entry for this day. Reload the page and edit it.":x.error.message);loadTs();return}
+o.updated_at=new Date().toISOString();
 const x=await sb.from("timesheet_days").upsert(o,{onConflict:"contract_id,work_date"});if(x.error)alert(x.error.message);loadTs()};
 function schSum(id){const s=OSC[id]||{},k=Object.keys(s).map(Number).sort((a,b)=>a-b);if(!k.length)return "no working days";const f=s[k[0]],same=k.every(x=>s[x].s==f.s&&s[x].f==f.f),rng=k.length>1&&k[k.length-1]-k[0]==k.length-1?WD[k[0]-1]+"–"+WD[k[k.length-1]-1]:k.map(x=>WD[x-1]).join(", ");return rng+" "+(same?t5(f.s)+"–"+t5(f.f):"(varied hours)")}
 function opSetup(id){const o=OPL.find(x=>x.id==id)||{name:""},cur=new Set(OC.filter(c=>c.operative_id==id).map(c=>c.contract_id)),s=OSC[id]||{};
@@ -1216,6 +1277,8 @@ return jobs.filter(j=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCas
 return {"Client":k.name||"","Contract":c.name||"","Serial":j.n,"Job number":j.job,"Received":j.date,"Time":(j.time||"").slice(0,5),"Client contact":j.contact||"","Address":j.address||"","Operative":j.operator||"","Van":(VM[j.van]||{}).registration||"","Rejection":j.rejection||"","Rejection date":j.rejDate||"","In progress":j.wip||"","Signed off":j.signed||"","PC submitted":j.pcSub||"","PC rejected":j.pcRej||"","PC resubmitted":j.pcRes||"","Claimed £":j.claimed==null?"":j.claimed,"Financial submitted":j.finSub||"","Financial accepted":j.finAcc||"","Payer notice":j.notice||"","Paid":j.paid||"","KPI period":j.kpi||"","Comments":j.comments||"","Stage":stage(j)}})}
 if(d=="timesheet"){const ids=scopeIds(),fx=(r,who,team)=>{const c=CTM[r.contract_id]||{},k=CL.find(x=>x.id==c.client_id)||{},h=hrs(r);return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":c.name||"","Person":who,"Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Van":(VM[r.van_id]||{}).registration||"","Comments":[team,r.comments].filter(Boolean).join(" | ")}};
 return TE.filter(x=>ids.includes(x.contract_id)).map(r=>fx(r,(OPL.find(o=>o.id==r.operative_id)||{}).name||"","")).concat(TS.filter(x=>ids.includes(x.contract_id)).map(r=>fx(r,"Team (earlier record)",r.team))).sort((a,b)=>a.Date.localeCompare(b.Date)||a.Person.localeCompare(b.Person))}
+if(d=="eb"){return TE.filter(x=>x.activity=="eb").sort((a,b)=>a.work_date.localeCompare(b.work_date)).map(r=>{const h=hrs(r);return {"Date":r.work_date,"Day":dn(r.work_date),"Person":(OPL.find(o=>o.id==r.operative_id)||{}).name||"","Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Worked on":r.comments||"","Entered by":r.created_by_name||"","Entered":r.created_at||"","Last changed by":r.updated_by_name||"","Last changed":r.updated_at||""}})}
+if(d=="tlog"){const nm=id=>(OPL.find(o=>o.id==id)||{}).name||"",f=r=>r?[(r.start?t5(r.start):"")+(r.finish?"–"+t5(r.finish):""),r.comments].filter(Boolean).join(" · "):"";return (await allRows("timesheet_audit","id")).reverse().map(x=>({"When":x.at,"By":x.by_name||"System","Action":x.action=="insert"?"Added":x.action=="update"?"Changed":"Deleted","Person":nm(x.operative_id),"Date":x.work_date,"Worked for":x.activity=="eb"?"Everything. Boxed.":((CTM[x.contract_id]||{}).name||""),"Before":f(x.old_row),"After":f(x.new_row)}))}
 if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","Unit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
 AL.forEach(l=>{const L=s.l[l.id]||{};o[l.name]=(L.new||0)+(L.good||0)+(L.used||0)});
 return Object.assign(o,{"New":s.new,"Good":s.good,"Used":s.used,"Total":s.t,"Re-order level":+i.reorder_level,"Critical level":+i.critical_level,"Usual order qty":i.order_qty==null?"":+i.order_qty,"Active Re-Order":i.reorder_active===false?"No":"Yes","Status":kst(i),"Unit cost £":i.unit_cost==null?"":+i.unit_cost,"Value £":+(Math.max(s.t,0)*(+i.unit_cost||0)).toFixed(2)})})}
@@ -1225,7 +1288,7 @@ if(d=="actflags"||d=="actsum"){if(!ACT)throw new Error("Run the review first");
 if(d=="actflags")return ACT.flags.map(f=>({"Level":f.sev==3?"High":f.sev==2?"Medium":"Low","Person":f.person,"Date":f.date,"What":f.type,"Details":f.text}));
 return ACT.rows.map(a=>({"Person":a.name,"Score":a.score,"Entries":a.n,"Warehouse out £":+a.whOut.toFixed(2),"Van used £":+a.vanOut.toFixed(2),"Added £":+a.added.toFixed(2),"Adjusted up":a.adjUp,"Adjusted down £":+a.adjDown.toFixed(2),"Deleted":a.dels,"Flags":a.flags.length}))}
 return []}
-function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"]],stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]],activity:[["actflags","Flagged activity"],["actsum","Summary by person"]]}[kind];
+function openExport(kind){const ds={jobs:[["jobs","Jobs (as currently filtered)"]],timesheet:[["timesheet","Timesheet (all weeks, selected contracts)"],["eb","Everything. Boxed. days (with who entered them)"]].concat(ADM()?[["tlog","Timesheet change log (administrators)"]]:[]),stock:[["levels","Stock levels"],["moves","Stock movement history (all)"]],suppliers:[["suppliers","Suppliers (Address Book)"]],activity:[["actflags","Flagged activity"],["actsum","Summary by person"]]}[kind];
 $("#fm14").innerHTML=`<h2 class="w">Export</h2><label class="w">What to export<select name="ds">${ds.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join("")}</select></label><label class="w">Format<select name="fmt"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label><div class="sub w">You can only export data you have permission to see.</div><div class="ft w"><button type="button" id="exx">Cancel</button><button class="p">Download</button></div>`;
 $("#exx").onclick=()=>$("#dlg14").close();$("#dlg14").showModal()}
 $("#fm14").onsubmit=async()=>{const f=new FormData($("#fm14")),d=f.get("ds"),fmt=f.get("fmt");try{dl(await exportRows(d),d+"-"+iso(new Date()),fmt)}catch(e){alert(e.message||e)}};
