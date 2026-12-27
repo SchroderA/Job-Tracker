@@ -306,7 +306,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="ow" id="awcw" style="margin-bottom:12px" hidden><table id="awct"></table></div>
 <div class="ow" style="margin-bottom:12px"><table id="awbl"></table></div>
 <h2>Failed attendances</h2><div class="ow"><table id="awfa"></table></div></div>
-<div class="cd"><h2>Jobs</h2><div class="tb"><button class="p" id="add">+ Add job</button><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button><button id="jguide" class="p">How to</button></div>
+<div class="cd"><h2>Jobs</h2><div class="tb"><button class="p" id="add">+ Add job</button><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
 <section id="sv" hidden><div class="tb"><button id="bk">← Back</button></div>
@@ -337,7 +337,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist><datalist id="ktb"></datalist></section>
 <section id="tv" hidden>
-<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tguide" class="p">How to</button><button id="tfill" hidden>Fill standard hours</button><button id="tex">⬇ Export</button></div>
+<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tfill" hidden>Fill standard hours</button><button id="tex">⬇ Export</button></div>
 <div class="grid" id="tk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Weekly timesheet</h2><div class="sub" style="margin-bottom:8px"><span id="tn2"></span> Faint dots are scheduled days with nothing recorded.</div><div class="ow tsd"><table id="tg"></table></div><div class="tsm" id="tgm"></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Hours by person this week</h2><div class="ow"><table id="tps"></table></div></div>
@@ -695,8 +695,8 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <h3 id="t1">1. The page at a glance</h3>
 <p>From top to bottom the page has:</p>
 <ul>
-<li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">How to</span> (this guide), <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span> (administrators only).</li>
-<li><b>The status boxes</b> – a quick count for the week shown.</li>
+<li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span> (administrators only).</li>
+<li><b>The status boxes</b> – a quick count for the week shown. The purple <span class="bt">How to</span> box at the end opens this guide.</li>
 <li><b>Weekly timesheet</b> – one row per person, one column per day (Monday to Sunday).</li>
 <li><b>Hours by person this week</b> – hours worked against standard hours.</li>
 <li><b>Weekly summary</b> – every week, one line each.</li>
@@ -900,7 +900,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>Rejections and cancellations</b> – each reason, how many jobs, and the value. Click a reason to see the jobs.</li>
 <li><b>Jobs</b> – the full list, with the search box and filters above it. This is where you open a job.</li>
 </ul>
-<p>The purple <span class="bt">How to</span> button next to Export opens this guide. <span class="bt">+ Add job</span> is in the Jobs box, to the left of the search box.</p>
+<p>The purple <span class="bt">How to</span> box at the end of the status boxes opens this guide. <span class="bt">+ Add job</span> is in the Jobs box, to the left of the search box.</p>
 
 <h3 id="j2">2. Choosing a client or contract</h3>
 <p>Use the <b>client / contract</b> box at the top of the page.</p>
@@ -1303,7 +1303,7 @@ const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add
 let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
 const jr=jobs.filter(j=>days.includes(j.date)).length,js=jobs.filter(j=>days.includes(j.signed)).length;
 $("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
-$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+`<div class="cd clk guide" data-gd="ts" title="How to use the Timesheet"><div class="k">?</div><div class="l">How to</div></div>`;
 const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
 let rows="",cards="";const dt=days.map(()=>0);
 ppl.forEach(o=>{let wh=0;const eh=days.reduce((p,d)=>{const e=ebOf(o.id,d);return p+((e&&hrs(e))||0)},0);const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
@@ -1434,7 +1434,7 @@ function render(){
 const live=jobs.filter(j=>stage(j)!=REJ),paidJ=jobs.filter(j=>j.paid),acc=jobs.filter(j=>j.finAcc&&!j.paid),oth=jobs.filter(j=>!j.finAcc&&!j.paid);
 const sum=a=>a.reduce((t,j)=>t+(+j.claimed||0),0);
 const pcr=jobs.filter(j=>j.pcRej).length,nrj=jobs.filter(j=>RK[j.rejection]=="rejected").length,ncx=jobs.filter(j=>RK[j.rejection]=="cancelled").length;
-$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(jobs)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(jobs)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+`<div class="cd clk guide" data-gd="jobs" title="How to use the Jobs page"><div class="k">?</div><div class="l">How to</div></div>`;
 const cnt={};jobs.forEach(j=>{const s=stage(j);cnt[s]=(cnt[s]||0)+1});const mx=Math.max(1,...Object.values(cnt));
 $("#pipe").innerHTML=ST.map(s=>`<div class="bar"><span>${s}</span><i style="width:${(cnt[s]||0)/mx*60}%"></i><span>${cnt[s]||0}</span></div>`).join("");
 const ops={};jobs.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0,x:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++;if(j.rejection)ops[o].x++});
@@ -1588,7 +1588,7 @@ $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("times
 function showImg(src,cap){$("#limg").src=src;$("#lcap").textContent=cap||"";$("#dlg16").showModal()}
 $("#lx").onclick=()=>$("#dlg16").close();$("#limg").onclick=()=>$("#dlg16").close();
 $("#dlg16").onclick=e=>{if(e.target===$("#dlg16"))$("#dlg16").close()};
-$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hx3").onclick=()=>$("#dlg20").close();$("#hp3").onclick=()=>window.print();$("#jguide").onclick=()=>$("#dlg20").showModal();$("#dlg20").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp2").onclick=()=>window.print();$("#tguide").onclick=()=>$("#dlg18").showModal();$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
+$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hx3").onclick=()=>$("#dlg20").close();$("#hp3").onclick=()=>window.print();$("#dlg20").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp2").onclick=()=>window.print();document.addEventListener("click",e=>{const g=e.target.closest("[data-gd]");if(g)$(g.dataset.gd=="jobs"?"#dlg20":"#dlg18").showModal()});$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
 $("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 function kimgUI(){const im=$("#kimg");if(!im)return;const has=!im.hidden;$("#kfile").hidden=has;$("#kimgx").hidden=!IED||!has;$("#kimgh").hidden=!has}
 let HS=null;
