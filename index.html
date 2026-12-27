@@ -106,7 +106,7 @@ tr.rr.off td{opacity:.35}
 @media print{
 body{background:#fff!important;color:#000!important}
 body>#login{display:none!important}
-main>*:not(#dlg10):not(#dlg15){display:none!important}
+main>*:not(#dlg10):not(#dlg15):not(#dlg18){display:none!important}
 main{padding:0!important}
 #dlg10{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
 #dlg10 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
@@ -163,6 +163,38 @@ main{padding:0!important}
 #dlg15 .hh button{min-height:44px;font-size:15px}
 #howto{font-size:15px}
 }
+#dlg18{max-height:92vh;overflow-y:auto;padding:0 22px 22px}
+#dlg18 .hh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;margin-bottom:6px;background:var(--hh);border-bottom:1px solid var(--bd)}
+#howto2{line-height:1.6;font-size:14.5px}
+#howto2 h1.gt{font-size:22px;margin:12px 0 6px;background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#howto2 h3{font-size:16px;color:var(--ac);margin:24px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#howto2 ol,#howto2 ul{padding-left:24px;margin:6px 0 10px}#howto2 li{margin:4px 0}
+#howto2 .bt{display:inline-block;padding:0 8px;border:1px solid var(--bd2);border-radius:6px;background:var(--cd2);font-size:.92em;white-space:nowrap}
+#howto2 .tip,#howto2 .warn,#howto2 .toc{border-radius:8px;padding:10px 14px;margin:12px 0}
+#howto2 .tip{background:rgba(77,163,255,.12);border-left:4px solid var(--ac)}
+#howto2 .warn{background:rgba(251,191,36,.12);border-left:4px solid var(--gold)}
+#howto2 .toc{background:var(--toc);border:1px solid var(--bd)}
+#howto2 .toc a{color:var(--link);text-decoration:none}#howto2 .toc a:hover{text-decoration:underline}
+@media print{
+#dlg18{display:block!important;position:static!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;overflow:visible!important}
+#dlg18 *{color:#000!important;background:transparent!important;border-color:#999!important;box-shadow:none!important}
+#dlg18 .noprint{display:none!important}
+#dlg18 h3{break-after:avoid}
+#dlg18 .pill{border:1px solid #666!important}
+}
+@media (max-width:720px){
+#kk{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#kk .cd{padding:6px 1px 5px;border-radius:8px;border-top-width:2px}
+#kk .k{font-size:14px}
+#kk .l{font-size:9px}
+#kk .lf,#kk .kf{display:none}
+#kk .ls,#kk .kc{display:inline}
+#dlg18{width:100vw!important;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border-radius:0;border-width:0;border-top:3px solid var(--ac);padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#dlg18 .hh{padding-top:calc(12px + env(safe-area-inset-top))}
+#dlg18 .hh button{min-height:44px;font-size:15px}
+#howto2{font-size:15px}
+}
+@media print{#dlg15:not([open]),#dlg18:not([open]){display:none!important}}
 #dlg6.wide{width:min(1060px,96vw)}
 .tsm{display:none}
 td.tc{text-align:center;white-space:nowrap;line-height:1.3;min-width:96px}td.tc.ed{cursor:pointer}td.tc.ed:hover{background:var(--hov)}
@@ -243,7 +275,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist><datalist id="ktb"></datalist></section>
 <section id="tv" hidden>
-<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tfill" hidden>Fill standard hours</button><button id="tex">⬇ Export</button></div>
+<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tguide" class="p">How to</button><button id="tfill" hidden>Fill standard hours</button><button id="tex">⬇ Export</button></div>
 <div class="grid" id="tk"></div>
 <div class="cd" style="margin-bottom:12px"><h2>Weekly timesheet</h2><div class="sub" style="margin-bottom:8px"><span id="tn2"></span> Faint dots are scheduled days with nothing recorded.</div><div class="ow tsd"><table id="tg"></table></div><div class="tsm" id="tgm"></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Hours by person this week</h2><div class="ow"><table id="tps"></table></div></div>
@@ -571,6 +603,169 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <dialog id="dlg5" style="width:min(920px,96vw)"><form method="dialog" id="rj5" class="f"></form></dialog>
 <dialog id="dlg4"><form method="dialog" id="fm4" class="f"></form></dialog>
 <dialog id="dlg3"><form method="dialog" id="fm3" class="f"></form></dialog>
+<dialog id="dlg18" style="width:min(900px,96vw)">
+<div class="hh noprint"><b>Timesheet – How to guide</b><span><button type="button" id="hp2">Print guide</button> <button type="button" class="p" id="hx2">Close</button></span></div>
+<div id="howto2">
+<h1 class="gt">Timesheet – step by step guide</h1>
+<p>This guide explains the Timesheet page, one job at a time. Use the contents list to jump straight to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
+<div class="tip"><b>The three things you will do most</b><ol><li><b>Start of the week:</b> choose the contract, then press <span class="bt">Fill standard hours</span> (section 5).</li><li><b>A day was different:</b> tap that person’s day and change the times (section 4).</li><li><b>Check the week:</b> read the totals and the <b>Hours by person</b> table (sections 3 and 7).</li></ol></div>
+<div class="toc noprint"><b>Contents</b>
+<ol>
+<li><a href="#" data-to="t1">The page at a glance</a></li>
+<li><a href="#" data-to="t2">Choosing a client or contract</a></li>
+<li><a href="#" data-to="t3">Reading the weekly timesheet</a></li>
+<li><a href="#" data-to="t4">Entering or changing a day</a></li>
+<li><a href="#" data-to="t5">Fill standard hours</a></li>
+<li><a href="#" data-to="t6">Moving between weeks</a></li>
+<li><a href="#" data-to="t7">Hours by person and the weekly summary</a></li>
+<li><a href="#" data-to="t8">Team (earlier records)</a></li>
+<li><a href="#" data-to="t9">Setting up people, contracts and standard hours (administrators)</a></li>
+<li><a href="#" data-to="t10">Vans</a></li>
+<li><a href="#" data-to="t11">Exporting to Excel or CSV</a></li>
+<li><a href="#" data-to="t12">Using the Timesheet on an iPhone</a></li>
+<li><a href="#" data-to="t13">Who can do what</a></li>
+<li><a href="#" data-to="t14">Troubleshooting and common questions</a></li>
+</ol></div>
+
+<h3 id="t1">1. The page at a glance</h3>
+<p>From top to bottom the page has:</p>
+<ul>
+<li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">How to</span> (this guide), <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span>.</li>
+<li><b>The status boxes</b> – a quick count for the week shown.</li>
+<li><b>Weekly timesheet</b> – one row per person, one column per day (Monday to Sunday).</li>
+<li><b>Hours by person this week</b> – hours worked against standard hours.</li>
+<li><b>Weekly summary</b> – every week, one line each.</li>
+</ul>
+<p>The week always runs Monday to Sunday.</p>
+
+<h3 id="t2">2. Choosing a client or contract</h3>
+<p>Use the <b>client / contract</b> box at the very top of the page (the same one used on Jobs and Overview).</p>
+<ul>
+<li><b>One contract chosen</b> – you see the people assigned to that contract and you can enter or change times.</li>
+<li><b>A whole client, or All clients and contracts</b> – you see everyone on those contracts, with times combined across them. This is for checking and reporting only. To enter or change times, choose a single contract.</li>
+</ul>
+<div class="tip">People are kept separate by contract. A person only appears on the contracts an administrator has ticked for them (section 9). If you can only access certain clients or contracts, you only see those.</div>
+
+<h3 id="t3">3. Reading the weekly timesheet</h3>
+<ol>
+<li>Each <b>row</b> is a person. The last column, <b>Week hours</b>, is their total for the week.</li>
+<li>Each <b>day</b> shows the start and finish time with the hours worked underneath, for example 07:00–17:00 and 10.00.</li>
+<li>A faint <b>dot</b> (·) means that day is a standard working day for that person but nothing has been recorded yet. A blank cell means a day off with nothing recorded.</li>
+<li><b>⚠ Check</b> means a start and finish were entered but the finish is not later than the start, so the hours cannot be worked out. Open the day and correct it.</li>
+<li><b>Note</b> means the day has a comment but no times.</li>
+<li>The <b>Total</b> row (shown when there is more than one person) adds up each day and the week.</li>
+</ol>
+<p>The status boxes show, for the week: <b>Days worked</b>, <b>People working</b>, <b>Hours recorded</b> and <b>Avg hours per person-day</b>. If there are earlier team records in the week, a <b>Team hours (earlier records)</b> box appears. If you can see Jobs, <b>Jobs received</b> and <b>Jobs signed off</b> for the week appear too.</p>
+<div class="tip">Hours are simply finish minus start. No break is taken off, and a shift cannot run past midnight.</div>
+
+<h3 id="t4">4. Entering or changing a day</h3>
+<ol>
+<li>Choose a <b>single contract</b> at the top (section 2).</li>
+<li>Go to the right week, then tap the person’s box for the day.</li>
+<li>A window opens with the person’s name and date. If it is a new entry, <b>Start</b> and <b>Finish</b> are already filled with that person’s standard hours.</li>
+<li>Change <b>Start</b> and <b>Finish</b> if needed. <span class="bt">Use standard hours</span> puts the standard times back.</li>
+<li>Leave <b>Van</b> on Automatic unless the person used a different van that day (section 10).</li>
+<li>Add any <b>Comments</b>, such as a late start or the reason for a short day.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<ul>
+<li>The finish time must be later than the start. If not, you are told and nothing is saved.</li>
+<li>You must enter a start time or a comment.</li>
+<li>To remove an entry, open the day and press <span class="bt">Delete</span> (shown only for days that already have an entry).</li>
+<li>There is one entry per person, per contract, per day. Opening the same day again edits that entry.</li>
+</ul>
+<div class="warn">If someone did not work on a standard day, do not leave the dot: either leave it empty (nothing recorded) or add a comment such as “Annual leave”.</div>
+
+<h3 id="t5">5. Fill standard hours</h3>
+<p>This adds each person’s standard hours for the whole week in one go, so you only change the days that were different.</p>
+<ol>
+<li>Choose a single contract and go to the week you want.</li>
+<li>Press <span class="bt">Fill standard hours</span>. You are told how many people and days will be added.</li>
+<li>Press OK to confirm.</li>
+</ol>
+<ul>
+<li>Only active people assigned to this contract are included.</li>
+<li>Only their standard working days are added (for example Monday to Friday).</li>
+<li>Days that already have an entry are never changed.</li>
+<li>If everyone already has their days, you are told there is nothing to fill.</li>
+</ul>
+<div class="tip">Fill the week at the end of the week, after you know there were no changes, or at the start and then correct the exceptions. Either way, check the week before it is used.</div>
+
+<h3 id="t6">6. Moving between weeks</h3>
+<ul>
+<li><span class="bt">← Previous week</span> and <span class="bt">Next week →</span> move one week at a time.</li>
+<li><span class="bt">This week</span> jumps back to the current week.</li>
+</ul>
+
+<h3 id="t7">7. Hours by person and the weekly summary</h3>
+<p><b>Hours by person this week</b> shows, for the week on screen:</p>
+<ul>
+<li><b>Days</b> – days with a start time.</li>
+<li><b>Hours</b> – hours recorded.</li>
+<li><b>Standard hours</b> – what the person’s standard working days add up to for the week.</li>
+<li><b>Difference</b> – hours minus standard hours. A plus is extra time; a minus is less than standard (this includes days not yet entered).</li>
+</ul>
+<p><b>Weekly summary</b> lists every week with people, person-days, hours, average hours per person-day and days missing a finish time (days with a start but no usable finish). If you can see Jobs it also shows jobs received, jobs signed off and <b>Jobs per hour</b> (signed off divided by hours).</p>
+
+<h3 id="t8">8. Team (earlier records)</h3>
+<p>Before the timesheet recorded individual people, one start and finish was kept for the whole team each day. Those records are still there. They appear as a <b>Team (earlier records)</b> row. Tap one to edit it (single contract only). They are counted separately from the people’s hours so that nothing is counted twice.</p>
+
+<h3 id="t9">9. Setting up people, contracts and standard hours (administrators)</h3>
+<p>Go to <b>Settings</b> and find the <b>Operatives</b> box.</p>
+<h4>Add a person</h4>
+<ol><li>Type their name in the box under the Operatives table and add them. They start with the standard hours <b>Monday to Friday, 07:00–17:00</b>.</li><li>They will not appear on any timesheet until you give them a contract (below).</li></ol>
+<h4>Choose their contracts and hours</h4>
+<ol>
+<li>In the <b>Contracts and hours</b> column press <span class="bt">Edit</span> for that person.</li>
+<li>Tick each contract they work on. A person can work on more than one.</li>
+<li>Under <b>Standard working hours</b>, tick the days they normally work and set the start and finish for each. Untick a day for a day off. Each day can have different times.</li>
+<li>Press <span class="bt">Save</span>.</li>
+</ol>
+<ul>
+<li>Changing standard hours does not change days already entered. It affects new entries, <span class="bt">Fill standard hours</span> and the standard hours column.</li>
+<li>Removing a contract from someone does not delete their past entries. They stay on the timesheet.</li>
+<li>Tick <b>Active</b> off for someone who has left. They disappear from the grid unless they have recorded time on the contracts you are viewing.</li>
+<li>Use <b>Linked user</b> to connect the person to their login, so their assigned van follows them (section 10).</li>
+</ul>
+
+<h3 id="t10">10. Vans</h3>
+<p>When an entry is saved, the van is filled in automatically from the person’s <b>linked user</b> and the van assigned to that user on that date (Settings → Users, Van column). If the person has no linked login or no van, it is left blank. You can pick a van by hand in the day window; that choice is kept.</p>
+
+<h3 id="t11">11. Exporting to Excel or CSV</h3>
+<ol>
+<li>Choose the client or contract you want (a whole client or All is fine).</li>
+<li>Press <span class="bt">⬇ Export</span>, choose Excel or CSV, then <span class="bt">Download</span>.</li>
+</ol>
+<p>The file has one row per person per day: Date, Day, Client, Contract, Person, Start, Finish, Hours, Van and Comments. It covers all weeks, not just the one on screen. Earlier team records are included with the person shown as “Team (earlier record)”. You only export what you are allowed to see.</p>
+
+<h3 id="t12">12. Using the Timesheet on an iPhone</h3>
+<ul>
+<li>Each person is a <b>card</b> with their name and week hours at the top, and a line per day below.</li>
+<li>Saturday and Sunday only show if they are standard working days for that person or have something recorded.</li>
+<li>Tap a day line to enter or change it. The same window opens as on a computer.</li>
+<li>The week bar, status boxes and totals work the same way.</li>
+</ul>
+
+<h3 id="t13">13. Who can do what</h3>
+<ul>
+<li><b>Timesheet – view:</b> can see the timesheet, the totals and export. Cannot change anything.</li>
+<li><b>Timesheet – edit:</b> can enter, change and delete times for anyone assigned to the contract, and use <span class="bt">Fill standard hours</span>.</li>
+<li><b>Administrators:</b> everything above, plus choosing people’s contracts, standard hours, linked users and active status in Settings.</li>
+<li>Anyone limited to certain clients or contracts only sees and edits those.</li>
+</ul>
+
+<h3 id="t14">14. Troubleshooting and common questions</h3>
+<ul>
+<li><b>A person is missing from the grid.</b> They are not assigned to the contract you chose, or they are inactive. Ask an administrator to check section 9.</li>
+<li><b>Tapping a day does nothing, or says to choose a single contract.</b> You have a client or All chosen. Pick one contract at the top. If it still does nothing, your account may be view-only.</li>
+<li><b>There is no Fill standard hours button.</b> It only shows when you can edit and a single contract is chosen.</li>
+<li><b>The day shows ⚠ Check.</b> The finish is not later than the start. Open the day and correct it.</li>
+<li><b>The standard hours are wrong for one person.</b> An administrator can change them in Settings → Operatives → Edit.</li>
+<li><b>I saved a day by mistake.</b> Open it and press Delete, or correct the times.</li>
+<li><b>Why is the van blank?</b> The person has no linked login or no van on that date. Choose the van by hand if needed.</li>
+</ul>
+<p class="sub">End of guide.</p>
+</div></dialog>
 <dialog id="dlg17" style="width:min(560px,96vw)"><form method="dialog" id="fm17" class="f"></form></dialog>
 <dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
 <dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
@@ -1039,7 +1234,7 @@ $("#jex").onclick=()=>openExport("jobs");$("#tex").onclick=()=>openExport("times
 function showImg(src,cap){$("#limg").src=src;$("#lcap").textContent=cap||"";$("#dlg16").showModal()}
 $("#lx").onclick=()=>$("#dlg16").close();$("#limg").onclick=()=>$("#dlg16").close();
 $("#dlg16").onclick=e=>{if(e.target===$("#dlg16"))$("#dlg16").close()};
-$("#hx").onclick=()=>$("#dlg15").close();$("#hp").onclick=()=>window.print();
+$("#hx").onclick=()=>$("#dlg15").close();$("#hx2").onclick=()=>$("#dlg18").close();$("#hp2").onclick=()=>window.print();$("#tguide").onclick=()=>$("#dlg18").showModal();$("#dlg18").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};$("#hp").onclick=()=>window.print();
 $("#dlg15").onclick=e=>{const a=e.target.closest("[data-to]");if(a){e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}};
 function kimgUI(){const im=$("#kimg");if(!im)return;const has=!im.hidden;$("#kfile").hidden=has;$("#kimgx").hidden=!IED||!has;$("#kimgh").hidden=!has}
 let HS=null;
