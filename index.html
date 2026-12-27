@@ -164,6 +164,20 @@ main{padding:0!important}
 #howto{font-size:15px}
 }
 #dlg6.wide{width:min(1060px,96vw)}
+.tsm{display:none}
+td.tc{text-align:center;white-space:nowrap;line-height:1.3;min-width:96px}td.tc.ed{cursor:pointer}td.tc.ed:hover{background:var(--hov)}
+tr.tt td{font-weight:700}
+#fm17 label.ck{display:flex;flex-direction:row;align-items:center;gap:8px;margin:4px 0}
+#fm17 input[type=checkbox]{width:auto;min-height:0}
+#fm17 .wr{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+@media (max-width:720px){
+.tsd{display:none}.tsm{display:block}
+.tsc{border:1px solid var(--bd);border-radius:12px;background:var(--inset);margin-bottom:10px;overflow:hidden}
+.tsh{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--hair);font-size:15px}
+.tsr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;min-height:46px;border-bottom:1px solid var(--hair);font-size:14px}
+.tsr:last-child{border-bottom:0}.tsr.ed{cursor:pointer}
+#fm17 .wr{grid-template-columns:70px 1fr 1fr}
+}
 @media (max-width:720px){
 #kmht,#kmht tbody{display:block}
 #kmht thead{display:none}
@@ -229,9 +243,10 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div class="cd"><h2>Stock used by contract (last 90 days)</h2><div class="ow"><table id="ku"></table></div></div><div class="cd"><h2>Most used items (last 90 days)</h2><div class="ow"><table id="kmu"></table></div></div></div>
 <datalist id="kcat"></datalist><datalist id="ksup"></datalist><datalist id="ktb"></datalist></section>
 <section id="tv" hidden>
-<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tex">⬇ Export</button></div>
+<div class="tb"><button id="tp">← Previous week</button><b id="tw" style="align-self:center;min-width:170px;text-align:center"></b><button id="tn">Next week →</button><button id="tc">This week</button><button id="tfill" hidden>Fill standard hours</button><button id="tex">⬇ Export</button></div>
 <div class="grid" id="tk"></div>
-<div class="cd" style="margin-bottom:12px"><h2>Daily timesheet</h2><div class="sub" style="margin-bottom:8px">Start = first report started. Finish = last report emailed. <span id="tn2">Click a day to enter or edit times.</span></div><div class="ow"><table id="td"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Weekly timesheet</h2><div class="sub" style="margin-bottom:8px"><span id="tn2"></span> Faint dots are scheduled days with nothing recorded.</div><div class="ow tsd"><table id="tg"></table></div><div class="tsm" id="tgm"></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Hours by person this week</h2><div class="ow"><table id="tps"></table></div></div>
 <div class="cd"><h2>Weekly summary</h2><div class="ow"><table id="tws"></table></div></div></section>
 <dialog id="dlg9"><form method="dialog" id="fm9" class="f"></form></dialog>
 <dialog id="dlg10" style="width:min(920px,96vw)"><div id="ro"></div></dialog>
@@ -556,6 +571,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <dialog id="dlg5" style="width:min(920px,96vw)"><form method="dialog" id="rj5" class="f"></form></dialog>
 <dialog id="dlg4"><form method="dialog" id="fm4" class="f"></form></dialog>
 <dialog id="dlg3"><form method="dialog" id="fm3" class="f"></form></dialog>
+<dialog id="dlg17" style="width:min(560px,96vw)"><form method="dialog" id="fm17" class="f"></form></dialog>
 <dialog id="dlg2"><form method="dialog" id="fm2" class="f"></form></dialog>
 <dialog id="dlg"><form method="dialog" id="fm" class="f"></form></dialog>
 </main>
@@ -774,45 +790,99 @@ if(!o.name){alert("Contract name is required");return}
 const r=cc<0?await sb.from("contracts").insert(o):await sb.from("contracts").update(o).eq("id",CT[cc].id);if(r.error)alert(r.error.message);renderCt()};
 $("#cta").onclick=()=>cedit(-1);
 $("#cla").onsubmit=async e=>{e.preventDefault();const r=await sb.from("clients").insert({name:$("#cln").value.trim()});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
-let TS=[],TW=null;
+
 const addD=(d,n)=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()+n);return iso(x)};
 const tm=s=>{const p=s.split(":");return +p[0]*60+ +p[1]};
 const hrs=r=>{if(!r||!r.start_time||!r.finish_time)return null;const d=tm(r.finish_time)-tm(r.start_time);return d>0?d/60:null};
 const DN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const dn=d=>DN[(new Date(d+"T00:00:00").getDay()+6)%7];
 const t5=s=>s?s.slice(0,5):"";
-async function loadTs(){const r=await sb.from("timesheet_days").select("*").order("work_date");if(r.error){alert(r.error.message);return}TS=r.data||[];if(!TW)TW=wk(iso(new Date()));renderTs()}
+let TS=[],TE=[],OC=[],OSC={},TW=null;
+const wdn=d=>((new Date(d+"T00:00:00").getDay()+6)%7)+1;
+const WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+async function allRows(tb,...ord){let out=[],from=0;for(;;){let q=sb.from(tb).select("*");ord.forEach(o=>q=q.order(o));const r=await q.range(from,from+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)break;from+=1000}return out}
+async function loadSched(){const [oc,os]=await Promise.all([allRows("operative_contracts","operative_id","contract_id"),allRows("operative_schedule","operative_id","weekday")]);OC=oc;OSC={};os.forEach(x=>{(OSC[x.operative_id]=OSC[x.operative_id]||{})[x.weekday]={s:x.start_time,f:x.finish_time}})}
+async function loadTs(){try{const [a,b]=await Promise.all([sb.from("timesheet_days").select("*").order("work_date"),allRows("timesheet_entries","work_date","id"),loadSched()]);if(a.error)throw a.error;TS=a.data||[];TE=b}catch(e){alert(e.message||e);return}if(!TW)TW=wk(iso(new Date()));renderTs()}
+function tsPeople(ids){const set=new Set();OC.filter(x=>ids.includes(x.contract_id)).forEach(x=>set.add(x.operative_id));TE.filter(x=>ids.includes(x.contract_id)).forEach(x=>set.add(x.operative_id));return OPL.filter(o=>set.has(o.id)&&(o.active||TE.some(e=>e.operative_id==o.id&&ids.includes(e.contract_id)))).sort((x,y)=>x.name.localeCompare(y.name))}
+const stdH=(op,d)=>{const s=(OSC[op]||{})[wdn(d)];return s?hrs({start_time:s.s,finish_time:s.f}):null};
+function cellTxt(op,d,recs){const es=recs.filter(x=>x.operative_id==op&&x.work_date==d);if(!es.length)return (OSC[op]||{})[wdn(d)]?'<span class="sub">·</span>':"";
+const st=es.map(x=>x.start_time).filter(Boolean).sort()[0],fi=es.map(x=>x.finish_time).filter(Boolean).sort().pop(),hv=es.map(hrs).filter(x=>x!=null),h=hv.length?hv.reduce((p,q)=>p+q,0):null;
+if(!st)return "Note";return t5(st)+(fi?"–"+t5(fi):" – ?")+"<br><b>"+(h!=null?h.toFixed(2):"⚠ Check")+"</b>"}
+const opH=(op,d,recs)=>recs.filter(x=>x.operative_id==op&&x.work_date==d).map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0);
 function renderTs(){
-const ids=scopeIds(),one=ids.length==1,recs=TS.filter(x=>ids.includes(x.contract_id));
+const ids=scopeIds(),one=ids.length==1,ed=can("timesheet","edit")&&one;
+const recs=TE.filter(x=>ids.includes(x.contract_id)),leg=TS.filter(x=>ids.includes(x.contract_id));
 const days=[0,1,2,3,4,5,6].map(i=>addD(TW,i));
 $("#tw").textContent=dmy(days[0])+" – "+dmy(days[6]);
-let tot=0,nh=0,nw=0,jr=0,js=0;
-const rows=days.map(d=>{const rs=recs.filter(x=>x.work_date==d),hv=rs.map(hrs).filter(x=>x!=null),h=hv.length?hv.reduce((p,q)=>p+q,0):null;
-const st=rs.map(x=>x.start_time).filter(Boolean).sort()[0],fi=rs.map(x=>x.finish_time).filter(Boolean).sort().pop();
-const a=jobs.filter(j=>j.date==d).length,b=jobs.filter(j=>j.signed==d).length;
-if(st)nw++;if(h!=null){tot+=h;nh++}jr+=a;js+=b;
-const hc=h!=null?h.toFixed(2):(rs.some(x=>x.start_time&&x.finish_time)?"⚠ Check":"");
-return `<tr class="tl" data-d="${d}"><td>${dn(d)}</td><td>${dmy(d)}</td><td>${t5(st)}</td><td>${t5(fi)}</td><td class=r>${hc}</td><td>${esc(rs.map(x=>x.team).filter(Boolean).join("; "))}</td><td>${esc([...new Set(rs.map(x=>(VM[x.van_id]||{}).registration).filter(Boolean))].join(", "))}</td><td style="white-space:normal">${esc(rs.map(x=>x.comments).filter(Boolean).join("; "))}</td>${HJ()?`<td class=r>${a||""}</td><td class=r>${b||""}</td>`:""}</tr>`}).join("");
-$("#tn2").textContent=one?"Click a day to enter or edit times for this contract.":"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
-$("#td").innerHTML="<thead><tr><th>Day</th><th>Date</th><th>Start</th><th>Finish</th><th class=r>Hours</th><th>Team</th><th>Van</th><th>Comments</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th>":"")+"</tr></thead><tbody>"+rows+"</tbody>";
-$("#tk").innerHTML=[[nw,"Days worked"],[tot.toFixed(2),"Hours recorded"],[nh?(tot/nh).toFixed(2):"–","Average hours per day"]].concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
-document.querySelectorAll("tr.tl").forEach(r=>r.onclick=()=>tedit(r.dataset.d));
-const W={};const g=k=>W[k]=W[k]||{w:new Set(),hd:new Set(),h:0,m:new Set(),a:0,b:0};
-recs.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(r.start_time)x.w.add(r.work_date);if(h!=null){x.h+=h;x.hd.add(r.work_date)}else if(r.start_time)x.m.add(r.work_date)});
+$("#tfill").hidden=!ed;
+const ppl=tsPeople(ids),wr=recs.filter(x=>days.includes(x.work_date)),wl=leg.filter(x=>days.includes(x.work_date));
+const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add(x.work_date));
+let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
+const jr=jobs.filter(j=>days.includes(j.date)).length,js=jobs.filter(j=>days.includes(j.signed)).length;
+$("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
+$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
+let rows="",cards="";const dt=days.map(()=>0);
+ppl.forEach(o=>{let wh=0;const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
+rows+=`<tr><td><b>${esc(o.name)}</b>${o.active?"":' <span class="sub">(inactive)</span>'}</td>${tds}<td class="r"><b>${wh?wh.toFixed(2):""}</b></td></tr>`;
+cards+=`<div class="tsc"><div class="tsh"><b>${esc(o.name)}</b><span>${wh?wh.toFixed(2)+" h":""}</span></div>`+days.map((d,i)=>{const x=cellTxt(o.id,d,recs);if(i>4&&!x)return "";return `<div class="tsr${ed?" ed":""}" data-tc="1" ${att(o.id,d)}><span>${WD[i]} ${dmy(d).slice(0,5)}</span><span style="text-align:right">${x.replace("<br>"," · ")}</span></div>`}).join("")+"</div>"});
+if(leg.length){let lh=0;const tds=days.map(d=>{const es=wl.filter(x=>x.work_date==d),h=es.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0);lh+=h;const x=es.length?(es[0].start_time?t5(es[0].start_time)+(es[0].finish_time?"–"+t5(es[0].finish_time):" – ?")+"<br><b>"+(h?h.toFixed(2):"⚠ Check")+"</b>":"Note"):"";return `<td class="tc${ed?" ed":""}" ${es.length?`data-lg="${d}"`:""}>${x}</td>`}).join("");
+rows+=`<tr><td><b>Team</b> <span class="sub">(earlier records)</span></td>${tds}<td class="r"><b>${lh?lh.toFixed(2):""}</b></td></tr>`;
+cards+=`<div class="tsc"><div class="tsh"><b>Team</b> <span class="sub">earlier records</span></div>`+days.map((d,i)=>{const es=wl.filter(x=>x.work_date==d);if(!es.length)return "";const h=hrs(es[0]);return `<div class="tsr${ed?" ed":""}" data-lg="${d}"><span>${WD[i]} ${dmy(d).slice(0,5)}</span><span>${es[0].start_time?t5(es[0].start_time)+"–"+t5(es[0].finish_time)+" · "+(h!=null?h.toFixed(2):"⚠ Check"):"Note"}</span></div>`}).join("")+"</div>"}
+if(!ppl.length&&!leg.length){rows=`<tr><td colspan="9" class="sub">No people are assigned to the selected contract(s) yet. An administrator can do this in Settings → Operatives → Contracts and hours.</td></tr>`;cards='<div class="sub">No people are assigned to the selected contract(s) yet.</div>'}
+$("#tg").innerHTML="<thead><tr><th>Person</th>"+days.map((d,i)=>`<th class="r" style="text-align:center">${WD[i]}<br><span class="sub">${dmy(d).slice(0,5)}</span></th>`).join("")+'<th class="r">Week hours</th></tr></thead><tbody>'+rows+(ppl.length>1?`<tr class="tt"><td>Total</td>${dt.map(h=>`<td class="tc">${h?h.toFixed(2):""}</td>`).join("")}<td class="r">${tot?tot.toFixed(2):""}</td></tr>`:"")+"</tbody>";
+$("#tgm").innerHTML=cards;
+document.querySelectorAll("[data-tc]").forEach(e=>e.onclick=()=>tsEdit(+e.dataset.o,e.dataset.d));
+document.querySelectorAll("[data-lg]").forEach(e=>e.onclick=()=>tedit(e.dataset.lg));
+let sh=0,stt=0,sd=0;
+$("#tps").innerHTML="<thead><tr><th>Person</th><th class=r>Days</th><th class=r>Hours</th><th class=r>Standard hours</th><th class=r>Difference</th></tr></thead><tbody>"+ppl.map(o=>{const es=wr.filter(x=>x.operative_id==o.id),h=es.map(hrs).filter(x=>x!=null).reduce((p,q)=>p+q,0),dd=new Set(es.filter(x=>x.start_time).map(x=>x.work_date)).size,s=days.reduce((p,d)=>p+(stdH(o.id,d)||0),0);sh+=h;stt+=s;sd+=dd;
+return `<tr><td>${esc(o.name)}</td><td class=r>${dd||""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${s?s.toFixed(2):""}</td><td class=r>${h||s?((h-s>0?"+":"")+(h-s).toFixed(2)):""}</td></tr>`}).join("")+(ppl.length>1?`<tr class="tt"><td>Total</td><td class=r>${sd||""}</td><td class=r>${sh?sh.toFixed(2):""}</td><td class=r>${stt?stt.toFixed(2):""}</td><td class=r>${sh||stt?((sh-stt>0?"+":"")+(sh-stt).toFixed(2)):""}</td></tr>`:"")+"</tbody>";
+const W={};const g=k=>W[k]=W[k]||{pd:0,h:0,m:0,lh:0,a:0,b:0,p:new Set()};
+recs.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(r.start_time)x.p.add(r.operative_id);if(h!=null){x.h+=h;x.pd++}else if(r.start_time)x.m++});
+leg.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(h!=null)x.lh+=h;else if(r.start_time)x.m++});
 jobs.forEach(j=>{if(j.date)g(wk(j.date)).a++;if(j.signed)g(wk(j.signed)).b++});
-$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Days worked</th><th class=r>Hours</th><th class=r>Avg per day</th><th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k];return `<tr><td>${dmy(k)}</td><td class=r>${x.w.size}</td><td class=r>${x.h.toFixed(2)}</td><td class=r>${x.hd.size?(x.h/x.hd.size).toFixed(2):""}</td><td class=r>${x.m.size||""}</td>${HJ()?`<td class=r>${x.a}</td><td class=r>${x.b}</td><td class=r>${x.h?(x.b/x.h).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
+const HL=leg.length>0;
+$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Hours</th><th class=r>Avg per person-day</th>"+(HL?"<th class=r>Team hours (earlier)</th>":"")+"<th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k],hh=x.h||x.lh;return `<tr><td>${dmy(k)}</td><td class=r>${x.p.size||""}</td><td class=r>${x.pd||""}</td><td class=r>${x.h?x.h.toFixed(2):""}</td><td class=r>${x.pd?(x.h/x.pd).toFixed(2):""}</td>${HL?`<td class=r>${x.lh?x.lh.toFixed(2):""}</td>`:""}<td class=r>${x.m||""}</td>${HJ()?`<td class=r>${x.a}</td><td class=r>${x.b}</td><td class=r>${hh?(x.b/hh).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
 $("#tp").onclick=()=>{TW=addD(TW,-7);renderTs()};$("#tn").onclick=()=>{TW=addD(TW,7);renderTs()};$("#tc").onclick=()=>{TW=wk(iso(new Date()));renderTs()};
+$("#tfill").onclick=async()=>{const cid=SCID();if(!cid||!can("timesheet","edit"))return;const days=[0,1,2,3,4,5,6].map(i=>addD(TW,i)),rows=[];
+tsPeople([cid]).filter(o=>o.active&&OC.some(c=>c.operative_id==o.id&&c.contract_id==cid)).forEach(o=>days.forEach(d=>{const s=(OSC[o.id]||{})[wdn(d)];if(s&&!TE.some(e=>e.operative_id==o.id&&e.contract_id==cid&&e.work_date==d))rows.push({operative_id:o.id,contract_id:cid,work_date:d,start_time:s.s,finish_time:s.f})}));
+if(!rows.length){alert("Nothing to fill: everyone already has their standard days recorded for this week.");return}
+const n=new Set(rows.map(r=>r.operative_id)).size;if(!confirm("Add standard hours for "+n+" "+(n==1?"person":"people")+" ("+rows.length+" days) this week? Days that already have an entry are not changed."))return;
+const r=await sb.from("timesheet_entries").insert(rows);if(r.error)alert(r.error.message);loadTs()};
+function tsEdit(op,d){if(!can("timesheet","edit"))return;const cid=SCID();if(!cid){alert("Choose a single contract at the top to enter or edit times.");return}
+const o=OPL.find(x=>x.id==op)||{name:""},r=TE.find(x=>x.operative_id==op&&x.contract_id==cid&&x.work_date==d)||{},sd=(OSC[op]||{})[wdn(d)],sv=r.id?r:{start_time:sd?sd.s:"",finish_time:sd?sd.f:""};
+$("#fm3").innerHTML=`<h2 class="w">${esc(o.name)} – ${dn(d)} ${dmy(d)}</h2><input type="hidden" name="operative_id" value="${op}"><input type="hidden" name="work_date" value="${d}"><input type="hidden" name="contract_id" value="${cid}"><label>Start<input name="start_time" type="time" value="${t5(sv.start_time)}"></label><label>Finish<input name="finish_time" type="time" value="${t5(sv.finish_time)}"></label>${sd?`<div class="sub w">Standard hours: ${t5(sd.s)}–${t5(sd.f)} <button type="button" id="tstd">Use standard hours</button></div>`:'<div class="sub w">This is not a standard working day for this person.</div>'}<label class="w">Van<select name="van_id"><option value="">Automatic (this person's van that day)</option>${VANS.filter(x=>x.active||x.id==r.van_id).map(x=>`<option value="${x.id}"${x.id==r.van_id?" selected":""}>${esc(x.registration)}</option>`).join("")}</select></label><label class="w">Comments<textarea name="comments" rows="3">${esc(r.comments)}</textarea></label><div class="ft w">${r.id?'<button type="button" class="d" id="tdel">Delete</button>':""}<button type="button" id="tx">Cancel</button><button class="p">Save</button></div>`;
+$("#tx").onclick=()=>$("#dlg3").close();
+if(sd)$("#tstd").onclick=()=>{$("#fm3").elements.start_time.value=t5(sd.s);$("#fm3").elements.finish_time.value=t5(sd.f)};
+if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this entry?")){const x=await sb.from("timesheet_entries").delete().eq("id",r.id);if(x.error)alert(x.error.message);$("#dlg3").close();loadTs()}};
+$("#dlg3").showModal()}
 function tedit(d){const cid=SCID();if(!can("timesheet","edit")||!cid)return;const r=TS.find(x=>x.work_date==d&&x.contract_id==cid)||{};
 $("#fm3").innerHTML=`<h2 class="w">${dn(d)} ${dmy(d)}</h2><input type="hidden" name="work_date" value="${d}"><input type="hidden" name="contract_id" value="${cid}"><label>Start (first report started)<input name="start_time" type="time" value="${t5(r.start_time)}"></label><label>Finish (last report emailed)<input name="finish_time" type="time" value="${t5(r.finish_time)}"></label><label class="w">Team<input name="team" value="${esc(r.team)}"></label><label class="w">Van<select name="van_id"><option value="">Automatic (my assigned van)</option>${VANS.filter(x=>x.active||x.id==r.van_id).map(x=>`<option value="${x.id}"${x.id==r.van_id?" selected":""}>${esc(x.registration)}</option>`).join("")}</select></label><label class="w">Comments<textarea name="comments" rows="3">${esc(r.comments)}</textarea></label><div class="ft w">${r.id?'<button type="button" class="d" id="tdel">Delete</button>':""}<button type="button" id="tx">Cancel</button><button class="p">Save</button></div>`;
 $("#tx").onclick=()=>$("#dlg3").close();
 if(r.id)$("#tdel").onclick=async()=>{if(confirm("Delete this day?")){const x=await sb.from("timesheet_days").delete().eq("id",r.id);if(x.error)alert(x.error.message);$("#dlg3").close();loadTs()}};
 $("#dlg3").showModal()}
-$("#fm3").onsubmit=async()=>{const o={};new FormData($("#fm3")).forEach((v,k)=>o[k]=v===""?null:v);o.updated_at=new Date().toISOString();
+$("#fm3").onsubmit=async e=>{const o={};new FormData($("#fm3")).forEach((v,k)=>o[k]=v===""?null:v);o.updated_at=new Date().toISOString();
+if(o.operative_id){o.operative_id=+o.operative_id;o.contract_id=+o.contract_id;o.van_id=o.van_id?+o.van_id:null;if(o.start_time&&o.finish_time&&o.finish_time<=o.start_time){e.preventDefault();alert("Finish must be after start.");return}
+if(!o.start_time&&!o.finish_time&&!o.comments){e.preventDefault();alert("Enter a start time, or a comment.");return}
+const x=await sb.from("timesheet_entries").upsert(o,{onConflict:"operative_id,contract_id,work_date"});if(x.error)alert(x.error.message);loadTs();return}
 const x=await sb.from("timesheet_days").upsert(o,{onConflict:"contract_id,work_date"});if(x.error)alert(x.error.message);loadTs()};
-async function loadLists(){const EX={operatives:{h:"Linked user",c:x=>`<td><select data-lt="operatives" data-id="${x.id}" data-lf="user_id"><option value="">None</option>${UL.map(p=>`<option value="${p.user_id}"${x.user_id==p.user_id?" selected":""}>${esc(p.display_name||p.email)}</option>`).join("")}</select></td>`},stock_locations:{h:"Van location",c:x=>`<td><input type="checkbox" data-lt="stock_locations" data-id="${x.id}" data-lf="is_van"${x.is_van?" checked":""}></td>`}};for(const [tb,el,k] of [["operatives","#ot",0],["rejection_reasons","#rt",1],["clients","#clt",0],["stock_locations","#slt",0]]){
+function schSum(id){const s=OSC[id]||{},k=Object.keys(s).map(Number).sort((a,b)=>a-b);if(!k.length)return "no working days";const f=s[k[0]],same=k.every(x=>s[x].s==f.s&&s[x].f==f.f),rng=k.length>1&&k[k.length-1]-k[0]==k.length-1?WD[k[0]-1]+"–"+WD[k[k.length-1]-1]:k.map(x=>WD[x-1]).join(", ");return rng+" "+(same?t5(f.s)+"–"+t5(f.f):"(varied hours)")}
+function opSetup(id){const o=OPL.find(x=>x.id==id)||{name:""},cur=new Set(OC.filter(c=>c.operative_id==id).map(c=>c.contract_id)),s=OSC[id]||{};
+const cts=CL.map(k=>{const cs=CT.filter(c=>c.client_id==k.id&&(c.active||cur.has(c.id)));return cs.length?`<div class="w"><b>${esc(k.name)}</b>`+cs.map(c=>`<label class="ck"><input type="checkbox" name="c" value="${c.id}"${cur.has(c.id)?" checked":""}> ${esc(c.name)}</label>`).join("")+"</div>":""}).join("");
+const wd=WD.map((n,i)=>{const v=s[i+1];return `<div class="wr"><label class="ck"><input type="checkbox" data-w="${i+1}"${v?" checked":""}> ${n}</label><input type="time" data-ws="${i+1}" value="${v?t5(v.s):"07:00"}"${v?"":" disabled"}><input type="time" data-wf="${i+1}" value="${v?t5(v.f):"17:00"}"${v?"":" disabled"}></div>`}).join("");
+$("#fm17").innerHTML=`<h2 class="w">${esc(o.name)}</h2><div class="w"><div class="sub" style="margin-bottom:4px">Contracts this person works on. They only appear on the timesheets of the contracts ticked here.</div>${cts||'<div class="sub">No contracts yet.</div>'}</div><div class="w"><div class="sub" style="margin:10px 0 6px">Standard working hours (untick a day for a day off)</div>${wd}</div><div class="ft w"><button type="button" id="o17x">Cancel</button><button type="button" class="p" id="o17s">Save</button></div>`;
+document.querySelectorAll("#fm17 [data-w]").forEach(e=>e.onchange=()=>{$(`#fm17 [data-ws="${e.dataset.w}"]`).disabled=!e.checked;$(`#fm17 [data-wf="${e.dataset.w}"]`).disabled=!e.checked});
+$("#o17x").onclick=()=>$("#dlg17").close();
+$("#o17s").onclick=async()=>{const keep=[...document.querySelectorAll("#fm17 [name=c]:checked")].map(e=>+e.value),del=[...cur].filter(c=>!keep.includes(c)),add=keep.filter(c=>!cur.has(c)),sch=[],off=[];
+for(let d=1;d<=7;d++){if($(`#fm17 [data-w="${d}"]`).checked){const a=$(`#fm17 [data-ws="${d}"]`).value,b=$(`#fm17 [data-wf="${d}"]`).value;if(!a||!b||b<=a){alert("Finish must be after start for "+WD[d-1]);return}sch.push({operative_id:id,weekday:d,start_time:a,finish_time:b})}else off.push(d)}
+let e;if(del.length)e=(await sb.from("operative_contracts").delete().eq("operative_id",id).in("contract_id",del)).error;if(!e&&add.length)e=(await sb.from("operative_contracts").insert(add.map(c=>({operative_id:id,contract_id:c})))).error;if(!e&&sch.length)e=(await sb.from("operative_schedule").upsert(sch,{onConflict:"operative_id,weekday"})).error;if(!e&&off.length)e=(await sb.from("operative_schedule").delete().eq("operative_id",id).in("weekday",off)).error;
+if(e){alert(e.message);return}$("#dlg17").close();loadLists()};
+$("#dlg17").showModal()}
+async function loadLists(){try{await loadSched()}catch(e){}const EX={operatives:{h:"Linked user</th><th>Contracts and hours",c:x=>`<td><select data-lt="operatives" data-id="${x.id}" data-lf="user_id"><option value="">None</option>${UL.map(p=>`<option value="${p.user_id}"${x.user_id==p.user_id?" selected":""}>${esc(p.display_name||p.email)}</option>`).join("")}</select></td><td><div class="sub">${OC.filter(c=>c.operative_id==x.id).length} contract(s) · ${schSum(x.id)}</div><button data-opset="${x.id}">Edit</button></td>`},stock_locations:{h:"Van location",c:x=>`<td><input type="checkbox" data-lt="stock_locations" data-id="${x.id}" data-lf="is_van"${x.is_van?" checked":""}></td>`}};for(const [tb,el,k] of [["operatives","#ot",0],["rejection_reasons","#rt",1],["clients","#clt",0],["stock_locations","#slt",0]]){
 const r=await sb.from(tb).select("*").order("name");
 $(el).innerHTML="<thead><tr><th>Name</th>"+(k?"<th>Type</th>":"")+(EX[tb]?"<th>"+EX[tb].h+"</th>":"")+"<th>Active</th><th></th></tr></thead><tbody>"+(r.data||[]).map(x=>`<tr><td><input data-lt="${tb}" data-id="${x.id}" data-lf="name" value="${esc(x.name)}"></td>${k?`<td><select data-lt="${tb}" data-id="${x.id}" data-lf="kind"><option value="rejected"${x.kind=="rejected"?" selected":""}>Rejected</option><option value="cancelled"${x.kind=="cancelled"?" selected":""}>Cancelled</option></select></td>`:""}${EX[tb]?EX[tb].c(x):""}<td><input type="checkbox" data-lt="${tb}" data-id="${x.id}" data-lf="active"${x.active?" checked":""}></td><td><button class="d" data-ld="${tb}" data-id="${x.id}">Delete</button></td></tr>`).join("")+"</tbody>"}
 renderCt();
+document.querySelectorAll("[data-opset]").forEach(b=>b.onclick=()=>opSetup(+b.dataset.opset));
 document.querySelectorAll("[data-lf]").forEach(e=>e.onchange=async()=>{const lf=e.dataset.lf,v=lf=="active"||lf=="is_van"?e.checked:lf=="user_id"?(e.value||null):e.value.trim();if(v===""){alert("Name cannot be empty");loadLists();return}const r=await sb.from(e.dataset.lt).update({[e.dataset.lf]:v}).eq("id",e.dataset.id);if(r.error)alert(r.error.message);loadLists()});
 document.querySelectorAll("[data-ld]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this entry?"))return;const r=await sb.from(b.dataset.ld).delete().eq("id",b.dataset.id);if(r.error)alert(r.error.code=="23503"?"It is already in use, so it cannot be deleted. Untick Active instead.":r.error.message);loadLists()})}
 $("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives").insert({name:$("#on").value.trim()});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
@@ -949,8 +1019,8 @@ async function exportRows(d){
 if(d=="jobs"){const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
 return jobs.filter(j=>(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(j=>{const c=CTM[j.cid]||{},k=CL.find(x=>x.id==c.client_id)||{};
 return {"Client":k.name||"","Contract":c.name||"","Serial":j.n,"Job number":j.job,"Received":j.date,"Time":(j.time||"").slice(0,5),"Client contact":j.contact||"","Address":j.address||"","Operative":j.operator||"","Van":(VM[j.van]||{}).registration||"","Rejection":j.rejection||"","Rejection date":j.rejDate||"","In progress":j.wip||"","Signed off":j.signed||"","PC submitted":j.pcSub||"","PC rejected":j.pcRej||"","PC resubmitted":j.pcRes||"","Claimed £":j.claimed==null?"":j.claimed,"Financial submitted":j.finSub||"","Financial accepted":j.finAcc||"","Payer notice":j.notice||"","Paid":j.paid||"","KPI period":j.kpi||"","Comments":j.comments||"","Stage":stage(j)}})}
-if(d=="timesheet"){const ids=scopeIds();return TS.filter(x=>ids.includes(x.contract_id)).sort((a,b)=>a.work_date.localeCompare(b.work_date)).map(r=>{const c=CTM[r.contract_id]||{},k=CL.find(x=>x.id==c.client_id)||{},h=hrs(r);
-return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":c.name||"","Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Van":(VM[r.van_id]||{}).registration||"","Team":r.team||"","Comments":r.comments||""}})}
+if(d=="timesheet"){const ids=scopeIds(),fx=(r,who,team)=>{const c=CTM[r.contract_id]||{},k=CL.find(x=>x.id==c.client_id)||{},h=hrs(r);return {"Date":r.work_date,"Day":dn(r.work_date),"Client":k.name||"","Contract":c.name||"","Person":who,"Start":t5(r.start_time),"Finish":t5(r.finish_time),"Hours":h==null?"":+h.toFixed(2),"Van":(VM[r.van_id]||{}).registration||"","Comments":[team,r.comments].filter(Boolean).join(" | ")}};
+return TE.filter(x=>ids.includes(x.contract_id)).map(r=>fx(r,(OPL.find(o=>o.id==r.operative_id)||{}).name||"","")).concat(TS.filter(x=>ids.includes(x.contract_id)).map(r=>fx(r,"Team (earlier record)",r.team))).sort((a,b)=>a.Date.localeCompare(b.Date)||a.Person.localeCompare(b.Person))}
 if(d=="levels"){const AL=LOCS.filter(l=>l.active);return ITEMS.map(i=>{const s=SM[i.id]||{t:0,new:0,good:0,used:0,l:{}},o={"Item":i.name,"Category":i.category||"","Supplier":i.supplier||"","Unit":i.unit,"Active":i.active?"Yes":"No","Favorite":i.favorite?"Yes":""};
 AL.forEach(l=>{const L=s.l[l.id]||{};o[l.name]=(L.new||0)+(L.good||0)+(L.used||0)});
 return Object.assign(o,{"New":s.new,"Good":s.good,"Used":s.used,"Total":s.t,"Re-order level":+i.reorder_level,"Critical level":+i.critical_level,"Usual order qty":i.order_qty==null?"":+i.order_qty,"Active Re-Order":i.reorder_active===false?"No":"Yes","Status":kst(i),"Unit cost £":i.unit_cost==null?"":+i.unit_cost,"Value £":+(Math.max(s.t,0)*(+i.unit_cost||0)).toFixed(2)})})}
