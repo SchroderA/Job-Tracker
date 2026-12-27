@@ -671,7 +671,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="hh noprint"><b>Timesheet – How to guide</b><span><button type="button" id="hp2">Print guide</button> <button type="button" class="p" id="hx2">Close</button></span></div>
 <div id="howto2">
 <h1 class="gt">Timesheet – step by step guide</h1>
-<p>This guide explains the Timesheet page, one job at a time. Use the contents list to jump straight to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
+<p>This guide is opened from the purple <span class="bt">Timesheet How to</span> box at the end of the status boxes on the <b>Overview</b> page. It explains the Timesheet page, one job at a time. Use the contents list to jump straight to the task you want. The coloured <span class="bt">button names</span> match the buttons on screen.</p>
 <div class="tip"><b>The three things you will do most</b><ol><li><b>Start of the week:</b> choose the contract, then press <span class="bt">Fill standard hours</span> (section 6).</li><li><b>A day was different:</b> tap that person’s day and change the times (section 4).</li><li><b>Check the week:</b> read the totals and the <b>Hours by person</b> table (sections 3 and 8).</li></ol></div>
 <div class="toc noprint"><b>Contents</b>
 <ol>
@@ -696,7 +696,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <p>From top to bottom the page has:</p>
 <ul>
 <li><b>The week bar</b> – <span class="bt">← Previous week</span>, the dates of the week you are looking at, <span class="bt">Next week →</span>, <span class="bt">This week</span>, <span class="bt">Fill standard hours</span> (only when you can use it) and <span class="bt">⬇ Export</span> (administrators only).</li>
-<li><b>The status boxes</b> – a quick count for the week shown. The purple <span class="bt">How to</span> box at the end opens this guide.</li>
+<li><b>The status boxes</b> – a quick count for the week shown. </li>
 <li><b>Weekly timesheet</b> – one row per person, one column per day (Monday to Sunday).</li>
 <li><b>Hours by person this week</b> – hours worked against standard hours.</li>
 <li><b>Weekly summary</b> – every week, one line each.</li>
@@ -900,7 +900,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>Rejections and cancellations</b> – each reason, how many jobs, and the value. Click a reason to see the jobs.</li>
 <li><b>Jobs</b> – the full list, with the search box and filters above it. This is where you open a job.</li>
 </ul>
-<p>The purple <span class="bt">How to</span> box at the end of the status boxes opens this guide. <span class="bt">+ Add job</span> is in the Jobs box, to the left of the search box.</p>
+<p>This guide is opened from the purple <span class="bt">Jobs How to</span> box at the end of the status boxes on the <b>Overview</b> page. <span class="bt">+ Add job</span> is in the Jobs box, to the left of the search box.</p>
 
 <h3 id="j2">2. Choosing a client or contract</h3>
 <p>Use the <b>client / contract</b> box at the top of the page.</p>
@@ -1303,7 +1303,7 @@ const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add
 let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
 const jr=jobs.filter(j=>days.includes(j.date)).length,js=jobs.filter(j=>days.includes(j.signed)).length;
 $("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
-$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+`<div class="cd clk guide" data-gd="ts" title="How to use the Timesheet"><div class="k">?</div><div class="l">How to</div></div>`;
+$("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+(can("jobs","view")?`<div class="cd clk guide" data-gd="jobs" title="How to use the Jobs page"><div class="k">?</div><div class="l">Jobs How to</div></div>`:"")+(can("timesheet","view")?`<div class="cd clk guide" data-gd="ts" title="How to use the Timesheet"><div class="k">?</div><div class="l">Timesheet How to</div></div>`:"");
 const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
 let rows="",cards="";const dt=days.map(()=>0);
 ppl.forEach(o=>{let wh=0;const eh=days.reduce((p,d)=>{const e=ebOf(o.id,d);return p+((e&&hrs(e))||0)},0);const tds=days.map((d,i)=>{const h=opH(o.id,d,recs);wh+=h;dt[i]+=h;return `<td class="tc${ed?" ed":""}" data-tc="1" ${att(o.id,d)}>${cellTxt(o.id,d,recs)}</td>`}).join("");
@@ -1434,7 +1434,7 @@ function render(){
 const live=jobs.filter(j=>stage(j)!=REJ),paidJ=jobs.filter(j=>j.paid),acc=jobs.filter(j=>j.finAcc&&!j.paid),oth=jobs.filter(j=>!j.finAcc&&!j.paid);
 const sum=a=>a.reduce((t,j)=>t+(+j.claimed||0),0);
 const pcr=jobs.filter(j=>j.pcRej).length,nrj=jobs.filter(j=>RK[j.rejection]=="rejected").length,ncx=jobs.filter(j=>RK[j.rejection]=="cancelled").length;
-$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(jobs)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")+`<div class="cd clk guide" data-gd="jobs" title="How to use the Jobs page"><div class="k">?</div><div class="l">How to</div></div>`;
+$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[gbp(sum(jobs)),"Total claimed"],[gbp(sum(oth)),"Claimed, not yet accepted"],[gbp(sum(acc)),"Accepted, not yet paid"],[gbp(sum(paidJ)),"Marked paid"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 const cnt={};jobs.forEach(j=>{const s=stage(j);cnt[s]=(cnt[s]||0)+1});const mx=Math.max(1,...Object.values(cnt));
 $("#pipe").innerHTML=ST.map(s=>`<div class="bar"><span>${s}</span><i style="width:${(cnt[s]||0)/mx*60}%"></i><span>${cnt[s]||0}</span></div>`).join("");
 const ops={};jobs.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0,x:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++;if(j.rejection)ops[o].x++});
