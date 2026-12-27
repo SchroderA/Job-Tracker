@@ -1930,10 +1930,9 @@ $("#fm").innerHTML=GR.map(g=>`<div class="w bx"><div class="f2">${g.map(k=>{cons
 const fillOps=()=>{const f=$("#fm").elements,cid=+f.cid.value||0,keep=f.operator.value||"",asg=new Set(OC.filter(c=>c.contract_id==cid).map(c=>c.operative_id));
 f.operator.innerHTML='<option value="">–</option>'+OPL.filter(x=>(x.active&&(!asg.size||asg.has(x.id)))||x.name==keep).map(x=>`<option${x.name==keep?" selected":""}>${esc(x.name)}</option>`).join("")};
 fillOps();$("#fm").elements.cid.onchange=()=>{fillOps();if(cur<0&&!$("#fm").elements.n.dataset.ed)$("#fm").elements.n.value=nextSerial(+$("#fm").elements.cid.value||0)};$("#fm").elements.n.oninput=e=>{e.target.dataset.ed=1};
-{const F=$("#fm"),cl=F.elements.claimed;cl.oninput=()=>{cl.dataset.ed=1};cl.title="Filled in automatically from the Service and Additional Works rates in Settings → SOR codes. You can overtype it.";
-const upd=e=>{if(!e.target.name||e.target.name=="claimed"||cl.dataset.ed)return;const g=k=>F.elements[k]?F.elements[k].value:"";const v=calcClaim({cid:g("cid"),service:g("service"),ta:g("ta"),bags:g("bags"),sqm:g("sqm"),blinds:g("blinds"),hazard:g("hazard"),failed:g("failed"),rejection:g("rejection")});cl.value=v?v.toFixed(2):""};
-F.oninput=upd;F.onchange=upd;
-if(cur<0){cl.dataset.ed="";upd({target:{name:"service"}})}}
+if(cur<0){const F=$("#fm"),cl=F.elements.claimed;cl.readOnly=true;cl.title="Calculated automatically from the Service and Additional Works rates in Settings → SOR codes.";
+const upd=e=>{if(!e.target.name||e.target.name=="claimed")return;const g=k=>F.elements[k]?F.elements[k].value:"";const v=calcClaim({cid:g("cid"),service:g("service"),ta:g("ta"),bags:g("bags"),sqm:g("sqm"),blinds:g("blinds"),hazard:g("hazard"),failed:g("failed"),rejection:g("rejection")});cl.value=v?v.toFixed(2):""};
+F.oninput=upd;F.onchange=upd;upd({target:{name:"service"}})}else{$("#fm").oninput=null;$("#fm").onchange=null}
 {const f=$("#fm").elements;f.rejection.onchange=()=>{if(f.rejection.value)f.status.value=REJ};f.pcSub.onchange=()=>{if(f.pcSub.value&&f.status.value!=REJ)f.status.value="PC Submitted"};f.signed.onchange=()=>{if(f.signed.value&&f.status.value!=REJ&&f.status.value!="PC Submitted")f.status.value="Signed Off"}}
 $("#cx").onclick=()=>$("#dlg").close();
 if(i>=0)$("#del").onclick=async()=>{if(confirm("Delete this job?")){const r=await sb.from("jobs").delete().eq("id",jobs[i].id);if(r.error)alert(r.error.message);$("#dlg").close();load()}};
