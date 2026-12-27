@@ -233,6 +233,7 @@ main{padding:0!important}
 @media (max-width:560px){.f2{grid-template-columns:1fr}}
 .vsel{font-weight:700;border-radius:8px;min-width:150px}
 .vs0{background:rgba(239,68,68,.28)!important;border-color:#ef4444!important}
+.vsn{background:rgba(249,115,22,.30)!important;border-color:#f97316!important}
 .vs1{background:rgba(250,204,21,.30)!important;border-color:#eab308!important}
 .vs2{background:rgba(34,197,94,.28)!important;border-color:#22c55e!important}
 .vdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -901,6 +902,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <p>The columns are <b>Contract</b>, <b>Property Address</b>, <b>Lead Operative</b>, <b>Date Received</b> and <b>Job status</b>. Use the Job status dropdown to track the visit through the day:</p>
 <ul>
 <li><span class="vdot vs0"></span><b>Not Visited Yet</b> (red) – the operative has not reached the property.</li>
+<li><span class="vdot vsn"></span><b>Up Next</b> (orange) – the operative is heading there next.</li>
 <li><span class="vdot vs1"></span><b>At Property</b> (yellow) – the operative is on site.</li>
 <li><span class="vdot vs2"></span><b>Job Complete</b> (green) – the visit is finished.</li>
 </ul>
@@ -1373,11 +1375,11 @@ $("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives
 $("#ra").onsubmit=async e=>{e.preventDefault();const r=await sb.from("rejection_reasons").insert({name:$("#rn").value.trim(),kind:$("#rk").value});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
 $("#out").onclick=async()=>{await sb.auth.signOut();ALL=[];jobs=[];show(false)};
-const VS=["Not Visited Yet","At Property","Job Complete"];
+const VS=["Not Visited Yet","Up Next","At Property","Job Complete"],VC=["vs0","vsn","vs1","vs2"];
 function renderToday(){const L=jobs.filter(j=>j.status=="In Progress").sort((a,b)=>VS.indexOf(a.visit||VS[0])-VS.indexOf(b.visit||VS[0])||(a.operator||"").localeCompare(b.operator||"")||(a.address||"").localeCompare(b.address||""));
 const n=VS.map(v=>L.filter(j=>(j.visit||VS[0])==v).length),ed=can("jobs","edit");
-$("#twsum").innerHTML=L.length?`<span class="vdot vs0"></span>${n[0]} not visited yet &nbsp; <span class="vdot vs1"></span>${n[1]} at property &nbsp; <span class="vdot vs2"></span>${n[2]} complete`:"Jobs appear here while their Status is In Progress.";
-$("#twt").innerHTML="<thead><tr><th>Contract</th><th>Property Address</th><th>Lead Operative</th><th>Date Received</th><th>Job status</th></tr></thead><tbody>"+(L.length?L.map(j=>{const v=j.visit||VS[0],k=VS.indexOf(v);return `<tr><td>${esc((CTM[j.cid]||{}).name)}</td><td class="ad">${esc(j.address)}</td><td>${esc(j.operator)}</td><td>${dmy(j.date)}</td><td>${ed?`<select class="vsel vs${k}" data-id="${j.id}">${VS.map(s=>`<option${s==v?" selected":""}>${s}</option>`).join("")}</select>`:`<span class="pill"><span class="vdot vs${k}"></span>${v}</span>`}</td></tr>`}).join(""):'<tr><td colspan="5" class="sub">No jobs are In Progress.</td></tr>')+"</tbody>";
+$("#twsum").innerHTML=L.length?`<span class="vdot vs0"></span>${n[0]} not visited yet &nbsp; <span class="vdot vsn"></span>${n[1]} up next &nbsp; <span class="vdot vs1"></span>${n[2]} at property &nbsp; <span class="vdot vs2"></span>${n[3]} complete`:"Jobs appear here while their Status is In Progress.";
+$("#twt").innerHTML="<thead><tr><th>Contract</th><th>Property Address</th><th>Lead Operative</th><th>Date Received</th><th>Job status</th></tr></thead><tbody>"+(L.length?L.map(j=>{const v=j.visit||VS[0],k=VS.indexOf(v);return `<tr><td>${esc((CTM[j.cid]||{}).name)}</td><td class="ad">${esc(j.address)}</td><td>${esc(j.operator)}</td><td>${dmy(j.date)}</td><td>${ed?`<select class="vsel ${VC[k]}" data-id="${j.id}">${VS.map(s=>`<option${s==v?" selected":""}>${s}</option>`).join("")}</select>`:`<span class="pill"><span class="vdot ${VC[k]}"></span>${v}</span>`}</td></tr>`}).join(""):'<tr><td colspan="5" class="sub">No jobs are In Progress.</td></tr>')+"</tbody>";
 document.querySelectorAll("select.vsel").forEach(s=>s.onchange=async()=>{const j=ALL.find(x=>x.id==s.dataset.id);if(!j)return;const r=await sb.from("jobs").update({visit_status:s.value,updated_at:new Date().toISOString()}).eq("id",j.id);if(r.error){alert(r.error.message);renderToday();return}j.visit=s.value;renderToday()})}
 $("#twr").onclick=()=>load();
 const REJ="Rejected / Cancelled";
