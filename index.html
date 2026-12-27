@@ -296,6 +296,10 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <div class="two"><div class="cd"><h2>By week received</h2><div class="ow"><table id="wks"></table></div></div>
 <div class="cd"><h2>Needs attention</h2><div id="att"></div></div></div>
 <div class="cd" style="margin-bottom:12px"><h2>Rejections and cancellations</h2><div class="ow"><table id="rjt"></table></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Additional Works</h2><div class="sub" style="margin-bottom:8px">Totals of the Additional Works recorded on jobs in view, grouped by the week the job was received.</div><div class="grid" id="awk"></div>
+<div class="two"><div><div class="ow"><table id="awwk"></table></div></div><div><div class="ow"><table id="awop"></table></div></div></div>
+<div class="ow" id="awcw" style="margin-bottom:12px" hidden><table id="awct"></table></div>
+<h2>Failed attendances</h2><div class="ow"><table id="awfa"></table></div></div>
 <div class="cd"><h2>Jobs</h2><div class="tb"><button class="p" id="add">+ Add job</button><input id="q" placeholder="Search job number, address, comments"><select id="sf"></select><select id="of"></select><select id="rf"></select><button id="jex">⬇ Export</button><button id="jguide" class="p">How to</button></div>
 <div class="ow"><table id="jt"></table></div></div>
 </div>
@@ -886,6 +890,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>By operative</b> – jobs, value claimed and rejections for each person.</li>
 <li><b>By week received</b> – jobs and value for each week.</li>
 <li><b>Needs attention</b> – jobs that are taking too long.</li>
+<li><b>Additional Works</b> – totals of extra black bags, paint, blackout blinds and failed attendances.</li>
 <li><b>Rejections and cancellations</b> – each reason, how many jobs, and the value. Click a reason to see the jobs.</li>
 <li><b>Jobs</b> – the full list, with the search box and filters above it. This is where you open a job.</li>
 </ul>
@@ -985,6 +990,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>Practical completion rejections</b>, <b>Jobs rejected</b>, <b>Jobs cancelled</b> – counts.</li>
 </ul>
 <p><b>Pipeline</b> shows how many jobs have each status. <b>By operative</b> shows jobs, claimed total, average per job, PC rejections and rejected or cancelled jobs, with “Unassigned” for jobs with no operative. <b>By week received</b> groups jobs by the Monday of the week they arrived.</p>
+<p><b>Additional Works</b> adds up the values entered in the Additional Works box on each job: <b>EXTRA Black Bags</b>, <b>SqM Paint</b>, <b>Blackout Blinds</b> and <b>Failed Attendance</b> (the number of jobs marked Yes). It shows four totals, then tables by week received and by operative, and by contract when more than one contract is in view. Jobs are placed in the week they were <b>received</b>. Below that, <b>Failed attendances</b> lists each job marked Yes, with its date, address, operative, status and comments. Click an address to open the job.</p>
 <p><b>Needs attention</b> counts jobs received more than 3 days ago that are still Received or In Progress, and jobs that have been Signed Off for more than 14 days since they were received without a PC being submitted. These limits are placeholders until the contract’s own deadlines are set.</p>
 <p><b>Needs attention</b> also checks jobs against the Timesheet (if you can see it): jobs whose operative was working for Everything. Boxed. that day, and jobs whose operative has no timesheet time on that contract that day. Past days only. A timesheet that is not filled in yet will show here.</p>
 <p>On the Timesheet page, jobs received, jobs signed off and jobs per hour use the dates entered here, so keep the <b>Received</b> and <b>Signed off</b> dates correct.</p>
@@ -1380,6 +1386,18 @@ $("#oa").onsubmit=async e=>{e.preventDefault();const r=await sb.from("operatives
 $("#ra").onsubmit=async e=>{e.preventDefault();const r=await sb.from("rejection_reasons").insert({name:$("#rn").value.trim(),kind:$("#rk").value});if(r.error)alert(r.error.message);e.target.reset();loadLists()};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";const r=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(r.error){$("#le").textContent=r.error.message;return}boot()};
 $("#out").onclick=async()=>{await sb.auth.signOut();ALL=[];jobs=[];show(false)};
+function renderAw(){const nm=v=>+v||0,S=a=>({b:a.reduce((x,j)=>x+nm(j.bags),0),s:a.reduce((x,j)=>x+nm(j.sqm),0),l:a.reduce((x,j)=>x+nm(j.blinds),0),f:a.filter(j=>j.failed=="Yes").length});
+const T=S(jobs);
+$("#awk").innerHTML=[[T.b,"Extra black bags"],[T.s.toFixed(2),"SqM paint"],[T.l,"Blackout blinds"],[T.f,"Failed attendances"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+const row=(lab,a,b)=>{const s=S(a);return `<tr${b?' class="tt"':""}><td>${lab}</td><td class=r>${s.b||""}</td><td class=r>${s.s?s.s.toFixed(2):""}</td><td class=r>${s.l||""}</td><td class=r>${s.f||""}</td></tr>`};
+const th=h=>`<thead><tr><th>${h}</th><th class=r>Black bags</th><th class=r>SqM paint</th><th class=r>Blinds</th><th class=r>Failed</th></tr></thead>`;
+const grp=(kf,lf,desc)=>{const m={};jobs.forEach(j=>{const k=kf(j);if(k==null||k==="")return;(m[k]=m[k]||[]).push(j)});const ks=Object.keys(m).sort();if(desc)ks.reverse();return "<tbody>"+ks.map(k=>row(esc(lf(k)),m[k])).join("")+row("Total",jobs,1)+"</tbody>"};
+$("#awwk").innerHTML=th("Week commencing")+grp(j=>j.date?wk(j.date):null,dmy,1);
+$("#awop").innerHTML=th("Operative")+grp(j=>person(j)||"Unassigned",x=>x,0);
+$("#awcw").hidden=!MC();$("#awct").innerHTML=th("Contract")+grp(j=>j.cid,x=>(CTM[x]||{}).name||"",0);
+const fa=jobs.filter(j=>j.failed=="Yes").sort((a,b)=>(b.date||"").localeCompare(a.date||"")),ed=can("jobs","edit");
+$("#awfa").innerHTML="<thead><tr><th>Date received</th><th>Job</th>"+(MC()?"<th>Contract</th>":"")+"<th>Address</th><th>Operative</th><th>Status</th><th>Comments</th></tr></thead><tbody>"+(fa.length?fa.map(j=>`<tr><td>${dmy(j.date)}</td><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${ed?`<a href="#" class="lk awa" data-id="${j.id}">${esc(j.address)}</a>`:esc(j.address)}</td><td>${esc(j.operator)}</td><td>${esc(j.status)}</td><td style="white-space:normal">${esc(j.comments)}</td></tr>`).join(""):'<tr><td colspan="7" class="sub">No failed attendances recorded.</td></tr>')+"</tbody>";
+document.querySelectorAll("a.awa").forEach(a=>a.onclick=e=>{e.preventDefault();const i=jobs.findIndex(x=>x.id==a.dataset.id);if(i>=0)edit(i)})}
 const VS=["Not Visited Yet","Up Next","At Property","Job Complete"],VC=["vs0","vsn","vs1","vs2"];
 function renderToday(){const L=jobs.filter(j=>j.status=="In Progress").sort((a,b)=>VS.indexOf(a.visit||VS[0])-VS.indexOf(b.visit||VS[0])||(a.operator||"").localeCompare(b.operator||"")||(a.address||"").localeCompare(b.address||""));
 const n=VS.map(v=>L.filter(j=>(j.visit||VS[0])==v).length),ed=can("jobs","edit");
@@ -1415,7 +1433,7 @@ const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0
 $("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
 const old=live.filter(j=>(j.status=="Received"||j.status=="In Progress")&&age(j)>3),nf=live.filter(j=>j.status=="Signed Off"&&age(j)>14);
 $("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not yet Signed Off or PC Submitted</p><p><b>${nf.length}</b> jobs Signed Off for over 14 days (since received) with no PC submitted</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
-renderToday();
+renderToday();renderAw();
 if(TE.length){const today=iso(new Date()),hasC=new Set(TE.filter(x=>x.activity=="contract").map(x=>x.operative_id)),cf=[],nt=[];
 live.forEach(j=>{const id=OPS[j.operator],d=j.wip||j.date;if(!id||!d||d>today)return;
 if(TE.some(x=>x.activity=="eb"&&x.operative_id==id&&x.work_date==d))cf.push(j);
