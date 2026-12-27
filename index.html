@@ -289,7 +289,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <header><div><h1>Jobs Tracker</h1><div class="sub" id="greet"></div><div class="sub" id="vanline" hidden></div></div>
 <div><select id="sc" title="Client / contract"></select> <button id="no">Overview</button> <button id="nj">Jobs</button> <button id="nt">Timesheet</button> <button id="nk">Stock Control</button> <button id="set" hidden>Settings</button> <button id="na" hidden>Address Book</button> <button id="nrv" hidden>Activity Review</button> <button id="out">Sign out</button></div></header>
 <div id="jv">
-<div class="cd" style="margin-bottom:12px"><h2>Today's Work</h2><div class="sub" id="twsum" style="margin-bottom:8px"></div><div class="ow"><table id="twt"></table></div><div class="tb" style="margin-top:8px"><button id="twr">Refresh</button></div></div>
+<div class="cd" style="margin-bottom:12px"><h2>Today's Work</h2><div class="sub" id="twsum" style="margin-bottom:8px"></div><div class="ow"><table id="twt"></table></div><div class="tb" style="margin-top:8px"><button id="twr">Refresh</button><button id="twc">Copy addresses</button><span class="sub" id="twm"></span></div></div>
 <div class="grid" id="kpi"></div>
 <div class="two"><div class="cd"><h2>Pipeline</h2><div id="pipe"></div></div>
 <div class="cd"><h2>By operative</h2><div class="ow"><table id="ops"></table></div></div></div>
@@ -921,6 +921,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li>When the job’s main <b>Status</b> is changed from In Progress to anything else, its line leaves Today’s Work. This is done by opening the job and changing Status (section 5).</li>
 <li>A job that is moved back to In Progress starts again at Not Visited Yet.</li>
 <li>Press <span class="bt">Refresh</span> to load the latest changes made by other people.</li>
+<li>Press <span class="bt">Copy addresses</span> to copy the property addresses only, one per line and as plain text, ready to paste into a WhatsApp message. It copies every job in the box, in the order shown, with no operative names, dates or statuses.</li>
 <li>People with view-only Jobs access see the colour and status but cannot change it.</li>
 </ul>
 <p>The job’s main Status can only be set to In Progress on the job form. A new job starts as Received.</p>
@@ -1408,6 +1409,11 @@ $("#twt").innerHTML="<thead><tr><th>Contract</th><th>Property Address</th><th>Le
 document.querySelectorAll("a.twa").forEach(a=>a.onclick=e=>{e.preventDefault();const i=jobs.findIndex(x=>x.id==a.dataset.id);if(i>=0)edit(i)});
 document.querySelectorAll("select.vsel").forEach(s=>s.onchange=async()=>{const j=ALL.find(x=>x.id==s.dataset.id);if(!j)return;const r=await sb.from("jobs").update({visit_status:s.value,updated_at:new Date().toISOString()}).eq("id",j.id);if(r.error){alert(r.error.message);renderToday();return}j.visit=s.value;renderToday()})}
 $("#twr").onclick=()=>load();
+$("#twc").onclick=async()=>{const L=jobs.filter(j=>j.status=="In Progress").sort((a,b)=>VS.indexOf(a.visit||VS[0])-VS.indexOf(b.visit||VS[0])||(a.operator||"").localeCompare(b.operator||"")||(a.address||"").localeCompare(b.address||"")),txt=L.map(j=>(j.address||"").trim()).filter(Boolean).join("\n"),m=$("#twm");
+if(!txt){m.textContent="No addresses to copy.";return}
+let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+if(ok){m.textContent="Copied "+L.length+" address"+(L.length==1?"":"es")+"."}else{m.textContent="";prompt("Copy these addresses:",txt)}
+setTimeout(()=>{m.textContent=""},4000)};
 const REJ="Rejected / Cancelled";
 const ST=["Received","In Progress",REJ,"PC Submitted","Signed Off"];
 const stage=j=>j.status||"Received";
