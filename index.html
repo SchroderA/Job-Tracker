@@ -1357,7 +1357,8 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>By operative</b> – jobs, value claimed and rejections for each person.</li>
 <li><b>By week received</b> – jobs and value for each week.</li>
 <li><b>Needs attention</b> – jobs that are taking too long.</li>
-<li><b>Additional Works</b> – totals of extra black bags, paint, hazard bags, blackout blinds and failed attendances.</li>
+<li><b>Additional Works</b> – five clickable totals: extra black bags, paint, hazard bags, blackout blinds and failed attendances.</li>
+<li><b>By team</b> – appears once teams are set up in Settings (section 9).</li>
 <li><b>Rejections and cancellations</b> – each reason, how many jobs, and the value. Click a reason to see the jobs.</li>
 <li><b>Jobs</b> – the full list, with the search box and filters above it. This is where you open a job.</li>
 </ul>
@@ -1395,15 +1396,25 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <h3 id="j4">4. Adding a new job</h3>
 <ol>
 <li>Choose the contract at the top (or choose it inside the form).</li>
-<li>Press <span class="bt">+ Add job</span>. The form has three boxes.</li>
-<li><b>First box:</b> check <b>Contract</b> (it must be set), then enter the <b>Job Number</b>. <b>Date Received</b> and <b>Time Received</b> are filled in with today’s date and the current time. Change them if the job arrived at another time. Then enter the <b>Address</b>.</li>
+<li>Press <span class="bt">+ Add job</span>. The form has four boxes.</li>
+<li><b>First box:</b> check <b>Contract</b> (it must be set), then enter the <b>Job Number</b>. <b>Date Received</b> and <b>Time Received</b> are filled in with today’s date and the current time. Change them if the job arrived at another time. Then enter the <b>Address</b>, and beside it the <b>Serial Number</b> (section below). Under the address, <b>Turn-Around</b> is <b>Next Day</b> unless you choose <b>Same Day</b>.</li>
 <li><b>Second box:</b> choose the <b>Assigned Lead Operative</b> if you know who is doing it. <b>Operative’s Van</b> can be left as Automatic.</li>
-<li><b>Third box:</b> fill in <b>PC submitted</b>, the <b>EBS Rejection reason</b> and <b>EBS Rejection date</b> (only if the job is rejected or cancelled), <b>Claimed £</b>, <b>Signed off</b> and the job <b>Status</b>. Leave out anything you do not know yet.</li>
-<li><b>Fourth box, Additional Works:</b> enter <b>EXTRA Black Bags</b>, <b>SqM Paint</b> and <b>Hazard Bags</b> as numbers, choose a size from the <b>Blackout Blinds</b> dropdown (60CM to 180CM Blackout Roller Blind), and choose Yes or No for <b>Failed Attendance</b> (No by default). Leave a box empty if there is nothing to record.</li>
+<li><b>Third box:</b> fill in <b>PC submitted</b>, the <b>EBS Rejection reason</b> and <b>EBS Rejection date</b> (only if the job is rejected or cancelled), <b>Claimed £</b> (worked out for you on a new job, see below), <b>Signed off</b> and the job <b>Status</b>. Leave out anything you do not know yet.</li>
+<li><b>Fourth box, Additional Works:</b> enter <b>EXTRA Black Bags</b>, <b>SqM Paint</b> and <b>Hazard Bags</b> as numbers, choose a size from the <b>Blackout Blinds</b> dropdown (60CM to 180CM Blackout Roller Blind), and choose Yes or No for <b>Failed Attendance</b> (No by default). Leave a box empty if there is nothing to record. Under it, <b>Service</b> is <b>HMOROOM - HMO Room Basket</b> unless you choose <b>Standard HMO Room Service</b>.</li>
 <li>Add any <b>Comments</b> in the box underneath.</li>
 <li>Press <span class="bt">Save</span>.</li>
 </ol>
-<p>The job is given the next <b>serial number</b> for its contract automatically. You do not enter it.</p>
+<p><b>Serial Number.</b> A new job is given the next number for its contract (one higher than the highest in use). You can change it, and it can include a letter, for example 29a and 29b when a rejected visit is renumbered. If the serial is already used in that contract you are asked to confirm before saving. Serial is the first column of the Jobs list.</p>
+<p><b>Claimed £ is automatic on a new job.</b> The box is filled in and updates as you change the Service, Turn-Around or Additional Works, using the rates in <b>Settings → SOR codes</b>:</p>
+<ul>
+<li><b>Service</b> – Standard HMO Room Service or HMO Room Basket. No service charge is added if a rejection reason is chosen.</li>
+<li><b>Same Day</b> turn-around adds its own charge.</li>
+<li><b>Extra black bags</b> and <b>hazard bags</b> are charged per bag.</li>
+<li><b>SqM paint</b> is rounded down to the nearest quarter of a square metre.</li>
+<li><b>Blackout blinds</b> are charged by size.</li>
+<li><b>Failed Attendance = Yes</b> adds the day-work charge.</li>
+</ul>
+<p>This only applies to jobs added from now on. Existing jobs keep the Claimed £ they have, which you can edit as before, and it is not recalculated when you change their extras.</p>
 
 <h3 id="j5">5. Job status</h3>
 <p>Every job has a <b>Status</b>, chosen from a dropdown in the third box of the job form, to the right of <b>Signed off</b>. The choices are:</p>
@@ -1444,8 +1455,10 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>All Stages</b> – show jobs with one status only.</li>
 <li><b>All operatives</b> – show one person’s jobs.</li>
 <li><b>All rejections</b> – show jobs with one rejection reason.</li>
+<li><b>All teams</b> – (only when teams exist) show one team’s jobs, or jobs with no team.</li>
 </ul>
-<p>Use them together. Newest received jobs are at the top. To clear a filter, choose its “All” option again.</p>
+<p><b>Sorting.</b> Click a column heading in <b>Today’s Work</b> or in the <b>Jobs</b> list to sort by it; click again to reverse. Serial numbers sort naturally (29, 29a, 30). Press <span class="bt">Reset sort</span> beside each list to return to the standard order.</p>
+<p>Use the filters together. Newest received jobs are at the top. To clear a filter, choose its “All” option again.</p>
 
 <h3 id="j8">8. The status boxes and reports</h3>
 <ul>
