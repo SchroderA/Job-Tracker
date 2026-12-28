@@ -1452,8 +1452,8 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <li><b>All rejections</b> – show jobs with one rejection reason.</li>
 <li><b>All teams</b> – (only when teams exist) show one team’s jobs, or jobs with no team.</li>
 </ul>
-<p><b>Sorting.</b> Click a column heading in <b>Today’s Work</b> or in the <b>Jobs</b> list to sort by it; click again to reverse. Serial numbers sort naturally (29, 29a, 30). Press <span class="bt">Reset sort</span> beside each list to return to the standard order.</p>
-<p>Use the filters together. Newest received jobs are at the top. To clear a filter, choose its “All” option again.</p>
+<p><b>Sorting.</b> Click a column heading in <b>Today’s Work</b> or in the <b>Jobs</b> list to sort by it; click again to reverse. Serial numbers sort naturally (29, 29a, 30). Press <span class="bt">Reset sort</span> beside each list to return to the standard order (highest Serial first).</p>
+<p>Use the filters together. The Jobs list opens with the highest Serial number at the top. To clear a filter, choose its “All” option again.</p>
 
 <h3 id="j8">8. The status boxes and reports</h3>
 <ul>
@@ -1970,7 +1970,7 @@ $("#att").innerHTML+=`<hr style="border:0;border-top:1px solid var(--hair);margi
 table()}
 function table(){
 const q=$("#q").value.toLowerCase(),s=$("#sf").value,o=$("#of").value,rf=$("#rf").value;
-const tmv=$("#tmf").value,TMC=TM.length>0;const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>jTm(j,tmv)&&(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||""));
+const tmv=$("#tmf").value,TMC=TM.length>0;const rows=jobs.map((j,i)=>[j,i]).filter(([j])=>jTm(j,tmv)&&(!q||(j.job+" "+j.address+" "+(j.comments||"")).toLowerCase().includes(q))&&(!s||stage(j)==s)&&(!o||person(j)==o)&&(!rf||j.rejection==rf)).sort((a,b)=>cmpv(nat(b[0].n),nat(a[0].n))||(b[0].date||"").localeCompare(a[0].date||""));
 const JK={n:j=>nat(j.n),job:j=>j.job||"",c:j=>(CTM[j.cid]||{}).name||"",d:j=>j.date||"",a:j=>j.address||"",o:j=>person(j)||"",t:j=>TMN[jTeam(j)]||"",r:j=>j.rejection||"",s:j=>ST.indexOf(stage(j)),m:j=>j.claimed||0};if(JSS.k)rows.sort((a,b)=>cmpv(JK[JSS.k](a[0]),JK[JSS.k](b[0]))*JSS.d);
 $("#jt").innerHTML="<thead><tr>"+srtTH(JSS,"n","Serial")+srtTH(JSS,"job","Job")+(MC()?srtTH(JSS,"c","Contract"):"")+srtTH(JSS,"d","Received")+srtTH(JSS,"a","Address")+srtTH(JSS,"o","Operative")+(TMC?srtTH(JSS,"t","Team"):"")+srtTH(JSS,"r","Rejection")+srtTH(JSS,"s","Status")+srtTH(JSS,"m","Claimed","r")+"</tr></thead><tbody>"+rows.map(([j,i])=>{const st=stage(j);return `<tr class="cl" data-i="${i}"><td>${esc(j.n)}</td><td>${esc(j.job)}</td>${MC()?`<td>${esc((CTM[j.cid]||{}).name)}</td>`:""}<td>${dmy(j.date)}</td><td>${esc(j.address)}</td><td>${esc(person(j))}</td>${TMC?`<td>${esc(TMN[jTeam(j)])}</td>`:""}<td>${esc(j.rejection)}</td><td><span class="pill ${cls(st)}">${st}</span></td><td class=r>${j.claimed?gbp(j.claimed):""}</td></tr>`}).join("")+"</tbody>";
 srtBind($("#jt"),JSS,render);
