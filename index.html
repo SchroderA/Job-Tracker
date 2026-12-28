@@ -1029,7 +1029,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <ul>
 <li><b>Active clients</b> – clients that have at least one active contract.</li>
 <li><b>Active contracts</b> – contracts marked active in Settings.</li>
-<li><b>Jobs</b> – the number of jobs recorded.</li>
+<li><b>Jobs</b> – the number of properties. A property with several visits (for example serials 29, 29a and 29b) counts once.</li>
 <li><b>Hours recorded</b> – timesheet hours (only if you have Timesheet access).</li>
 <li><b>Total claimed</b> – the Claimed £ on all jobs.</li>
 </ul>
@@ -1039,11 +1039,11 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 <h3 id="ov3">3. The Clients and contracts table</h3>
 <p>Each client has a line, with its contracts listed underneath it, and a line at the bottom for everything combined. Inactive contracts are marked “(inactive)”. The columns are:</p>
 <ul>
-<li><b>Jobs</b> and <b>Claimed</b> – how many jobs and their claimed value.</li>
-<li><b>Rejected / cancelled</b> – the number of jobs with a rejection reason.</li>
+<li><b>Jobs</b> and <b>Claimed</b> – how many properties (serials such as 29, 29a and 29b count once) and their claimed value.</li>
+<li><b>Rejected / cancelled</b> – the number of visits with a rejection reason (each rejected visit counts, even if the property was later completed under a new letter).</li>
 <li><b>Rejection rate</b> – rejected or cancelled jobs as a percentage of all jobs.</li>
 <li><b>Hours</b> – contract hours from the Timesheet (people’s hours plus earlier team records). Days worked for Everything. Boxed. are not included.</li>
-<li><b>Claimed vs minimum</b> – the value claimed as a percentage of the contract’s <b>Minimum spend per month £ (ex VAT)</b>, which an administrator sets in Settings → Contracts. It compares the value claimed on jobs received in the <b>current calendar month</b> with the monthly minimum, for example “62% (£7,750.00 of £12,500.00)”, and starts again each month. A client line and the bottom line add up their contracts’ minimums. Blank if no minimum is set.</li>
+<li><b>Claimed this month vs monthly minimum</b> – the value claimed as a percentage of the contract’s <b>Minimum spend per month £ (ex VAT)</b>, which an administrator sets in Settings → Contracts. It compares the value claimed on jobs received in the <b>current calendar month</b> with the monthly minimum, for example “62% (£7,750.00 of £12,500.00)”, and starts again each month. A client line and the bottom line add up their contracts’ minimums. Blank if no minimum is set.</li>
 </ul>
 
 <h3 id="ov4">4. Opening the other pages</h3>
@@ -1457,7 +1457,7 @@ tbody tr.sp.noedit{cursor:default}tbody tr.sp.noedit:hover td{background:transpa
 
 <h3 id="j8">8. The status boxes and reports</h3>
 <ul>
-<li><b>Jobs received</b> – every job in view, including rejected ones.</li>
+<li><b>Jobs received</b> – every property in view, including rejected ones. Serials that share the same number (29, 29a, 29b) are one property and count once, so the highest serial number is the property count.</li>
 <li><b>Live jobs</b> – jobs that are not rejected or cancelled.</li>
 <li><b>Practical completion rejections</b>, <b>Jobs rejected</b>, <b>Jobs cancelled</b> – counts.</li>
 <li><b>Total claimed</b> – the Claimed £ on all jobs.</li>
@@ -1540,6 +1540,7 @@ $("#of").innerHTML='<option value="">All operatives</option>'+OPL.map(x=>`<optio
 $("#rf").innerHTML='<option value="">All rejections</option>'+RJL.map(x=>`<option>${esc(x.name)}</option>`).join("");fillTmf();
 render();renderOv();greet()}
 
+const pk=j=>j.cid+"|"+((String(j.n||"").match(/^\d+/)||["id"+j.id])[0]),pc=a=>new Set(a.map(pk)).size;
 function setTeams(a,b,c){TM=a||[];TMM=b||[];TVN=c||[];TMN={};TM.forEach(t=>TMN[t.id]=t.name)}
 const teamOf=(op,d)=>{if(!op||!d)return null;const m=TMM.find(x=>x.operative_id==op&&x.start_date<=d&&(!x.end_date||x.end_date>=d));return m?m.team_id:null};
 const teamNm=(op,d)=>TMN[teamOf(op,d)]||"";
@@ -1547,8 +1548,8 @@ const jTeam=j=>teamOf(OPS[j.operator],j.wip||j.date);
 const jTm=(j,v)=>!v||String(jTeam(j)||0)==v;
 function fillTmf(){const e=$("#tmf");if(!e)return;const v=e.value;e.hidden=!TM.length;e.innerHTML=TM.length?'<option value="">All teams</option>'+TM.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")+'<option value="0">No team</option>':"";e.value=v}
 function renderJT(){const c=$("#jtc");if(!c)return;c.hidden=!TM.length||!HJ()||!jobs.length;if(c.hidden)return;
-const G={};jobs.forEach(j=>{const k=jTeam(j)||0,g=G[k]=G[k]||{n:0,s:0,r:0,m:0,b:0,q:0,l:0,h:0};g.n++;if(j.signed)g.s++;if(j.rejection)g.r++;g.m+=+j.claimed||0;g.b+=+j.bags||0;g.q+=+j.sqm||0;if(j.blinds)g.l++;g.h+=+j.hazard||0});
-const ks=Object.keys(G).filter(k=>k!="0").sort((a,b)=>(TMN[a]||"").localeCompare(TMN[b]||"")).concat(G[0]?["0"]:[]);const T={n:0,s:0,r:0,m:0,b:0,q:0,l:0,h:0};
+const G={};jobs.forEach(j=>{const k=jTeam(j)||0,g=G[k]=G[k]||{n:0,s:0,r:0,m:0,b:0,q:0,l:0,h:0,u:new Set()};g.u.add(pk(j));if(j.signed)g.s++;if(j.rejection)g.r++;g.m+=+j.claimed||0;g.b+=+j.bags||0;g.q+=+j.sqm||0;if(j.blinds)g.l++;g.h+=+j.hazard||0});
+Object.values(G).forEach(g=>g.n=g.u.size);const ks=Object.keys(G).filter(k=>k!="0").sort((a,b)=>(TMN[a]||"").localeCompare(TMN[b]||"")).concat(G[0]?["0"]:[]);const T={n:0,s:0,r:0,m:0,b:0,q:0,l:0,h:0};
 const row=(nm,g,c)=>`<tr${c?' class="tt"':""}><td>${nm}</td><td class=r>${g.n}</td><td class=r>${g.s||""}</td><td class=r>${g.r||""}</td><td class=r>${g.m?gbp(g.m):""}</td><td class=r>${g.b||""}</td><td class=r>${g.q?+g.q.toFixed(2):""}</td><td class=r>${g.l||""}</td><td class=r>${g.h||""}</td></tr>`;
 $("#jtt").innerHTML="<thead><tr><th>Team</th><th class=r>Jobs</th><th class=r>Signed off</th><th class=r>Rejected / cancelled</th><th class=r>Claimed</th><th class=r>Extra bags</th><th class=r>SqM paint</th><th class=r>Blinds</th><th class=r>Hazard bags</th></tr></thead><tbody>"+ks.map(k=>{const g=G[k];Object.keys(T).forEach(f=>T[f]+=g[f]);return row(k=="0"?'<span class="sub">No team</span>':esc(TMN[k]),g)}).join("")+(ks.length>1?row("Total",T,1):"")+"</tbody>"}
 function show(on){$("#app").hidden=!on;$("#login").hidden=on}
@@ -1732,9 +1733,9 @@ function applyScope(){jobs=ALL.filter(inScope)}
 $("#sc").onchange=()=>{SC=$("#sc").value;applyScope();render();if(!$("#tv").hidden)renderTs()};
 function renderOv(){
 const sum=a=>a.reduce((s,j)=>s+(+j.claimed||0),0);
-const line=(label,ids,ind)=>{const a=ALL.filter(j=>ids.includes(j.cid)),min=ids.reduce((q,id)=>q+(+(CTM[id]||{}).min_spend||0),0),cm=iso(new Date()).slice(0,7),vm=sum(a.filter(j=>(j.date||"").slice(0,7)==cm)),n=a.length,v=sum(a),na=sum(a.filter(j=>!j.finAcc&&!j.paid)),ac=sum(a.filter(j=>j.finAcc&&!j.paid)),p=sum(a.filter(j=>j.paid)),rj=a.filter(j=>j.rejection).length,h=TS.filter(x=>ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0)+TE.filter(x=>x.activity=="contract"&&ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0);
+const line=(label,ids,ind)=>{const a=ALL.filter(j=>ids.includes(j.cid)),min=ids.reduce((q,id)=>q+(+(CTM[id]||{}).min_spend||0),0),cm=iso(new Date()).slice(0,7),vm=sum(a.filter(j=>(j.date||"").slice(0,7)==cm)),n=pc(a),v=sum(a),na=sum(a.filter(j=>!j.finAcc&&!j.paid)),ac=sum(a.filter(j=>j.finAcc&&!j.paid)),p=sum(a.filter(j=>j.paid)),rj=a.filter(j=>j.rejection).length,h=TS.filter(x=>ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0)+TE.filter(x=>x.activity=="contract"&&ids.includes(x.contract_id)).reduce((s,x)=>s+(hrs(x)||0),0);
 const st=ind==1?"":ind==2?' style="font-weight:700;border-top:2px solid var(--bd)"':' style="font-weight:600"';
-return {html:`<tr${st}><td style="padding-left:${ind==1?24:8}px">${esc(label)}</td><td class=r>${n}</td><td class=r>${gbp(v)}</td><td class=r>${rj}</td><td class=r>${n?(rj/n*100).toFixed(1)+"%":""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${min?(vm/min*100).toFixed(0)+"% ("+gbp(vm)+" of "+gbp(min)+")":""}</td></tr>`,n,v,na,ac,p,h}};
+return {html:`<tr${st}><td style="padding-left:${ind==1?24:8}px">${esc(label)}</td><td class=r>${n}</td><td class=r>${gbp(v)}</td><td class=r>${rj}</td><td class=r>${a.length?(rj/a.length*100).toFixed(1)+"%":""}</td><td class=r>${h?h.toFixed(2):""}</td><td class=r>${min?(vm/min*100).toFixed(0)+"% ("+gbp(vm)+" of "+gbp(min)+")":""}</td></tr>`,n,v,na,ac,p,h}};
 let body="";CL.forEach(k=>{const cs=CT.filter(c=>c.client_id==k.id);if(!cs.length)return;body+=line(k.name,cs.map(c=>c.id),0).html;cs.forEach(c=>body+=line(c.name+(c.active?"":" (inactive)"),[c.id],1,c.min_spend).html)});
 const T=line("All clients and contracts",CT.map(c=>c.id),2);
 $("#oc").innerHTML="<thead><tr><th>Client / contract</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Rejected / cancelled</th><th class=r>Rejection rate</th><th class=r>Hours</th><th class=r>Claimed this month vs monthly minimum</th></tr></thead><tbody>"+body+T.html+"</tbody>";
@@ -1797,7 +1798,7 @@ const ebAll=TE.filter(x=>x.activity=="eb"&&ppl.some(o=>o.id==x.operative_id)&&tf
 const wdays=new Set();wr.concat(wl).filter(x=>x.start_time).forEach(x=>wdays.add(x.work_date));
 const lvAll=TE.filter(x=>x.activity=="leave"&&ppl.some(o=>o.id==x.operative_id)&&tfOk(x.operative_id,x.work_date)),wlv=lvAll.filter(x=>days.includes(x.work_date)),lvd=wlv.reduce((p,x)=>p+lvDays(x),0);
 let tot=0,pd=0,lt=0;wr.forEach(x=>{const h=hrs(x);if(h!=null){tot+=h;pd++}});wl.forEach(x=>{const h=hrs(x);if(h!=null)lt+=h});
-const jr=jobs.filter(j=>days.includes(j.date)&&jOk(j)).length,js=jobs.filter(j=>days.includes(j.signed)&&jOk(j)).length;
+const jr=pc(jobs.filter(j=>days.includes(j.date)&&jOk(j))),js=pc(jobs.filter(j=>days.includes(j.signed)&&jOk(j)));
 $("#tn2").textContent=one?(can("timesheet","edit")?"Tap a day to enter or edit someone's times for this contract.":"Times for this contract."):"Showing combined times for the selected contracts. Choose a single contract at the top to enter or edit times.";
 $("#tk").innerHTML=[[wdays.size,"Days worked"],[new Set(wr.filter(x=>x.start_time).map(x=>x.operative_id)).size,"People working"],[tot.toFixed(2),"Hours recorded"],[ebt.toFixed(2),"Everything. Boxed. hours"],[pd?(tot/pd).toFixed(2):"–","Avg hours per person-day"]].concat(wlv.length?[[lvd,"Annual leave days"]]:[]).concat(wl.length?[[lt.toFixed(2),"Team hours (earlier records)"]]:[]).concat(HJ()?[[jr,"Jobs received"],[js,"Jobs signed off"]]:[]).map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 const att=(o,d)=>`data-o="${o}" data-d="${d}"`;
@@ -1827,14 +1828,14 @@ ppl.forEach(o=>days.forEach(d=>{if(!tfOk(o.id,d))return;const v=stdH(o.id,d);if(
 const ks=Object.keys(G).filter(k=>k!="0").sort((a,b)=>(TMN[a]||"").localeCompare(TMN[b]||"")).concat(G[0]?["0"]:[]),T={p:new Set(),dd:0,h:0,e:0,lh:0,ld:0,s:0};
 const rw=(nm,g,n,c)=>{const t=g.h+g.e+g.lh,df=t-g.s;return `<tr${c?' class="tt"':""}><td>${nm}</td><td class=r>${n||""}</td><td class=r>${(c?g.dd:g.dd.size)||""}</td><td class=r>${g.h?g.h.toFixed(2):""}</td><td class=r>${g.e?g.e.toFixed(2):""}</td><td class=r>${g.ld||""}</td><td class=r>${t?t.toFixed(2):""}</td><td class=r>${g.s?g.s.toFixed(2):""}</td><td class=r>${t||g.s?((df>0?"+":"")+df.toFixed(2)):""}</td></tr>`};
 $("#tts").innerHTML="<thead><tr><th>Team</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Contract hours</th><th class=r>Everything. Boxed.</th><th class=r>Annual leave (days)</th><th class=r>Total hours</th><th class=r>Standard hours</th><th class=r>Difference</th></tr></thead><tbody>"+(ks.length?ks.map(k=>{const g=G[k];g.p.forEach(x=>T.p.add(x));T.dd+=g.dd.size;["h","e","lh","ld","s"].forEach(f=>T[f]+=g[f]);return rw(k=="0"?'<span class="sub">No team</span>':esc(TMN[k]),g,g.p.size)}).join("")+(ks.length>1?rw("Total",T,T.p.size,1):""):'<tr><td colspan=9 class=sub>Nothing recorded this week.</td></tr>')+"</tbody>"}
-const W={};const g=k=>W[k]=W[k]||{pd:0,h:0,m:0,lh:0,a:0,b:0,e:0,l:0,p:new Set()};
+const W={};const g=k=>W[k]=W[k]||{pd:0,h:0,m:0,lh:0,a:new Set(),b:new Set(),e:0,l:0,p:new Set()};
 lvAll.forEach(r=>{g(wk(r.work_date)).l+=lvDays(r)});
 ebAll.forEach(r=>{g(wk(r.work_date)).e+=hrs(r)||0});
 recs.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(r.start_time)x.p.add(r.operative_id);if(h!=null){x.h+=h;x.pd++}else if(r.start_time)x.m++});
 leg.forEach(r=>{const x=g(wk(r.work_date)),h=hrs(r);if(h!=null)x.lh+=h;else if(r.start_time)x.m++});
-jobs.filter(jOk).forEach(j=>{if(j.date)g(wk(j.date)).a++;if(j.signed)g(wk(j.signed)).b++});
+jobs.filter(jOk).forEach(j=>{if(j.date)g(wk(j.date)).a.add(pk(j));if(j.signed)g(wk(j.signed)).b.add(pk(j))});
 const HL=leg.length>0;
-$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Hours</th><th class=r>Avg per person-day</th><th class=r>Everything. Boxed. hours</th><th class=r>Annual leave days</th>"+(HL?"<th class=r>Team hours (earlier)</th>":"")+"<th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k],hh=x.h||x.lh;return `<tr><td>${dmy(k)}</td><td class=r>${x.p.size||""}</td><td class=r>${x.pd||""}</td><td class=r>${x.h?x.h.toFixed(2):""}</td><td class=r>${x.pd?(x.h/x.pd).toFixed(2):""}</td><td class=r>${x.e?x.e.toFixed(2):""}</td><td class=r>${x.l||""}</td>${HL?`<td class=r>${x.lh?x.lh.toFixed(2):""}</td>`:""}<td class=r>${x.m||""}</td>${HJ()?`<td class=r>${x.a}</td><td class=r>${x.b}</td><td class=r>${hh?(x.b/hh).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
+$("#tws").innerHTML="<thead><tr><th>Week commencing</th><th class=r>People</th><th class=r>Person-days</th><th class=r>Hours</th><th class=r>Avg per person-day</th><th class=r>Everything. Boxed. hours</th><th class=r>Annual leave days</th>"+(HL?"<th class=r>Team hours (earlier)</th>":"")+"<th class=r>Days missing finish</th>"+(HJ()?"<th class=r>Jobs received</th><th class=r>Signed off</th><th class=r>Jobs per hour</th>":"")+"</tr></thead><tbody>"+Object.keys(W).sort().reverse().map(k=>{const x=W[k],hh=x.h||x.lh;return `<tr><td>${dmy(k)}</td><td class=r>${x.p.size||""}</td><td class=r>${x.pd||""}</td><td class=r>${x.h?x.h.toFixed(2):""}</td><td class=r>${x.pd?(x.h/x.pd).toFixed(2):""}</td><td class=r>${x.e?x.e.toFixed(2):""}</td><td class=r>${x.l||""}</td>${HL?`<td class=r>${x.lh?x.lh.toFixed(2):""}</td>`:""}<td class=r>${x.m||""}</td>${HJ()?`<td class=r>${x.a.size}</td><td class=r>${x.b.size}</td><td class=r>${hh?(x.b.size/hh).toFixed(2):""}</td>`:""}</tr>`}).join("")+"</tbody>"}
 $("#ttf").onchange=renderTs;$("#tp").onclick=()=>{TW=addD(TW,-7);renderTs()};$("#tn").onclick=()=>{TW=addD(TW,7);renderTs()};$("#tc").onclick=()=>{TW=wk(iso(new Date()));renderTs()};
 $("#tfill").onclick=async()=>{const cid=SCID();if(!cid||!can("timesheet","edit"))return;const days=[0,1,2,3,4,5,6].map(i=>addD(TW,i)),rows=[];
 tsPeople([cid]).filter(o=>o.active&&OC.some(c=>c.operative_id==o.id&&c.contract_id==cid)).forEach(o=>days.forEach(d=>{const s=(OSC[o.id]||{})[wdn(d)];if(s&&!ebOf(o.id,d)&&!lvOf(o.id,d)&&!TE.some(e=>e.activity=="contract"&&e.operative_id==o.id&&e.contract_id==cid&&e.work_date==d))rows.push({operative_id:o.id,contract_id:cid,work_date:d,start_time:s.s,finish_time:s.f})}));
@@ -1948,16 +1949,16 @@ function render(){
 const live=jobs.filter(j=>stage(j)!=REJ),paidJ=jobs.filter(j=>j.paid),acc=jobs.filter(j=>j.finAcc&&!j.paid),oth=jobs.filter(j=>!j.finAcc&&!j.paid);
 const sum=a=>a.reduce((t,j)=>t+(+j.claimed||0),0);
 const pcr=jobs.filter(j=>j.pcRej).length,nrj=jobs.filter(j=>RK[j.rejection]=="rejected").length,ncx=jobs.filter(j=>RK[j.rejection]=="cancelled").length;
-$("#kpi").innerHTML=[[jobs.length,"Jobs received"],[live.length,"Live jobs"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"],[gbp(sum(jobs)),"Total claimed"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+$("#kpi").innerHTML=[[pc(jobs),"Jobs received"],[pc(live),"Live jobs"],[pcr,"Practical completion rejections"],[nrj,"Jobs rejected"],[ncx,"Jobs cancelled"],[gbp(sum(jobs)),"Total claimed"]].map(k=>`<div class="cd"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 const cnt={};jobs.forEach(j=>{const s=stage(j);cnt[s]=(cnt[s]||0)+1});const mx=Math.max(1,...Object.values(cnt));
 $("#pipe").innerHTML=ST.map(s=>`<div class="bar"><span>${s}</span><i style="width:${(cnt[s]||0)/mx*60}%"></i><span>${cnt[s]||0}</span></div>`).join("");
-const ops={};jobs.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0,x:0};ops[o].n++;ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++;if(j.rejection)ops[o].x++});
-$("#ops").innerHTML="<thead><tr><th>Operative</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Avg</th><th class=r>PC rejections</th><th class=r>Rejected / cancelled</th></tr></thead><tbody>"+Object.entries(ops).map(([o,x])=>`<tr><td>${esc(o)}</td><td class=r>${x.n}</td><td class=r>${gbp(x.v)}</td><td class=r>${x.n?gbp(x.v/x.n):""}</td><td class=r>${x.r}</td><td class=r>${x.x}</td></tr>`).join("")+"</tbody>";
+const ops={};jobs.forEach(j=>{const o=person(j)||"Unassigned";ops[o]=ops[o]||{n:0,v:0,r:0,x:0,s:new Set()};ops[o].s.add(pk(j));ops[o].v+=+j.claimed||0;if(j.pcRej)ops[o].r++;if(j.rejection)ops[o].x++});
+$("#ops").innerHTML="<thead><tr><th>Operative</th><th class=r>Jobs</th><th class=r>Claimed</th><th class=r>Avg</th><th class=r>PC rejections</th><th class=r>Rejected / cancelled</th></tr></thead><tbody>"+Object.entries(ops).map(([o,x])=>`<tr><td>${esc(o)}</td><td class=r>${x.s.size}</td><td class=r>${gbp(x.v)}</td><td class=r>${x.s.size?gbp(x.v/x.s.size):""}</td><td class=r>${x.r}</td><td class=r>${x.x}</td></tr>`).join("")+"</tbody>";
 const rr={};jobs.forEach(j=>{if(!j.rejection)return;rr[j.rejection]=rr[j.rejection]||{n:0,v:0};rr[j.rejection].n++;rr[j.rejection].v+=+j.claimed||0});
-$("#rjt").innerHTML="<thead><tr><th>Reason</th><th>Type</th><th class=r>Jobs</th><th class=r>% of jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.entries(rr).sort((a,b)=>b[1].n-a[1].n).map(([k,x])=>`<tr><td><a href="#" class="lk" data-r="${esc(k)}">${esc(k)}</a></td><td>${cap(RK[k])}</td><td class=r>${x.n}</td><td class=r>${jobs.length?(x.n/jobs.length*100).toFixed(1):0}%</td><td class=r>${gbp(x.v)}</td></tr>`).join("")+"</tbody>";
+$("#rjt").innerHTML="<thead><tr><th>Reason</th><th>Type</th><th class=r>Jobs</th><th class=r>% of jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.entries(rr).sort((a,b)=>b[1].n-a[1].n).map(([k,x])=>`<tr><td><a href="#" class="lk" data-r="${esc(k)}">${esc(k)}</a></td><td>${cap(RK[k])}</td><td class=r>${x.n}</td><td class=r>${jobs.length?(x.n/pc(jobs)*100).toFixed(1):0}%</td><td class=r>${gbp(x.v)}</td></tr>`).join("")+"</tbody>";
 document.querySelectorAll("a.lk").forEach(a=>a.onclick=e=>{e.preventDefault();showRej(a.dataset.r)});
-const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0,v:0};w[k].n++;w[k].v+=stage(j)==REJ?0:(+j.claimed||0)});
-$("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].n}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
+const w={};jobs.forEach(j=>{if(!j.date)return;const k=wk(j.date);w[k]=w[k]||{n:0,v:0,s:new Set()};w[k].s.add(pk(j));w[k].v+=stage(j)==REJ?0:(+j.claimed||0)});
+$("#wks").innerHTML="<thead><tr><th>Week commencing</th><th class=r>Jobs</th><th class=r>Claimed</th></tr></thead><tbody>"+Object.keys(w).sort().reverse().map(k=>`<tr><td>${dmy(k)}</td><td class=r>${w[k].s.size}</td><td class=r>${gbp(w[k].v)}</td></tr>`).join("")+"</tbody>";
 const old=live.filter(j=>(j.status=="Received"||j.status=="In Progress")&&age(j)>3),nf=live.filter(j=>j.status=="Signed Off"&&age(j)>14);
 $("#att").innerHTML=`<p><b>${old.length}</b> jobs received over 3 days ago and not yet Signed Off or PC Submitted</p><p><b>${nf.length}</b> jobs Signed Off for over 14 days (since received) with no PC submitted</p><p class="sub">Thresholds are placeholders – we can set these to match the contract KPIs.</p>`+old.concat(nf).slice(0,6).map(j=>`<div class="sub">${esc(j.job)} · ${esc(j.address)}</div>`).join("");
 renderToday();renderAw();renderJT();
